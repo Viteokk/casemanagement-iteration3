@@ -1,0 +1,384 @@
+// Builds js/data-formulare-ordin.js from the text of "Ordin MC & MCS - ver 15".
+// Usage: node tools/build-formulare-ordin.js <ordin.txt> js/data-formulare-ordin.js
+// ordin.txt = the Order .docx exported to plain text (e.g. textutil -convert txt).
+const fs = require('fs');
+const [, , SRC, OUT] = process.argv;
+const L = fs.readFileSync(SRC, 'utf8').split('\n');
+
+const clean = s => s.replace(/^[\s•\t]+/, '').replace(/\s+/g, ' ').trim();
+const lineOf = (re, after = 0) => { for (let i = after; i < L.length; i++) if (re.test(L[i])) return i; return -1; };
+const ro = t => ({ ro: t });
+const DA_NU = ['Da', 'Nu'];
+const DA_NU_NS = ['Da', 'Nu', 'Nu știu'];
+
+/* ---------------- complex evaluation annexes (6-12): parsed from the text ---------------- */
+function parseBlocks(from, to) {
+  const lines = L.slice(from, to).map(s => s.replace(/\s+$/, ''));
+  const out = []; let sec = null;
+  for (let i = 2; i < lines.length; i++) {
+    const raw = lines[i], t = clean(raw);
+    if (!t || /^(DA|NU|Da|Nu)$/.test(t) || /^I\.\d/.test(t) || /^Detalii de identificare/.test(t)) continue;
+    const bullet = /^\s*•/.test(raw) || /^\s*[IVX]+\.\s/.test(raw);
+    const row = !lines[i + 1]?.trim() && !lines[i + 2]?.trim() && !bullet;
+    if (bullet && !row) { sec = { t, items: [] }; out.push(sec); continue; }
+    if (!sec) { sec = { t: '', items: [] }; out.push(sec); }
+    sec.items.push(row ? { q: t } : { h: t });
+  }
+  return out;
+}
+
+const GENERIC = /^(Situație( de dificultate)? identificată|Situație identificată|Necesități)$/i;
+const SKIP_H = /^(Denumirea serviciului|nr$|_{5,}|Nr\.?$)/i;
+const RISC_NOM = {
+  'Violență în familie': 'Violență în familie', 'Copil cu dizabilități': 'Copil cu dizabilități',
+  'Copil în situație de risc': 'Copil în situație de risc', 'Venituri mici': 'Venituri Mici',
+  'Refugiați': 'Refugiat', 'Dizabilitate și etate': 'Dizabilitate și etate',
+  'Dizabilitate și/sau etate': 'Dizabilitate și etate', 'Copii în situație de risc': 'Copil în situație de risc'
+};
+
+function complexForm(anexa, risc, from, to) {
+  const blocks = parseBlocks(from, to);
+  const sections = []; let cur = null, n = 0, grid = null;
+  const key = () => 'q' + (++n);
+  const newSection = t => { cur = { key: 's' + (sections.length + 1), title: ro(t.replace(/^[IVX]+\.\d*\.?\s*/, '')), questions: [] }; sections.push(cur); grid = null; };
+  let i = 0;
+  for (; i < blocks.length; i++) {
+    const b = blocks[i];
+    if (/^Detalii despre caz/.test(b.t)) continue;
+    if (/^(V+I*\.\s*)?Au fost identificate/.test(b.t) || /alte (riscuri|vulnerabilit)/.test(b.t)) break;
+    if (/Modalitatea de acordare/.test(b.t)) {
+      newSection(b.t);
+      cur.questions.push({ kind: 'single-choice', key: key(), text: ro('Modalitatea de acordare'), required: false,
+        options: ['gratuit', 'cu plată parțială', 'cu plată integrală'].map(v => ({ value: v, text: ro(v) })) });
+      continue;
+    }
+    if (GENERIC.test(b.t) && cur) { cur.questions.push({ kind: 'label', key: key(), text: ro(b.t) }); grid = null; }
+    else newSection(b.t);
+    b.items.forEach(it => {
+      if (it.h && /^☐\s*$/.test(it.h)) return;
+      if (it.h && /^☐\s*\S/.test(it.h)) it = { q: it.h };
+      if (it.q) it = { q: it.q.replace(/^☐\s*/, '') };
+      if (it.h) {
+        if (SKIP_H.test(it.h)) return;
+        if (/^[IVX]+\.\d+/.test(it.h)) { newSection(it.h); return; }
+        cur.questions.push({ kind: 'label', key: key(), text: ro(it.h) }); grid = null; return;
+      }
+      if (!grid) {
+        grid = { kind: 'grid', key: key(), rows: [], columns: [ { key: 'r', kind: 'choice', options: DA_NU } ] };
+        cur.questions.push(grid);
+      }
+      grid.rows.push({ key: 'r' + (grid.rows.length + 1), text: ro(it.q) });
+    });
+  }
+  for (let k = sections.length - 1; k >= 0; k--) if (!sections[k].questions.length) sections.splice(k, 1);
+  // "other risks" question: the list between "Da. Dacă ..." and "Componența EMD"
+  const alte = [];
+  for (i++; i < blocks.length && !/Componența/.test(blocks[i].t); i++) {
+    const t = blocks[i].t.replace(/^□\s*/, '');
+    if (/^Da\.|^Nu$/.test(t)) continue;
+    alte.push(t);
+  }
+  if (alte.length) {
+    sections.push({ key: 'alte', title: ro('Alte riscuri de vulnerabilitate identificate'), questions: [
+      { kind: 'confirmation', key: 'alteDa', text: ro('Au fost identificate și alte riscuri de vulnerabilitate în cadrul evaluării complexe?'),
+        required: true, options: DA_NU.map(v => ({ value: v, text: ro(v) })) },
+      { kind: 'multi-choice', key: 'alteRiscuri', text: ro('Vulnerabilitatea identificată'), required: false,
+        visibleWhen: { key: 'alteDa', equals: 'Da' }, effect: 'addRisk',
+        options: alte.map(v => ({ value: v, text: ro(v), risc: RISC_NOM[v] || null })) }
+    ] });
+  }
+  const titlu = clean(L[from]).replace(/^Anexa nr\. \d+ - Formular\s*/, '').replace(/[“”"]/g, '');
+  return {
+    id: 'anexa-' + anexa, anexa, module: 'csm', status: 'Published', version: 1,
+    title: ro(titlu),
+    display: { stage: 'ComplexEvaluation', rule: { type: 'risk', any: risc } },
+    document: 'EC', content: { sections }
+  };
+}
+
+const A = n => lineOf(new RegExp('^\\s*Anexa nr\\. ' + n + ' - Formular'), 1200);
+const complexe = [
+  complexForm(6, ['Dizabilitate și etate'], A(6), A(7)),
+  complexForm(7, ['Copil cu dizabilități'], A(7), A(8)),
+  complexForm(8, ['Copil în situație defavorizată', 'Copil în situație de risc'], A(8), A(9)),
+  complexForm(9, ['Venituri Mici'], A(9), A(10)),
+  complexForm(10, ['Violență în familie'], A(10), A(11)),
+  complexForm(11, ['Victimele TFU'], A(11), A(12)),
+  complexForm(12, ['Refugiat'], A(12), A(13))
+];
+
+/* ---------------- Annex 4: domestic violence risk evaluation ---------------- */
+function rowsBetween(startRe, endRe, after) {
+  const a = lineOf(startRe, after), b = lineOf(endRe, a + 1);
+  return L.slice(a + 1, b).map(clean)
+    .filter(t => t && !/^(☐|□|Da|Nu|Nu știu|Nu se cunoaște|Nr\.?|\d+\.?|1\.|Indicator \/ întrebare de evaluare|Sursa ?\/ ?observații)$/i.test(t))
+    .filter(t => !/^(Un singur|Completați această|Riscul scăzut se|Acești factori|Bifați separat|Indicator)/.test(t));
+}
+const a4 = A(4);
+const va = rowsBetween(/^V\.A\./, /^V\.B\./, a4);
+const vb = rowsBetween(/^V\.B\./, /^V\.C\./, a4);
+const vc = rowsBetween(/^V\.C\./, /VI\. Factori/, a4);
+const factori = rowsBetween(/VI\. Factori/, /^VII\. Măsuri/, a4);
+const masuri = rowsBetween(/^VII\. Măsuri/, /^VIII\./, a4).filter(t => !/^(Măsură|Recomandată|Realizată|Instituție|Observații)/.test(t));
+// VIII: element names are the short lines followed by a long description
+const p8a = lineOf(/^Element$/, a4), p8b = lineOf(/^Observații ale managerului/, p8a);
+const elemente = [], descrieri = {};
+for (let i = p8a + 1; i < p8b; i++) {
+  const t = clean(L[i]); if (!t || /^(Decizie|Responsabil|Termen)/.test(t)) continue;
+  if (t.length < 70) elemente.push(t); else if (elemente.length) descrieri[elemente[elemente.length - 1]] = t;
+}
+
+/* In V.C some conditions describe a danger ("Au existat amenințări...?"):
+   for those the safe answer is "Nu". To verify with the analysts. */
+const VC_NU = [/^Au existat amenințări/, /^Au existat loviri/, /^Există urmărire/, /^Există izolare/, /^Există presiuni/,
+  /^Au existat intervenții repetate/, /^Există ordonanță de protecție încălcată/, /^Există semne că situația s-a agravat/,
+  /^Agresorul are comportament imprevizibil/, /^Consumul de alcool/, /^Managerul de caz identifică semne/];
+
+const rows = (list, extra) => list.map((t, i) => Object.assign({ key: 'r' + (i + 1), text: ro(t) }, extra ? extra(t) : {}));
+const opts = list => list.map(v => ({ value: v, text: ro(v) }));
+const gridRisc = (key, list, extra) => ({ kind: 'grid', key, rows: rows(list, extra),
+  columns: [ { key: 'r', kind: 'choice', options: DA_NU_NS }, { key: 'sursa', kind: 'text', text: ro('Sursa / observații') } ] });
+
+const anexa4 = {
+  id: 'anexa-4', anexa: 4, module: 'csm', status: 'Published', version: 1,
+  title: ro('Evaluarea riscului pentru cazurile de violență în familie'),
+  display: { stage: 'InitialEvaluation', rule: { type: 'risk', any: ['Violență în familie'] } },
+  document: 'EI_ER',
+  content: {
+    sections: [
+      { key: 'i', title: ro('I. Date administrative'), questions: [
+        { kind: 'date', key: 'dataEvaluarii', text: ro('Data evaluării'), required: true },
+        { kind: 'time', key: 'ora', text: ro('Ora') },
+        { kind: 'text', key: 'loc', text: ro('Locul evaluării') },
+        { kind: 'confirmation', key: 'sigura', text: ro('Evaluarea este sigură pentru victimă?'), options: opts(DA_NU) },
+        { kind: 'text', key: 'canal', text: ro('Canal sigur de contact') },
+        { kind: 'confirmation', key: 'mesaj', text: ro('Poate fi lăsat mesaj?'), options: opts(DA_NU) }
+      ] },
+      { key: 'ii', title: ro('II. Date despre beneficiar(ă)/victimă'), questions: [
+        { kind: 'confirmation', key: 'locuintaSigura', text: ro('Locuință sigură acum?'), options: opts(DA_NU) },
+        { kind: 'text', key: 'limba', text: ro('Limba de comunicare') },
+        { kind: 'confirmation', key: 'interpret', text: ro('Are nevoie de interpret / suport accesibil?'), options: opts(DA_NU) },
+        { kind: 'text', key: 'reprezentant', text: ro('Reprezentant legal / persoană de sprijin') },
+        { kind: 'text', key: 'contact', text: ro('Date contact') }
+      ] },
+      { key: 'iii', title: ro('III. Date despre agresor'), questions: [
+        { kind: 'text', key: 'agresor', text: ro('Agresor: nume, prenume') },
+        { kind: 'single-choice', key: 'relatia', text: ro('Relația cu victima'), required: true,
+          options: opts(['În condiția de conlocuire', 'În condiția de locuire separată']) },
+        { kind: 'textarea', key: 'dateAgresor', text: ro('Date cunoscute despre agresor (vârstă, ocupație, domiciliu, antecedente, consum alcool/droguri, acces la arme, probleme de sănătate mintală, alte informații relevante)') },
+        { kind: 'confirmation', key: 'locuiesteCu', text: ro('Locuiește cu victima?'), options: opts(DA_NU) },
+        { kind: 'confirmation', key: 'acces', text: ro('Are acces la victimă/copii?'), options: opts(DA_NU) }
+      ] },
+      { key: 'iv', title: ro('IV. Tipurile de violență în familie identificate'), questions: [
+        { kind: 'grid', key: 'tipuri', rows: rows(['Fizică', 'Psihologică', 'Sexuală', 'Economică', 'Spirituală']),
+          columns: [ { key: 'r', kind: 'choice', options: DA_NU, text: ro('Prezentă') },
+                     { key: 'fizic', kind: 'check', text: ro('Mediu fizic') },
+                     { key: 'digital', kind: 'check', text: ro('Mediu digital') },
+                     { key: 'descriere', kind: 'text', text: ro('Descriere scurtă / sursă') } ] }
+      ] },
+      { key: 'va', title: ro('V.A. Întrebări care califică automat RISC ÎNALT'), questions: [ gridRisc('va', va) ] },
+      { key: 'vb', title: ro('V.B. Indicatori pentru RISC MEDIU'), visibleWhen: { noneEquals: { grid: ['va'], value: 'Da' } },
+        questions: [ gridRisc('vb', vb) ] },
+      { key: 'vc', title: ro('V.C. Condiții pentru RISC SCĂZUT'), visibleWhen: { noneEquals: { grid: ['va', 'vb'], value: 'Da' } },
+        questions: [ gridRisc('vc', vc, t => ({ expected: VC_NU.some(re => re.test(t)) ? 'Nu' : 'Da' })) ] },
+      { key: 'vi', title: ro('VI. Factori care pot crește prioritatea intervenției'), questions: [ gridRisc('vi', factori) ] },
+      { key: 'vii', title: ro('VII. Măsuri imediate și sprijin recomandat'), questions: [
+        { kind: 'grid', key: 'masuri', rows: rows(masuri),
+          columns: [ { key: 'recomandata', kind: 'check', text: ro('Recomandată') },
+                     { key: 'realizata', kind: 'check', text: ro('Realizată în timpul evaluării') },
+                     { key: 'institutie', kind: 'text', text: ro('Instituție/responsabil') },
+                     { key: 'obs', kind: 'text', text: ro('Observații') } ] }
+      ] },
+      { key: 'viii', title: ro('VIII. Întocmirea Planului de siguranță'), questions: [
+        { kind: 'grid', key: 'plan', rows: rows(elemente),
+          columns: [ { key: 'actiune', kind: 'text', text: ro('Decizie / acțiune') },
+                     { key: 'responsabil', kind: 'text', text: ro('Responsabil') },
+                     { key: 'termen', kind: 'date', text: ro('Termen') } ] },
+        { kind: 'textarea', key: 'obsManager', text: ro('Observații ale managerului de caz') },
+        { kind: 'confirmation', key: 'discutat', text: ro('Planul a fost discutat cu victima'), options: opts(DA_NU) },
+        { kind: 'text', key: 'motivNediscutat', text: ro('Motivul'), visibleWhen: { key: 'discutat', equals: 'Nu' } },
+        { kind: 'confirmation', key: 'copie', text: ro('Victima poate păstra în siguranță o copie a planului'), options: opts(DA_NU) },
+        { kind: 'date', key: 'dataPlan', text: ro('Data întocmirii planului') }
+      ] },
+      { key: 'ix', title: ro('IX. Statutul cazului'), questions: [
+        { kind: 'single-choice', key: 'statut', text: ro('Caz de violență în familie'), required: true,
+          options: opts(['Confirmat', 'Necesită verificare suplimentară', 'Infirmat']) }
+      ] }
+    ],
+    /* Nivelul de risc, secțiunea V a anexei: se evaluează în ordine, prima regulă îndeplinită câștigă. */
+    resultRules: [
+      { label: 'Risc înalt', tone: 'err', when: { anyEquals: { grid: ['va'], value: 'Da' } } },
+      { label: 'Risc mediu', tone: 'warn', when: { allAnswered: ['va'], noneEquals: { grid: ['va'], value: 'Da' }, anyEquals: { grid: ['vb'], value: 'Da' } } },
+      { label: 'Risc scăzut', tone: 'ok', when: { allAnswered: ['va', 'vb'], noneEquals: { grid: ['va', 'vb'], value: 'Da' }, allExpected: ['vc'] } }
+    ],
+    statusKey: 'statut'
+  }
+};
+
+/* ---------------- Annex 20: rights of domestic violence victims ---------------- */
+const a20 = A(20);
+const drepturi = [];
+for (let i = a20 + 1; i < L.length; i++) {
+  const t = clean(L[i]);
+  if (/^☐/.test(t) || /^Data_/.test(t)) break;
+  const m = t.match(/^\d+\)\s*(.*)$/); if (m) drepturi.push(m[1]);
+}
+const anexa20 = {
+  id: 'anexa-20', anexa: 20, module: 'csm', status: 'Published', version: 1,
+  title: ro('Formular de informare privind drepturile victimei violenței în familie'),
+  display: { stage: 'InitialEvaluation', rule: { type: 'risk', any: ['Violență în familie'] } },
+  content: { sections: [
+    { key: 'drepturi', title: ro('Victimele violenței în familie au următoarele drepturi'), questions: [
+      { kind: 'info', key: 'lista', items: drepturi.map(ro) }
+    ] },
+    { key: 'confirmare', title: ro('Informarea'), questions: [
+      { kind: 'multi-choice', key: 'informare', text: ro('Informarea'), required: true,
+        options: opts(['Material informativ înmânat persoanei.', 'Drepturile au fost explicate într-o limbă pe care persoana o înțelege.']) },
+      { kind: 'date', key: 'data', text: ro('Data'), required: true }
+    ] }
+  ] }
+};
+
+/* ---------------- Annex 1: cooperation agreement ---------------- */
+const a1 = lineOf(/^Anexa nr\. 1 - Formular/, 1000);
+const angajamente = [];
+for (let i = a1; i < lineOf(/^Anexa nr\. 2 - Formular/, a1); i++) if (/^\s*•/.test(L[i])) angajamente.push(clean(L[i]));
+const anexa1 = {
+  id: 'anexa-1', anexa: 1, module: 'csm', status: 'Published', version: 1,
+  title: ro('Acord de colaborare între Beneficiar și Manager de caz'),
+  display: { stage: 'PiaPreparation', rule: { type: 'always' } },
+  content: { sections: [
+    { key: 'parti', title: ro('Încheiat între'), questions: [
+      { kind: 'text', key: 'reprezentant', text: ro('Reprezentantul legal/Responsabilul legal') }
+    ] },
+    { key: 'confirmari', title: ro('Prin semnarea prezentului acord, părțile confirmă că'), questions: [
+      { kind: 'info', key: 'lista', items: angajamente.map(ro) }
+    ] },
+    { key: 'semnare', title: ro('Semnarea'), questions: [
+      { kind: 'date', key: 'data', text: ro('Data'), required: true },
+      { kind: 'confirmation', key: 'semnat', text: ro('Acordul a fost semnat de beneficiar'), required: true, options: opts(DA_NU) },
+      { kind: 'textarea', key: 'motivRefuz', text: ro('Motivul refuzului'), visibleWhen: { key: 'semnat', equals: 'Nu' } }
+    ] }
+  ] }
+};
+
+/* ---------------- Annex 14: external referral ---------------- */
+const anexa14 = {
+  id: 'anexa-14', anexa: 14, module: 'csm', status: 'Published', version: 1,
+  title: ro('Fișă de referire externă'),
+  display: { stage: 'PiaExecution', rule: { type: 'measure', any: ['Referire la alte servicii'] } },
+  content: { sections: [
+    { key: 'i', title: ro('Date privind referirea'), questions: [
+      { kind: 'text', key: 'nr', text: ro('Nr. referirii') },
+      { kind: 'date', key: 'data', text: ro('Data referirii'), required: true },
+      { kind: 'text', key: 'telefon', text: ro('Telefon beneficiar') },
+      { kind: 'text', key: 'reprezentant', text: ro('Reprezentant legal / responsabil legal (după caz)') },
+      { kind: 'text', key: 'organizatia', text: ro('Referit la organizația'), required: true, prefill: 'masuraReferire' },
+      { kind: 'text', key: 'vulnerabilitate', text: ro('Tipul de vulnerabilitate'), prefill: 'riscReferire' },
+      { kind: 'textarea', key: 'motiv', text: ro('Motivul referirii'), required: true }
+    ] },
+    { key: 'ii', title: ro('Coordonat de'), questions: [
+      { kind: 'text', key: 'sefSasc', text: ro('Șeful SASC / Șeful DPCF — nume și prenume') }
+    ] },
+    { key: 'iii', title: ro('Aprobat'), questions: [
+      { kind: 'text', key: 'sefStas', text: ro('Șeful STAS — nume și prenume') }
+    ] }
+  ] }
+};
+
+/* ---------------- conversion to the esocial-formbuilder template model ----------------
+   Template: { name, domain, sections: [ { id, title, questions: [ { id, text, type, required,
+   tooltip, conditional, dependsOn, dependsValue, options: [ { id, text, score } ] } ] } ] }.
+   Types: Da/Nu, Scala (1-5), Scala (1-10), Alegere unica, Alegere multipla, Text deschis,
+   Numeric, Data. Anything the Order has that these types cannot hold (the "Sursa / observații"
+   column, sub-headings, info texts) is mapped as noted below. */
+const TIP = { confirmation: 'Da/Nu', 'single-choice': 'Alegere unica', 'multi-choice': 'Alegere multipla',
+  text: 'Text deschis', textarea: 'Text deschis', time: 'Text deschis', date: 'Data' };
+const optiuni = (list, qid) => list.map((v, i) => ({ id: qid + '_o' + (i + 1), text: v, score: 0 }));
+
+function toFB(t) {
+  let nq = 0, ns = 0;
+  const qid = () => 'q' + (++nq);
+  const sections = [];
+  const sectiune = (title, src) => { const s = { id: 's' + (++ns), title, questions: [] }; if (src) s.src = src; sections.push(s); return s; };
+  const byKey = {};   // old question key -> new question (for conditions)
+  let tooltip = null; // info text waiting for the next question
+
+  t.content.sections.forEach(sec => {
+    let cur = sectiune(sec.title.ro, sec.key);
+    sec.questions.forEach(q => {
+      if (q.kind === 'label') {                      // sub-heading -> its own section
+        if (/^(Situație|Necesități)/.test(q.text.ro) && cur.questions.length === 0 && !/—/.test(cur.title)) { cur.title += ' — ' + q.text.ro; return; }
+        const baza = sec.title.ro;
+        cur = sectiune(/^(Situație|Necesități)/.test(q.text.ro) ? baza + ' — ' + q.text.ro : q.text.ro, sec.key);
+        return;
+      }
+      if (q.kind === 'info') { tooltip = q.items.map((x, i) => (i + 1) + ') ' + x.ro).join('\n'); return; }
+      const push = n => {
+        n.conditional = !!n.dependsOn; n.dependsOn = n.dependsOn || null; n.dependsValue = n.dependsValue || null;
+        if (tooltip && !n.tooltip) { n.tooltip = tooltip; tooltip = null; }
+        n.tooltip = n.tooltip || '';
+        cur.questions.push(n); return n;
+      };
+      if (q.kind === 'grid') {
+        const choice = q.columns.find(c => c.kind === 'choice');
+        q.rows.forEach(r => {
+          const id = qid();
+          const n = { id, text: r.text.ro, required: false,
+            type: choice && choice.options.length === 2 ? 'Da/Nu' : 'Alegere unica',
+            options: optiuni(choice ? choice.options : DA_NU, id) };
+          push(n);
+        });
+        return;
+      }
+      const id = qid();
+      const n = { id, text: q.text.ro, type: TIP[q.kind] || 'Text deschis', required: !!q.required,
+        options: q.options ? optiuni(q.options.map(o => o.value), id) : [] };
+      if (q.visibleWhen && byKey[q.visibleWhen.key]) { n.dependsOn = byKey[q.visibleWhen.key].id; n.dependsValue = q.visibleWhen.equals; }
+      if (q.prefill) n.prefill = q.prefill;
+      if (q.effect) { n.effect = q.effect; n.options.forEach((o, i) => { o.risc = q.options[i].risc || null; }); }
+      byKey[q.key] = push(n);
+    });
+  });
+  for (let k = sections.length - 1; k >= 0; k--) if (!sections[k].questions.length) sections.splice(k, 1);
+  const out = { id: t.id, anexa: t.anexa, name: t.title.ro, domain: t.domain || '', status: 'Activ',
+    display: t.display, document: t.document || null, sections };
+  const st = sections.flatMap(s => s.questions).find(q => q.text === 'Caz de violență în familie');
+  if (st) out.statusQuestion = st.id;
+  sections.forEach(s => { delete s.src; });
+  return out;
+}
+
+/* Annex 4 grids with several columns become one question per column, in the form-builder types. */
+(function a4ToFbShape() {
+  const s = anexa4.content.sections;
+  const iv = s.find(x => x.key === 'iv');
+  iv.questions = [
+    { kind: 'multi-choice', key: 'tipuri', text: ro('Tipurile de violență prezente'), options: opts(['Fizică', 'Psihologică', 'Sexuală', 'Economică', 'Spirituală']) },
+    { kind: 'multi-choice', key: 'mediu', text: ro('Mediul în care s-a produs violența'), options: opts(['Mediu fizic', 'Mediu digital']) },
+    { kind: 'textarea', key: 'descriere', text: ro('Descriere scurtă / sursă') }
+  ];
+  const vii = s.find(x => x.key === 'vii');
+  vii.questions = [
+    { kind: 'multi-choice', key: 'recomandate', text: ro('Măsuri recomandate'), options: opts(masuri) },
+    { kind: 'multi-choice', key: 'realizate', text: ro('Măsuri realizate în timpul evaluării'), options: opts(masuri) },
+    { kind: 'textarea', key: 'institutie', text: ro('Instituție/responsabil, observații') }
+  ];
+  const viii = s.find(x => x.key === 'viii');
+  viii.questions = elemente.map((e, i) => ({ kind: 'textarea', key: 'plan' + i, text: ro(e + ' — decizie / acțiune, responsabil, termen'), tooltip: descrieri[e] }))
+    .concat(viii.questions.filter(q => q.kind !== 'grid'));
+})();
+
+const all = [anexa4, anexa20, ...complexe, anexa1, anexa14].map(t => {
+  const fb = toFB(t);
+  // keep per-question tooltips declared in the source (Annex 4, VIII)
+  const src = t.content.sections.flatMap(x => x.questions).filter(q => q.tooltip);
+  src.forEach(q => { const n = fb.sections.flatMap(x => x.questions).find(m => m.text === q.text.ro); if (n) n.tooltip = q.tooltip; });
+  return fb;
+});
+const header = `/* Formularele din Ordinul MC & MCS (ver. 15, pilot), ca șabloane esocial-formbuilder
+   (name / sections / questions cu tipurile constructorului). Generat din textul Ordinului
+   de tools/build-formulare-ordin.js — nu edita manual. Pe lângă modelul constructorului:
+   display (pasul și regula de afișare în caz). */\n`;
+fs.writeFileSync(OUT, header + 'DB.formulareOrdin = ' + JSON.stringify(all, null, 1) + ';\n');
+all.forEach(t => console.log(t.id, t.name.slice(0, 55), '| sections', t.sections.length, '| questions', t.sections.reduce((a, x) => a + x.questions.length, 0)));

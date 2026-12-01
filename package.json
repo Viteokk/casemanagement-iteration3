@@ -1,0 +1,12 @@
+{
+  "name": "casemanagement-iteration3",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Machete Iterația 3 — modulul Management de Caz, platforma eSocial (MMPS). Prototip static.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eSocial — Management de Caz · Machete Iterația 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/app.css?v=258">
+</head>
+<body>
+
+<div class="appbar">
+  <!-- Comenzile machetei: nu există în platformă, de aceea stau în afara antetului. -->
+  <div class="demobar" role="region" aria-label="Comenzi machete">
+    <span class="demobar__tag">Machete · Iterația 3</span>
+    <label class="ctx">
+      <span>Rol</span>
+      <select id="ctx-rol"></select>
+    </label>
+    <label class="ctx">
+      <span>Context validare cartelă</span>
+      <select id="ctx-modul">
+        <option value="MC">Management de caz general</option>
+        <option value="PIS">PIS / Caz în serviciu</option>
+      </select>
+    </label>
+    <button class="demobar__btn" id="btn-mconnect-state" type="button" title="Simulează starea serviciului MConnect">
+      <span class="dot dot--ok"></span> MConnect: disponibil
+    </button>
+  </div>
+
+  <header class="topbar">
+    <a class="topbar__logo" href="#/" title="eSocial — Management de Caz">
+      <img src="img/esocial-logo.svg" width="140" height="40" alt="eSocial">
+    </a>
+    <div class="topbar__right">
+      <div class="topbar__lang" role="group" aria-label="Limba interfeței"><button type="button" class="is-active" aria-pressed="true">Ro</button><button type="button" aria-pressed="false">Ru</button></div>
+      <div class="topbar__bellwrap">
+        <a class="topbar__bell" href="#/notificari" aria-label="Notificări">
+          <span data-ico="bell" data-size="24"></span>
+          <span class="topbar__bell-n" id="topbar-bell-n" hidden></span>
+        </a>
+      </div>
+      <div class="topbar__user" id="topbar-user"></div>
+    </div>
+  </header>
+</div>
+
+<div class="shell">
+  <nav class="sidenav" id="sidenav"></nav>
+  <main class="main" id="main"></main>
+</div>
+
+<div class="modal-root" id="modal-root" hidden></div>
+<div class="toasts" id="toasts"></div>
+
+<script src="js/data.js?v=258"></script>
+<script src="js/data-nivel1.js?v=258"></script>
+<script src="js/data-flows.js?v=258"></script>
+<script src="js/data-formulare-ordin.js?v=258"></script>
+<script src="js/data-casepis.js?v=258"></script>
+<script src="js/data-compensatii.js?v=258"></script>
+<script src="js/data-ancheta.js?v=258"></script>
+<script src="js/icons.js?v=258"></script>
+<script src="js/ui.js?v=258"></script>
+<script src="js/es-ui.js?v=258"></script>
+<script src="js/household.js?v=258"></script>
+<script src="js/data-scenarii.js?v=258"></script>
+<script src="js/data-platforma.js?v=258"></script>
+<script src="js/data-platforma-roluri.js?v=258"></script>
+<script src="js/screen-users.js?v=258"></script>
+<script src="js/screen-cases-prod.js?v=258"></script>
+<script src="js/formulare-pas.js?v=258"></script>
+<script src="js/screen-case-prod.js?v=258"></script>
+<script src="js/screen-household.js?v=258"></script>
+<script src="js/screen-platforma.js?v=258"></script>
+<script src="js/screen-platforma-roluri.js?v=258"></script>
+<script src="js/screen-platforma-autentificare.js?v=258"></script>
+<script src="js/screen-casepis.js?v=258"></script>
+<script src="js/screen-formbuilder.js?v=258"></script>
+<script src="js/screen-signature.js?v=258"></script>
+<script src="js/screen-compensatii.js?v=258"></script>
+<script src="js/screen-ancheta.js?v=258"></script>
+<script src="js/data-scenarii-compensatii.js?v=258"></script>
+<script src="js/screen-case-actions.js?v=258"></script>
+<script src="js/app.js?v=258"></script>
+</body>
+</html>
