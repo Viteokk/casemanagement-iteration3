@@ -172,28 +172,6 @@ DB.formulareOrdin = [
       "dependsOn": null,
       "dependsValue": null,
       "tooltip": ""
-     },
-     {
-      "id": "q10",
-      "text": "Reprezentant legal / persoană de sprijin",
-      "type": "Text deschis",
-      "required": false,
-      "options": [],
-      "conditional": false,
-      "dependsOn": null,
-      "dependsValue": null,
-      "tooltip": ""
-     },
-     {
-      "id": "q11",
-      "text": "Date contact",
-      "type": "Text deschis",
-      "required": false,
-      "options": [],
-      "conditional": false,
-      "dependsOn": null,
-      "dependsValue": null,
-      "tooltip": ""
      }
     ]
    },
@@ -202,7 +180,7 @@ DB.formulareOrdin = [
     "title": "III. Date despre agresor",
     "questions": [
      {
-      "id": "q12",
+      "id": "q10",
       "text": "Agresor: nume, prenume",
       "type": "Text deschis",
       "required": false,
@@ -213,18 +191,18 @@ DB.formulareOrdin = [
       "tooltip": ""
      },
      {
-      "id": "q13",
+      "id": "q11",
       "text": "Relația cu victima",
       "type": "Alegere unica",
       "required": true,
       "options": [
        {
-        "id": "q13_o1",
+        "id": "q11_o1",
         "text": "În condiția de conlocuire",
         "score": 0
        },
        {
-        "id": "q13_o2",
+        "id": "q11_o2",
         "text": "În condiția de locuire separată",
         "score": 0
        }
@@ -235,7 +213,7 @@ DB.formulareOrdin = [
       "tooltip": ""
      },
      {
-      "id": "q14",
+      "id": "q12",
       "text": "Date cunoscute despre agresor (vârstă, ocupație, domiciliu, antecedente, consum alcool/droguri, acces la arme, probleme de sănătate mintală, alte informații relevante)",
       "type": "Text deschis",
       "required": false,
@@ -246,18 +224,18 @@ DB.formulareOrdin = [
       "tooltip": ""
      },
      {
-      "id": "q15",
+      "id": "q13",
       "text": "Locuiește cu victima?",
       "type": "Da/Nu",
       "required": false,
       "options": [
        {
-        "id": "q15_o1",
+        "id": "q13_o1",
         "text": "Da",
         "score": 0
        },
        {
-        "id": "q15_o2",
+        "id": "q13_o2",
         "text": "Nu",
         "score": 0
        }
@@ -268,18 +246,18 @@ DB.formulareOrdin = [
       "tooltip": ""
      },
      {
-      "id": "q16",
+      "id": "q14",
       "text": "Are acces la victimă/copii?",
       "type": "Da/Nu",
       "required": false,
       "options": [
        {
-        "id": "q16_o1",
+        "id": "q14_o1",
         "text": "Da",
         "score": 0
        },
        {
-        "id": "q16_o2",
+        "id": "q14_o2",
         "text": "Nu",
         "score": 0
        }
@@ -296,33 +274,33 @@ DB.formulareOrdin = [
     "title": "IV. Tipurile de violență în familie identificate",
     "questions": [
      {
-      "id": "q17",
+      "id": "q15",
       "text": "Tipurile de violență prezente",
       "type": "Alegere multipla",
       "required": false,
       "options": [
        {
-        "id": "q17_o1",
+        "id": "q15_o1",
         "text": "Fizică",
         "score": 0
        },
        {
-        "id": "q17_o2",
+        "id": "q15_o2",
         "text": "Psihologică",
         "score": 0
        },
        {
-        "id": "q17_o3",
+        "id": "q15_o3",
         "text": "Sexuală",
         "score": 0
        },
        {
-        "id": "q17_o4",
+        "id": "q15_o4",
         "text": "Economică",
         "score": 0
        },
        {
-        "id": "q17_o5",
+        "id": "q15_o5",
         "text": "Spirituală",
         "score": 0
        }
@@ -333,18 +311,18 @@ DB.formulareOrdin = [
       "tooltip": ""
      },
      {
-      "id": "q18",
+      "id": "q16",
       "text": "Mediul în care s-a produs violența",
       "type": "Alegere multipla",
       "required": false,
       "options": [
        {
-        "id": "q18_o1",
+        "id": "q16_o1",
         "text": "Mediu fizic",
         "score": 0
        },
        {
-        "id": "q18_o2",
+        "id": "q16_o2",
         "text": "Mediu digital",
         "score": 0
        }
@@ -355,7 +333,7 @@ DB.formulareOrdin = [
       "tooltip": ""
      },
      {
-      "id": "q19",
+      "id": "q17",
       "text": "Descriere scurtă / sursă",
       "type": "Text deschis",
       "required": false,
@@ -372,8 +350,62 @@ DB.formulareOrdin = [
     "title": "V.A. Întrebări care califică automat RISC ÎNALT",
     "questions": [
      {
-      "id": "q20",
+      "id": "q18",
       "text": "Victima declară că se teme pentru viața sa sau pentru viața copiilor/persoanelor dependente.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q18_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q18_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q18_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q19",
+      "text": "Agresorul a amenințat victima, copiii sau alte persoane cu moartea ori cu vătămări grave.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q19_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q19_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q19_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q20",
+      "text": "Agresorul are acces la arme/ la obiecte care pot fi folosite pentru vătămare gravă.",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -400,7 +432,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q21",
-      "text": "Agresorul a amenințat victima, copiii sau alte persoane cu moartea ori cu vătămări grave.",
+      "text": "A existat strangulare, sufocare sau blocarea respirației victimei.",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -427,7 +459,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q22",
-      "text": "Agresorul are acces la arme/ la obiecte care pot fi folosite pentru vătămare gravă.",
+      "text": "Există violență sexuală, constrângere sexuală sau amenințare cu violență sexuală.",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -454,7 +486,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q23",
-      "text": "A existat strangulare, sufocare sau blocarea respirației victimei.",
+      "text": "Violența a devenit mai frecventă, mai gravă sau mai imprevizibilă.",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -481,7 +513,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q24",
-      "text": "Există violență sexuală, constrângere sexuală sau amenințare cu violență sexuală.",
+      "text": "Agresorul urmărește, hărțuiește sau contactează insistent victima, prin telefon, mesaje, aplicații sau rețele sociale.",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -508,7 +540,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q25",
-      "text": "Violența a devenit mai frecventă, mai gravă sau mai imprevizibilă.",
+      "text": "Agresorul a încălcat ordinul de restricție, ordonanța de protecție sau alte măsuri impuse.",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -535,7 +567,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q26",
-      "text": "Agresorul urmărește, hărțuiește sau contactează insistent victima, prin telefon, mesaje, aplicații sau rețele sociale.",
+      "text": "Victima s-a separat recent, încearcă să se separe sau agresorul amenință cu consecințe dacă pleacă.",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -562,7 +594,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q27",
-      "text": "Agresorul a încălcat ordinul de restricție, ordonanța de protecție sau alte măsuri impuse.",
+      "text": "Agresorul locuiește cu victima și victima nu are posibilitatea reală de a sta în siguranță.",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -589,7 +621,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q28",
-      "text": "Victima s-a separat recent, încearcă să se separe sau agresorul amenință cu consecințe dacă pleacă.",
+      "text": "Agresorul are acces direct și necontrolat la victimă sau copii, iar victima nu poate evita contactul.",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -616,7 +648,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q29",
-      "text": "Agresorul locuiește cu victima și victima nu are posibilitatea reală de a sta în siguranță.",
+      "text": "Există abuz asupra copilului sau risc imediat pentru copil/persoană dependentă.",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -643,7 +675,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q30",
-      "text": "Agresorul are acces direct și necontrolat la victimă sau copii, iar victima nu poate evita contactul.",
+      "text": "Agresorul controlează sever deplasările, telefonul, actele, banii, munca, studiile sau contactele victimei, astfel încât victima nu poate cere ajutor în siguranță.",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -670,7 +702,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q31",
-      "text": "Există abuz asupra copilului sau risc imediat pentru copil/persoană dependentă.",
+      "text": "Există risc ca agresorul să localizeze victima prin telefon, aplicații, GPS, conturi online, rude sau alte persoane.",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -697,7 +729,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q32",
-      "text": "Agresorul controlează sever deplasările, telefonul, actele, banii, munca, studiile sau contactele victimei, astfel încât victima nu poate cere ajutor în siguranță.",
+      "text": "Agresorul amenință că va publica imagini, conversații, date personale sau alte informații intime/private pentru a controla sau forța victima.",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -724,7 +756,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q33",
-      "text": "Există risc ca agresorul să localizeze victima prin telefon, aplicații, GPS, conturi online, rude sau alte persoane.",
+      "text": "Managerul de caz apreciază, pe baza informațiilor disponibile, că siguranța victimei sau a copiilor/persoanelor dependente este grav afectată.",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -748,10 +780,16 @@ DB.formulareOrdin = [
       "dependsOn": null,
       "dependsValue": null,
       "tooltip": ""
-     },
+     }
+    ]
+   },
+   {
+    "id": "s6",
+    "title": "V.B. Indicatori pentru RISC MEDIU",
+    "questions": [
      {
       "id": "q34",
-      "text": "Agresorul amenință că va publica imagini, conversații, date personale sau alte informații intime/private pentru a controla sau forța victima.",
+      "text": "1. Indicator / întrebare de evaluare",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -778,7 +816,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q35",
-      "text": "Managerul de caz apreciază, pe baza informațiilor disponibile, că siguranța victimei sau a copiilor/persoanelor dependente este grav afectată.",
+      "text": "Au existat episoade repetate de violență fizică, verbală, psihologică, economică sau sexuală, fără vătămări grave?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -802,16 +840,10 @@ DB.formulareOrdin = [
       "dependsOn": null,
       "dependsValue": null,
       "tooltip": ""
-     }
-    ]
-   },
-   {
-    "id": "s6",
-    "title": "V.B. Indicatori pentru RISC MEDIU",
-    "questions": [
+     },
      {
       "id": "q36",
-      "text": "1. Indicator / întrebare de evaluare",
+      "text": "Violența s-a repetat în ultimele luni, dar fără amenințări cu moartea/vătămări grave?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -838,7 +870,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q37",
-      "text": "Au existat episoade repetate de violență fizică, verbală, psihologică, economică sau sexuală, fără vătămări grave?",
+      "text": "Victima declară că îi este frică de agresor, dar nu spune că se teme că va fi omorâtă/rănită grav?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -865,7 +897,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q38",
-      "text": "Violența s-a repetat în ultimele luni, dar fără amenințări cu moartea/vătămări grave?",
+      "text": "Agresorul controlează deplasările victimei, comunicarea, banii, actele, telefonul sau deciziile personale?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -892,7 +924,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q39",
-      "text": "Victima declară că îi este frică de agresor, dar nu spune că se teme că va fi omorâtă/rănită grav?",
+      "text": "Agresorul verifică telefonul, mesajele, rețelele sociale sau contactează insistent victima, fără pericol imediat identificat?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -919,7 +951,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q40",
-      "text": "Agresorul controlează deplasările victimei, comunicarea, banii, actele, telefonul sau deciziile personale?",
+      "text": "Agresorul izolează victima de familie, prieteni, vecini sau servicii de suport?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -946,7 +978,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q41",
-      "text": "Agresorul verifică telefonul, mesajele, rețelele sociale sau contactează insistent victima, fără pericol imediat identificat?",
+      "text": "Agresorul manifestă gelozie excesivă, posesivitate sau suspiciuni repetate?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -973,7 +1005,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q42",
-      "text": "Agresorul izolează victima de familie, prieteni, vecini sau servicii de suport?",
+      "text": "Au existat conflicte care au degenerat în împingere, lovire, intimidare sau distrugere de bunuri, fără vătămări grave?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1000,7 +1032,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q43",
-      "text": "Agresorul manifestă gelozie excesivă, posesivitate sau suspiciuni repetate?",
+      "text": "Agresorul a distrus obiecte, acte, telefon, haine, mobilier sau alte bunuri ale victimei?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1027,7 +1059,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q44",
-      "text": "Au existat conflicte care au degenerat în împingere, lovire, intimidare sau distrugere de bunuri, fără vătămări grave?",
+      "text": "Agresorul amenință victima cu evacuarea din locuință, retragerea banilor, luarea copiilor sau alte forme de presiune, fără amenințări directe de vătămare gravă?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1054,7 +1086,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q45",
-      "text": "Agresorul a distrus obiecte, acte, telefon, haine, mobilier sau alte bunuri ale victimei?",
+      "text": "Agresorul folosește copiii pentru presiune, șantaj, control/transmiterea mesajelor către victimă?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1081,7 +1113,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q46",
-      "text": "Agresorul amenință victima cu evacuarea din locuință, retragerea banilor, luarea copiilor sau alte forme de presiune, fără amenințări directe de vătămare gravă?",
+      "text": "Copiii au fost martori la violență, certuri grave, intimidare sau control?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1108,7 +1140,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q47",
-      "text": "Agresorul folosește copiii pentru presiune, șantaj, control/transmiterea mesajelor către victimă?",
+      "text": "Victima depinde de agresor financiar, locativ, administrativ sau în îngrijirea copiilor?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1135,7 +1167,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q48",
-      "text": "Copiii au fost martori la violență, certuri grave, intimidare sau control?",
+      "text": "Victima are sprijin limitat din partea familiei, prietenilor sau comunității?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1162,7 +1194,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q49",
-      "text": "Victima depinde de agresor financiar, locativ, administrativ sau în îngrijirea copiilor?",
+      "text": "Victima a mai cerut ajutor pentru conflicte similare, dar fără episoade anterioare grave de tip amenințări cu moartea, arme, strangulare/sufocare sau vătămări grave?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1189,7 +1221,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q50",
-      "text": "Victima are sprijin limitat din partea familiei, prietenilor sau comunității?",
+      "text": "Agresorul consumă alcool sau alte substanțe, iar consumul este asociat cu certuri, intimidare sau agresivitate?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1216,7 +1248,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q51",
-      "text": "Victima a mai cerut ajutor pentru conflicte similare, dar fără episoade anterioare grave de tip amenințări cu moartea, arme, strangulare/sufocare sau vătămări grave?",
+      "text": "Agresorul are comportament impulsiv, posesiv sau imprevizibil, dar nu au fost identificate acțiuni de pericol grav imediat?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1243,7 +1275,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q52",
-      "text": "Agresorul consumă alcool sau alte substanțe, iar consumul este asociat cu certuri, intimidare sau agresivitate?",
+      "text": "Victima consideră că situația se poate agrava dacă cere ajutor, depune plângere sau se separă?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1270,7 +1302,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q53",
-      "text": "Agresorul are comportament impulsiv, posesiv sau imprevizibil, dar nu au fost identificate acțiuni de pericol grav imediat?",
+      "text": "Au fost încălcate promisiuni, înțelegeri sau recomandări anterioare de a opri comportamentul violent?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1297,7 +1329,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q54",
-      "text": "Victima consideră că situația se poate agrava dacă cere ajutor, depune plângere sau se separă?",
+      "text": "Victima are nevoie de plan de siguranță, consiliere, sprijin juridic, psihologic, locativ sau economic pentru a preveni agravarea cazului?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1324,7 +1356,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q55",
-      "text": "Au fost încălcate promisiuni, înțelegeri sau recomandări anterioare de a opri comportamentul violent?",
+      "text": "Managerul de caz apreciază că situația poate escalada dacă nu se intervine.",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1348,10 +1380,16 @@ DB.formulareOrdin = [
       "dependsOn": null,
       "dependsValue": null,
       "tooltip": ""
-     },
+     }
+    ]
+   },
+   {
+    "id": "s7",
+    "title": "V.C. Condiții pentru RISC SCĂZUT",
+    "questions": [
      {
       "id": "q56",
-      "text": "Victima are nevoie de plan de siguranță, consiliere, sprijin juridic, psihologic, locativ sau economic pentru a preveni agravarea cazului?",
+      "text": "Incidentul relatat este izolat și nu au fost raportate episoade repetate de violență?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1378,7 +1416,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q57",
-      "text": "Managerul de caz apreciază că situația poate escalada dacă nu se intervine.",
+      "text": "Au existat amenințări cu moartea, cu vătămări grave sau cu răzbunarea?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1402,16 +1440,10 @@ DB.formulareOrdin = [
       "dependsOn": null,
       "dependsValue": null,
       "tooltip": ""
-     }
-    ]
-   },
-   {
-    "id": "s7",
-    "title": "V.C. Condiții pentru RISC SCĂZUT",
-    "questions": [
+     },
      {
       "id": "q58",
-      "text": "Incidentul relatat este izolat și nu au fost raportate episoade repetate de violență?",
+      "text": "Au existat loviri, strangulare/sufocare, folosirea armelor sau a obiectelor periculoase?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1438,7 +1470,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q59",
-      "text": "Au existat amenințări cu moartea, cu vătămări grave sau cu răzbunarea?",
+      "text": "Victima nu a avut nevoie de îngrijiri medicale din cauza incidentului",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1465,7 +1497,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q60",
-      "text": "Au existat loviri, strangulare/sufocare, folosirea armelor sau a obiectelor periculoase?",
+      "text": "Victima nu declară că se teme pentru viața sau integritatea sa fizică?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1492,7 +1524,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q61",
-      "text": "Victima nu a avut nevoie de îngrijiri medicale din cauza incidentului",
+      "text": "Victima spune că se simte în general în siguranță acasă sau în locul în care se află?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1519,7 +1551,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q62",
-      "text": "Victima nu declară că se teme pentru viața sau integritatea sa fizică?",
+      "text": "Agresorul nu controlează deplasările, telefonul, banii, actele, relațiile/deciziile victimei?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1546,7 +1578,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q63",
-      "text": "Victima spune că se simte în general în siguranță acasă sau în locul în care se află?",
+      "text": "Există urmărire, supraveghere, hărțuire sau contactare insistentă împotriva voinței victimei?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1573,7 +1605,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q64",
-      "text": "Agresorul nu controlează deplasările, telefonul, banii, actele, relațiile/deciziile victimei?",
+      "text": "Există izolare a victimei de familie, prieteni, vecini sau servicii de suport?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1600,7 +1632,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q65",
-      "text": "Există urmărire, supraveghere, hărțuire sau contactare insistentă împotriva voinței victimei?",
+      "text": "Există presiuni asupra victimei prin copii, bani, locuință, acte sau statut juridic?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1627,7 +1659,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q66",
-      "text": "Există izolare a victimei de familie, prieteni, vecini sau servicii de suport?",
+      "text": "Copiii au fost implicați direct și nu au fost expuși unui pericol imediat?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1654,7 +1686,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q67",
-      "text": "Există presiuni asupra victimei prin copii, bani, locuință, acte sau statut juridic?",
+      "text": "Au existat intervenții repetate ale poliției, asistenței sociale, medicului, rudelor sau vecinilor pentru situații similare?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1681,7 +1713,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q68",
-      "text": "Copiii au fost implicați direct și nu au fost expuși unui pericol imediat?",
+      "text": "Există ordonanță de protecție încălcată sau alte măsuri de protecție nerespectate?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1708,7 +1740,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q69",
-      "text": "Au existat intervenții repetate ale poliției, asistenței sociale, medicului, rudelor sau vecinilor pentru situații similare?",
+      "text": "Există semne că situația s-a agravat recent ca frecvență, intensitate sau severitate?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1735,7 +1767,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q70",
-      "text": "Există ordonanță de protecție încălcată sau alte măsuri de protecție nerespectate?",
+      "text": "Agresorul are comportament imprevizibil, amenințător, posesiv/extrem de gelos?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1762,7 +1794,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q71",
-      "text": "Există semne că situația s-a agravat recent ca frecvență, intensitate sau severitate?",
+      "text": "Consumul de alcool/alte substanțe este asociat cu agresivitate, amenințări/violență?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1789,7 +1821,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q72",
-      "text": "Agresorul are comportament imprevizibil, amenințător, posesiv/extrem de gelos?",
+      "text": "Victima are acces la telefon, acte, bani, locuință și persoane de sprijin?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1816,7 +1848,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q73",
-      "text": "Consumul de alcool/alte substanțe este asociat cu agresivitate, amenințări/violență?",
+      "text": "Victima poate cere ajutor fără teamă că situația se va agrava imediat?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1843,7 +1875,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q74",
-      "text": "Victima are acces la telefon, acte, bani, locuință și persoane de sprijin?",
+      "text": "Victima are o rețea minimă de sprijin: rude, prieteni, vecini, colegi/servicii sociale?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1870,7 +1902,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q75",
-      "text": "Victima poate cere ajutor fără teamă că situația se va agrava imediat?",
+      "text": "Managerul de caz identifică semne de risc mediu sau înalt după discuția cu victima și verificarea informațiilor disponibile?",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1894,10 +1926,16 @@ DB.formulareOrdin = [
       "dependsOn": null,
       "dependsValue": null,
       "tooltip": ""
-     },
+     }
+    ]
+   },
+   {
+    "id": "s8",
+    "title": "VI. Factori care pot crește prioritatea intervenției",
+    "questions": [
      {
       "id": "q76",
-      "text": "Victima are o rețea minimă de sprijin: rude, prieteni, vecini, colegi/servicii sociale?",
+      "text": "Victima este însărcinată sau a născut recent",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1924,7 +1962,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q77",
-      "text": "Managerul de caz identifică semne de risc mediu sau înalt după discuția cu victima și verificarea informațiilor disponibile?",
+      "text": "Victima are copii mici sau persoane dependente în îngrijire.",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1948,16 +1986,10 @@ DB.formulareOrdin = [
       "dependsOn": null,
       "dependsValue": null,
       "tooltip": ""
-     }
-    ]
-   },
-   {
-    "id": "s8",
-    "title": "VI. Factori care pot crește prioritatea intervenției",
-    "questions": [
+     },
      {
       "id": "q78",
-      "text": "Victima este însărcinată sau a născut recent",
+      "text": "Victima este în etate și se confruntă cu anumite dificultăți din cauza vîrstei",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -1984,7 +2016,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q79",
-      "text": "Victima are copii mici sau persoane dependente în îngrijire.",
+      "text": "Victima are dizabilitate fizică, intelectuală, psihosocială sau senzorială.",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -2011,7 +2043,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q80",
-      "text": "Victima este în etate și se confruntă cu anumite dificultăți din cauza vîrstei",
+      "text": "Victima are probleme serioase de sănătate fizică/mintală care necesită sprijin.",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -2038,7 +2070,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q81",
-      "text": "Victima are dizabilitate fizică, intelectuală, psihosocială sau senzorială.",
+      "text": "Victima este refugiată, migrantă, fără acte, fără locuință sau dependentă de agresor pentru statut/resurse.",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -2065,7 +2097,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q82",
-      "text": "Victima are probleme serioase de sănătate fizică/mintală care necesită sprijin.",
+      "text": "Victima se confruntă cu discriminare, bariere culturale, lingvistice, etnice, sociale sau administrative.",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -2092,7 +2124,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q83",
-      "text": "Victima este refugiată, migrantă, fără acte, fără locuință sau dependentă de agresor pentru statut/resurse.",
+      "text": "Victima este izolată social sau economic și nu are acces la resurse proprii.",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -2119,7 +2151,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q84",
-      "text": "Victima se confruntă cu discriminare, bariere culturale, lingvistice, etnice, sociale sau administrative.",
+      "text": "Starea psihoemoțională instabilă",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -2146,7 +2178,7 @@ DB.formulareOrdin = [
      },
      {
       "id": "q85",
-      "text": "Victima este izolată social sau economic și nu are acces la resurse proprii.",
+      "text": "Există gînduri suicidale",
       "required": false,
       "type": "Alegere unica",
       "options": [
@@ -2170,26 +2202,67 @@ DB.formulareOrdin = [
       "dependsOn": null,
       "dependsValue": null,
       "tooltip": ""
-     },
+     }
+    ]
+   },
+   {
+    "id": "s9",
+    "title": "VII. Măsuri imediate și sprijin recomandat",
+    "questions": [
      {
       "id": "q86",
-      "text": "Starea psihoemoțională instabilă",
+      "text": "Măsuri recomandate",
+      "type": "Alegere multipla",
       "required": false,
-      "type": "Alegere unica",
       "options": [
        {
         "id": "q86_o1",
-        "text": "Da",
+        "text": "Apel 112 / sesizarea poliției",
         "score": 0
        },
        {
         "id": "q86_o2",
-        "text": "Nu",
+        "text": "Solicitarea ordinului de restricție de urgență",
         "score": 0
        },
        {
         "id": "q86_o3",
-        "text": "Nu știu",
+        "text": "Solicitarea ordonanței de protecție",
+        "score": 0
+       },
+       {
+        "id": "q86_o4",
+        "text": "Plasament de urgență / adăpost",
+        "score": 0
+       },
+       {
+        "id": "q86_o5",
+        "text": "Îngrijiri medicale urgente",
+        "score": 0
+       },
+       {
+        "id": "q86_o6",
+        "text": "Examinare medico-legală",
+        "score": 0
+       },
+       {
+        "id": "q86_o7",
+        "text": "Sesizarea autorității tutelare pentru copil/persoană dependentă",
+        "score": 0
+       },
+       {
+        "id": "q86_o8",
+        "text": "Consiliere informațională privind drepturile și serviciile",
+        "score": 0
+       },
+       {
+        "id": "q86_o9",
+        "text": "Plan de siguranță",
+        "score": 0
+       },
+       {
+        "id": "q86_o10",
+        "text": "Alte măsuri",
         "score": 0
        }
       ],
@@ -2200,152 +2273,57 @@ DB.formulareOrdin = [
      },
      {
       "id": "q87",
-      "text": "Există gînduri suicidale",
-      "required": false,
-      "type": "Alegere unica",
-      "options": [
-       {
-        "id": "q87_o1",
-        "text": "Da",
-        "score": 0
-       },
-       {
-        "id": "q87_o2",
-        "text": "Nu",
-        "score": 0
-       },
-       {
-        "id": "q87_o3",
-        "text": "Nu știu",
-        "score": 0
-       }
-      ],
-      "conditional": false,
-      "dependsOn": null,
-      "dependsValue": null,
-      "tooltip": ""
-     }
-    ]
-   },
-   {
-    "id": "s9",
-    "title": "VII. Măsuri imediate și sprijin recomandat",
-    "questions": [
-     {
-      "id": "q88",
-      "text": "Măsuri recomandate",
-      "type": "Alegere multipla",
-      "required": false,
-      "options": [
-       {
-        "id": "q88_o1",
-        "text": "Apel 112 / sesizarea poliției",
-        "score": 0
-       },
-       {
-        "id": "q88_o2",
-        "text": "Solicitarea ordinului de restricție de urgență",
-        "score": 0
-       },
-       {
-        "id": "q88_o3",
-        "text": "Solicitarea ordonanței de protecție",
-        "score": 0
-       },
-       {
-        "id": "q88_o4",
-        "text": "Plasament de urgență / adăpost",
-        "score": 0
-       },
-       {
-        "id": "q88_o5",
-        "text": "Îngrijiri medicale urgente",
-        "score": 0
-       },
-       {
-        "id": "q88_o6",
-        "text": "Examinare medico-legală",
-        "score": 0
-       },
-       {
-        "id": "q88_o7",
-        "text": "Sesizarea autorității tutelare pentru copil/persoană dependentă",
-        "score": 0
-       },
-       {
-        "id": "q88_o8",
-        "text": "Consiliere informațională privind drepturile și serviciile",
-        "score": 0
-       },
-       {
-        "id": "q88_o9",
-        "text": "Plan de siguranță",
-        "score": 0
-       },
-       {
-        "id": "q88_o10",
-        "text": "Alte măsuri",
-        "score": 0
-       }
-      ],
-      "conditional": false,
-      "dependsOn": null,
-      "dependsValue": null,
-      "tooltip": ""
-     },
-     {
-      "id": "q89",
       "text": "Măsuri realizate în timpul evaluării",
       "type": "Alegere multipla",
       "required": false,
       "options": [
        {
-        "id": "q89_o1",
+        "id": "q87_o1",
         "text": "Apel 112 / sesizarea poliției",
         "score": 0
        },
        {
-        "id": "q89_o2",
+        "id": "q87_o2",
         "text": "Solicitarea ordinului de restricție de urgență",
         "score": 0
        },
        {
-        "id": "q89_o3",
+        "id": "q87_o3",
         "text": "Solicitarea ordonanței de protecție",
         "score": 0
        },
        {
-        "id": "q89_o4",
+        "id": "q87_o4",
         "text": "Plasament de urgență / adăpost",
         "score": 0
        },
        {
-        "id": "q89_o5",
+        "id": "q87_o5",
         "text": "Îngrijiri medicale urgente",
         "score": 0
        },
        {
-        "id": "q89_o6",
+        "id": "q87_o6",
         "text": "Examinare medico-legală",
         "score": 0
        },
        {
-        "id": "q89_o7",
+        "id": "q87_o7",
         "text": "Sesizarea autorității tutelare pentru copil/persoană dependentă",
         "score": 0
        },
        {
-        "id": "q89_o8",
+        "id": "q87_o8",
         "text": "Consiliere informațională privind drepturile și serviciile",
         "score": 0
        },
        {
-        "id": "q89_o9",
+        "id": "q87_o9",
         "text": "Plan de siguranță",
         "score": 0
        },
        {
-        "id": "q89_o10",
+        "id": "q87_o10",
         "text": "Alte măsuri",
         "score": 0
        }
@@ -2356,7 +2334,7 @@ DB.formulareOrdin = [
       "tooltip": ""
      },
      {
-      "id": "q90",
+      "id": "q88",
       "text": "Instituție/responsabil, observații",
       "type": "Text deschis",
       "required": false,
@@ -2373,7 +2351,7 @@ DB.formulareOrdin = [
     "title": "VIII. Întocmirea Planului de siguranță",
     "questions": [
      {
-      "id": "q91",
+      "id": "q89",
       "text": "Loc sigur pentru următoarele 24-72 ore — decizie / acțiune, responsabil, termen",
       "type": "Text deschis",
       "required": false,
@@ -2384,7 +2362,7 @@ DB.formulareOrdin = [
       "tooltip": "Se stabilește locul unde victima poate merge în siguranță: la o persoană de încredere, într-un serviciu de plasament/adăpost sau într-un alt spațiu sigur. Se verifică dacă agresorul cunoaște adresa și dacă poate ajunge acolo."
      },
      {
-      "id": "q92",
+      "id": "q90",
       "text": "Persoană de sprijin contactată în siguranță — decizie / acțiune, responsabil, termen",
       "type": "Text deschis",
       "required": false,
@@ -2395,7 +2373,7 @@ DB.formulareOrdin = [
       "tooltip": "Se identifică o persoană de încredere care poate fi contactată fără a crește riscul. Se stabilește modalitatea sigură de contact și, după caz, un mesaj scurt/cod convenit cu victima pentru situații urgente."
      },
      {
-      "id": "q93",
+      "id": "q91",
       "text": "Documente, bani, medicamente, acte copii — decizie / acțiune, responsabil, termen",
       "type": "Text deschis",
       "required": false,
@@ -2406,7 +2384,7 @@ DB.formulareOrdin = [
       "tooltip": "Se stabilește ce documente și bunuri necesare trebuie pregătite sau recuperate în siguranță: acte de identitate, acte ale copiilor, carduri, bani, medicamente, rețete, telefon, încărcător, chei, haine de schimb. Dacă nu este sigur să fie luate imediat, se identifică o soluție alternativă."
      },
      {
-      "id": "q94",
+      "id": "q92",
       "text": "Transport și comunicare sigură — decizie / acțiune, responsabil, termen",
       "type": "Text deschis",
       "required": false,
@@ -2417,7 +2395,7 @@ DB.formulareOrdin = [
       "tooltip": "Se stabilește cum poate ajunge victima într-un loc sigur: transport propriu, persoană de sprijin, serviciu social, poliție, ambulanță sau altă soluție sigură. Se stabilește numărul de telefon care poate fi folosit fără risc și dacă pot fi lăsate mesaje."
      },
      {
-      "id": "q95",
+      "id": "q93",
       "text": "Schimbare parole / verificare localizare / securizare telefon — decizie / acțiune, responsabil, termen",
       "type": "Text deschis",
       "required": false,
@@ -2428,7 +2406,7 @@ DB.formulareOrdin = [
       "tooltip": "Se verifică dacă agresorul are acces la telefon, parole, conturi, aplicații de localizare sau rețele sociale. Se stabilește dacă este sigură schimbarea parolelor, dezactivarea localizării, deconectarea conturilor de pe alte dispozitive sau folosirea unui alt telefon. Acțiunile se fac numai dacă nu cresc riscul."
      },
      {
-      "id": "q96",
+      "id": "q94",
       "text": "Măsuri pentru copii/persoane dependente — decizie / acțiune, responsabil, termen",
       "type": "Text deschis",
       "required": false,
@@ -2439,7 +2417,7 @@ DB.formulareOrdin = [
       "tooltip": "Se stabilește unde se află copiii sau persoanele dependente, dacă sunt în siguranță și cine îi poate prelua sau însoți. Dacă există risc pentru copil sau persoană dependentă, se sesizează autoritatea tutelară/autoritatea competentă și se stabilesc măsuri urgente."
      },
      {
-      "id": "q97",
+      "id": "q95",
       "text": "Informare despre drepturi — decizie / acțiune, responsabil, termen",
       "type": "Text deschis",
       "required": false,
@@ -2450,7 +2428,7 @@ DB.formulareOrdin = [
       "tooltip": "Se stabilesc instituțiile sau serviciile care trebuie contactate: poliția/112, serviciul de asistență socială, serviciul specializat pentru victimele violenței în familie, serviciul medical, autoritatea tutelară, asistență juridică, consiliere psihologică. Victima este informată despre măsurile de protecție disponibile, inclusiv ordin de restricție de urgență, ordonanță de protecție, plasament de urgență, asistență medicală, examinare medico-legală, consiliere și alte servicii relevante. Se stabilește ce măsură poate fi solicitată imediat."
      },
      {
-      "id": "q98",
+      "id": "q96",
       "text": "Data revizuirii evaluării — decizie / acțiune, responsabil, termen",
       "type": "Text deschis",
       "required": false,
@@ -2461,7 +2439,7 @@ DB.formulareOrdin = [
       "tooltip": "Se stabilește data și modalitatea sigură de contact pentru revizuirea planului de siguranță și a nivelului de risc. Revizuirea se face mai devreme dacă are loc un incident nou, dacă agresorul află despre măsuri sau dacă situația se agravează."
      },
      {
-      "id": "q99",
+      "id": "q97",
       "text": "Observații ale managerului de caz",
       "type": "Text deschis",
       "required": false,
@@ -2472,8 +2450,41 @@ DB.formulareOrdin = [
       "tooltip": ""
      },
      {
-      "id": "q100",
+      "id": "q98",
       "text": "Planul a fost discutat cu victima",
+      "type": "Da/Nu",
+      "required": false,
+      "options": [
+       {
+        "id": "q98_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q98_o2",
+        "text": "Nu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q99",
+      "text": "Motivul",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "dependsOn": "q98",
+      "dependsValue": "Nu",
+      "conditional": true,
+      "tooltip": ""
+     },
+     {
+      "id": "q100",
+      "text": "Victima poate păstra în siguranță o copie a planului",
       "type": "Da/Nu",
       "required": false,
       "options": [
@@ -2495,39 +2506,6 @@ DB.formulareOrdin = [
      },
      {
       "id": "q101",
-      "text": "Motivul",
-      "type": "Text deschis",
-      "required": false,
-      "options": [],
-      "dependsOn": "q100",
-      "dependsValue": "Nu",
-      "conditional": true,
-      "tooltip": ""
-     },
-     {
-      "id": "q102",
-      "text": "Victima poate păstra în siguranță o copie a planului",
-      "type": "Da/Nu",
-      "required": false,
-      "options": [
-       {
-        "id": "q102_o1",
-        "text": "Da",
-        "score": 0
-       },
-       {
-        "id": "q102_o2",
-        "text": "Nu",
-        "score": 0
-       }
-      ],
-      "conditional": false,
-      "dependsOn": null,
-      "dependsValue": null,
-      "tooltip": ""
-     },
-     {
-      "id": "q103",
       "text": "Data întocmirii planului",
       "type": "Data",
       "required": false,
@@ -2544,23 +2522,23 @@ DB.formulareOrdin = [
     "title": "IX. Statutul cazului",
     "questions": [
      {
-      "id": "q104",
+      "id": "q102",
       "text": "Caz de violență în familie",
       "type": "Alegere unica",
       "required": true,
       "options": [
        {
-        "id": "q104_o1",
+        "id": "q102_o1",
         "text": "Confirmat",
         "score": 0
        },
        {
-        "id": "q104_o2",
+        "id": "q102_o2",
         "text": "Necesită verificare suplimentară",
         "score": 0
        },
        {
-        "id": "q104_o3",
+        "id": "q102_o3",
         "text": "Infirmat",
         "score": 0
        }
@@ -2573,7 +2551,7 @@ DB.formulareOrdin = [
     ]
    }
   ],
-  "statusQuestion": "q104"
+  "statusQuestion": "q102"
  },
  {
   "id": "anexa-20",
@@ -19221,28 +19199,11 @@ DB.formulareOrdin = [
   "document": null,
   "sections": [
    {
-    "id": "s1",
-    "title": "Încheiat între",
-    "questions": [
-     {
-      "id": "q1",
-      "text": "Reprezentantul legal/Responsabilul legal",
-      "type": "Text deschis",
-      "required": false,
-      "options": [],
-      "conditional": false,
-      "dependsOn": null,
-      "dependsValue": null,
-      "tooltip": ""
-     }
-    ]
-   },
-   {
-    "id": "s3",
+    "id": "s2",
     "title": "Semnarea",
     "questions": [
      {
-      "id": "q2",
+      "id": "q1",
       "text": "Data",
       "type": "Data",
       "required": true,
@@ -19253,18 +19214,18 @@ DB.formulareOrdin = [
       "tooltip": "1) Beneficiarul și, după caz, reprezentantul legal sau responsabilul legal a participat la evaluarea situației și la elaborarea Planului Individualizat de Asistență (PIA) și își exprimă acordul de a participa activ la realizarea măsurilor stabilite în acesta.\n2) Managerul de caz a informat beneficiarul cu privire la scopul managementului de caz, etapele procesului, drepturile și responsabilitățile părților, precum și măsurile planificate pentru depășirea situației de dificultate.\n3) Beneficiarul se obligă: a) să participe activ la implementarea măsurilor prevăzute în PIA; b) să furnizeze informații complete și veridice referitoare la situația sa; c) să informeze managerul de caz despre orice schimbare semnificativă care poate influența implementarea PIA; d) să coopereze cu specialiștii și profesioniștii implicați în implementarea măsurilor prevăzute în PIA.\n4) Beneficiarul își exprimă acordul ca informațiile relevante privind situația sa să fie examinate și utilizate de către specialiștii și profesioniștii implicați în managementul de caz, exclusiv în scopul evaluării situației, planificării, implementării și monitorizării măsurilor de suport, cu respectarea legislației privind protecția datelor cu caracter personal.\n5) Managerul de caz se obligă: a) să respecte drepturile, demnitatea și interesul beneficiarului; b) să asigure confidențialitatea informațiilor obținute în procesul de management de caz; c) să informeze beneficiarul despre măsurile planificate și evoluția implementării acestora; d) să faciliteze accesul beneficiarului la servicii sociale, prestații sociale și alte forme de suport relevante.\n6) Beneficiarul confirmă că a fost informat despre faptul că refuzul repetat de colaborare, neparticiparea nejustificată la activitățile stabilite sau neîndeplinirea angajamentelor asumate pot determina revizuirea măsurilor prevăzute în PIA și, după caz, închiderea cazului, în conformitate cu prevederile procedurii de management de caz."
      },
      {
-      "id": "q3",
+      "id": "q2",
       "text": "Acordul a fost semnat de beneficiar",
       "type": "Da/Nu",
       "required": true,
       "options": [
        {
-        "id": "q3_o1",
+        "id": "q2_o1",
         "text": "Da",
         "score": 0
        },
        {
-        "id": "q3_o2",
+        "id": "q2_o2",
         "text": "Nu",
         "score": 0
        }
@@ -19275,12 +19236,12 @@ DB.formulareOrdin = [
       "tooltip": ""
      },
      {
-      "id": "q4",
+      "id": "q3",
       "text": "Motivul refuzului",
       "type": "Text deschis",
       "required": false,
       "options": [],
-      "dependsOn": "q3",
+      "dependsOn": "q2",
       "dependsValue": "Nu",
       "conditional": true,
       "tooltip": ""
@@ -19312,17 +19273,6 @@ DB.formulareOrdin = [
     "questions": [
      {
       "id": "q1",
-      "text": "Nr. referirii",
-      "type": "Text deschis",
-      "required": false,
-      "options": [],
-      "conditional": false,
-      "dependsOn": null,
-      "dependsValue": null,
-      "tooltip": ""
-     },
-     {
-      "id": "q2",
       "text": "Data referirii",
       "type": "Data",
       "required": true,
@@ -19333,90 +19283,10 @@ DB.formulareOrdin = [
       "tooltip": ""
      },
      {
-      "id": "q3",
-      "text": "Telefon beneficiar",
-      "type": "Text deschis",
-      "required": false,
-      "options": [],
-      "conditional": false,
-      "dependsOn": null,
-      "dependsValue": null,
-      "tooltip": ""
-     },
-     {
-      "id": "q4",
-      "text": "Reprezentant legal / responsabil legal (după caz)",
-      "type": "Text deschis",
-      "required": false,
-      "options": [],
-      "conditional": false,
-      "dependsOn": null,
-      "dependsValue": null,
-      "tooltip": ""
-     },
-     {
-      "id": "q5",
-      "text": "Referit la organizația",
-      "type": "Text deschis",
-      "required": true,
-      "options": [],
-      "prefill": "masuraReferire",
-      "conditional": false,
-      "dependsOn": null,
-      "dependsValue": null,
-      "tooltip": ""
-     },
-     {
-      "id": "q6",
-      "text": "Tipul de vulnerabilitate",
-      "type": "Text deschis",
-      "required": false,
-      "options": [],
-      "prefill": "riscReferire",
-      "conditional": false,
-      "dependsOn": null,
-      "dependsValue": null,
-      "tooltip": ""
-     },
-     {
-      "id": "q7",
+      "id": "q2",
       "text": "Motivul referirii",
       "type": "Text deschis",
       "required": true,
-      "options": [],
-      "conditional": false,
-      "dependsOn": null,
-      "dependsValue": null,
-      "tooltip": ""
-     }
-    ]
-   },
-   {
-    "id": "s2",
-    "title": "Coordonat de",
-    "questions": [
-     {
-      "id": "q8",
-      "text": "Șeful SASC / Șeful DPCF — nume și prenume",
-      "type": "Text deschis",
-      "required": false,
-      "options": [],
-      "conditional": false,
-      "dependsOn": null,
-      "dependsValue": null,
-      "tooltip": ""
-     }
-    ]
-   },
-   {
-    "id": "s3",
-    "title": "Aprobat",
-    "questions": [
-     {
-      "id": "q9",
-      "text": "Șeful STAS — nume și prenume",
-      "type": "Text deschis",
-      "required": false,
       "options": [],
       "conditional": false,
       "dependsOn": null,

@@ -157,9 +157,7 @@ const anexa4 = {
       { key: 'ii', title: ro('II. Date despre beneficiar(ă)/victimă'), questions: [
         { kind: 'confirmation', key: 'locuintaSigura', text: ro('Locuință sigură acum?'), options: opts(DA_NU) },
         { kind: 'text', key: 'limba', text: ro('Limba de comunicare') },
-        { kind: 'confirmation', key: 'interpret', text: ro('Are nevoie de interpret / suport accesibil?'), options: opts(DA_NU) },
-        { kind: 'text', key: 'reprezentant', text: ro('Reprezentant legal / persoană de sprijin') },
-        { kind: 'text', key: 'contact', text: ro('Date contact') }
+        { kind: 'confirmation', key: 'interpret', text: ro('Are nevoie de interpret / suport accesibil?'), options: opts(DA_NU) }
       ] },
       { key: 'iii', title: ro('III. Date despre agresor'), questions: [
         { kind: 'text', key: 'agresor', text: ro('Agresor: nume, prenume') },
@@ -248,9 +246,6 @@ const anexa1 = {
   title: ro('Acord de colaborare între Beneficiar și Manager de caz'),
   display: { stage: 'PiaPreparation', rule: { type: 'always' } },
   content: { sections: [
-    { key: 'parti', title: ro('Încheiat între'), questions: [
-      { kind: 'text', key: 'reprezentant', text: ro('Reprezentantul legal/Responsabilul legal') }
-    ] },
     { key: 'confirmari', title: ro('Prin semnarea prezentului acord, părțile confirmă că'), questions: [
       { kind: 'info', key: 'lista', items: angajamente.map(ro) }
     ] },
@@ -269,19 +264,8 @@ const anexa14 = {
   display: { stage: 'PiaExecution', rule: { type: 'measure', any: ['Referire la alte servicii'] } },
   content: { sections: [
     { key: 'i', title: ro('Date privind referirea'), questions: [
-      { kind: 'text', key: 'nr', text: ro('Nr. referirii') },
       { kind: 'date', key: 'data', text: ro('Data referirii'), required: true },
-      { kind: 'text', key: 'telefon', text: ro('Telefon beneficiar') },
-      { kind: 'text', key: 'reprezentant', text: ro('Reprezentant legal / responsabil legal (după caz)') },
-      { kind: 'text', key: 'organizatia', text: ro('Referit la organizația'), required: true, prefill: 'masuraReferire' },
-      { kind: 'text', key: 'vulnerabilitate', text: ro('Tipul de vulnerabilitate'), prefill: 'riscReferire' },
       { kind: 'textarea', key: 'motiv', text: ro('Motivul referirii'), required: true }
-    ] },
-    { key: 'ii', title: ro('Coordonat de'), questions: [
-      { kind: 'text', key: 'sefSasc', text: ro('Șeful SASC / Șeful DPCF — nume și prenume') }
-    ] },
-    { key: 'iii', title: ro('Aprobat'), questions: [
-      { kind: 'text', key: 'sefStas', text: ro('Șeful STAS — nume și prenume') }
     ] }
   ] }
 };
@@ -335,7 +319,6 @@ function toFB(t) {
       const n = { id, text: q.text.ro, type: TIP[q.kind] || 'Text deschis', required: !!q.required,
         options: q.options ? optiuni(q.options.map(o => o.value), id) : [] };
       if (q.visibleWhen && byKey[q.visibleWhen.key]) { n.dependsOn = byKey[q.visibleWhen.key].id; n.dependsValue = q.visibleWhen.equals; }
-      if (q.prefill) n.prefill = q.prefill;
       if (q.effect) { n.effect = q.effect; n.options.forEach((o, i) => { o.risc = q.options[i].risc || null; }); }
       byKey[q.key] = push(n);
     });

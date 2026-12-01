@@ -127,7 +127,7 @@ var FormularePas = (function () {
      eticheta, „*” la obligatorii și „?” cu sugestia; în dreapta, panoul cu scorul total
      și scorul pe secțiuni. */
   function randor(c, t, R, rr) {
-    var form = el('div.fbr__form', [ identificare(c, t) ]);
+    var form = el('div.fbr__form');
     t.sections.forEach(function (s) {
       form.appendChild(el('div.fbr__section', [
         el('div.fbr__sectionhead', [ el('span.fbr__dot'), el('h3', s.title) ]),
@@ -196,21 +196,7 @@ var FormularePas = (function () {
     UI.toast('Formular finalizat', t.name, 'ok');
   }
 
-  /* Datele de identificare vin din caz și nu se editează în formular. */
-  function identificare(c, t) {
-    var m = DB.user ? DB.user(c.manager) : null;
-    var perechi = [
-      [ 'Caz nr.', c.id ], [ 'Beneficiar', c.beneficiar ], [ 'IDNP', c.idnp ],
-      [ 'Manager de caz', m ? m.nume : '—' ]
-    ];
-    if (t.document) perechi.push([ 'Nr. document', c.id + '_' + t.document ]);
-    return el('div.benegrid.fbr__id', perechi.map(function (p) {
-      return el('div.benegrid__item', [ el('span.benegrid__k', p[0]), el('span.benegrid__v', p[1] || '—') ]);
-    }));
-  }
-
   function intrebare(c, q, R, rr) {
-    if (q.prefill && R[q.id] === undefined) R[q.id] = prefill(c, q.prefill);
     return el('div.field.fbr__q', { 'data-qid': q.id }, [
       el('label.fbr__label', [
         el('span', q.text),
@@ -260,14 +246,6 @@ var FormularePas = (function () {
     if (ev.risks.some(function (r) { return r.den === den; })) return;
     ev.risks.push({ den: den, confirmed: true, interventionMeasures: [] });
     UI.toast('Vulnerabilitate adăugată', den, 'ok');
-  }
-
-  function prefill(c, sursa) {
-    var ref = masuriCaz(c).filter(function (x) { return x.masura.type === 'Referire la alte servicii'; })[0];
-    if (!ref) return '';
-    if (sursa === 'masuraReferire') return ref.masura.locationName || '';
-    if (sursa === 'riscReferire') return ref.risc || '';
-    return '';
   }
 
   return { sectiune: sectiune, cheie: cheie, aplicabile: aplicabile };

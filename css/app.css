@@ -1903,7 +1903,6 @@ body.is-auth .main { max-width: none; margin: 0; padding: 0; }
 
 /* Formulare în pașii cazului (formulare-pas.js) — randorul Form Builder, ca pe prod */
 .fbr { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
-.fbr__id { padding: 12px 16px; margin-bottom: 16px; border-radius: var(--radius); background: color-mix(in srgb, var(--muted) 70%, transparent); }
 .fbr__section { border: 1px solid var(--border); border-radius: 12px; background: var(--background); margin-bottom: 24px; overflow: hidden; }
 .fbr__sectionhead { display: flex; align-items: center; gap: 10px; padding: 22px 24px; background: color-mix(in srgb, var(--muted) 60%, transparent); border-bottom: 1px solid var(--border); }
 .fbr__sectionhead h3 { margin: 0; font-size: 16px; font-weight: 600; }
