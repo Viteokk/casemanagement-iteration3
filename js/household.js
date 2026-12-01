@@ -122,6 +122,17 @@ var Household = (function () {
      localitate, stradă, număr, bloc, apartament. `adresa` rămâne forma compusă,
      folosită la afișare — nu se mai scrie de mână.
      ====================================================================== */
+  /* Gradul de rudenie al unui membru față de beneficiarul cazului. Vine din
+     apelul către registru, nu se completează manual; în machetă răspunsul
+     apelului e simulat de DB.rudeniiApel (perechi membru → beneficiar). */
+  function rudenie(idnpBeneficiar, idnpMembru) {
+    if (!idnpBeneficiar || !idnpMembru || idnpBeneficiar === idnpMembru) return '';
+    var r = (DB.rudeniiApel || []).filter(function (x) {
+      return x.membru === idnpMembru && x.beneficiar === idnpBeneficiar;
+    })[0];
+    return r ? r.rudenie : '';
+  }
+
   function adresaText(o) {
     var p = [];
     /* Raionul se scrie doar când aduce ceva: la „mun. Chișinău / Chișinău"
@@ -678,7 +689,7 @@ var Household = (function () {
     gospodariaLui: gospodariaLui, istoricApartenente: istoricApartenente,
     statut: statut, fapte: fapte,
     persoana: persoana, promoveazaMembrii: promoveazaMembrii,
-    adresaText: adresaText,
+    adresaText: adresaText, rudenie: rudenie,
     deces: deces
   };
 })();

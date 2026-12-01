@@ -356,10 +356,11 @@ var ScreenCaseProd = (function () {
     var antet = el('div.card__head' + (cuDocument ? '.membrurand' : ''), cuDocument ? {} : { style: 'cursor:pointer;',
         onclick: function () { m._deschis = !deschis; rrLoc(); } }, [
       el('div.hstack', cuDocument ? [
-        el('span.membrurand__t', (idx + 1) + ' · ' + sumar.toUpperCase())
+        el('span.membrurand__t', (idx + 1) + ' · ' + sumar.toUpperCase()),
+        opt.rudenie ? el('span.gosprand__t', opt.rudenie) : null
       ] : [
         el('span.t-mute', Icons.el(deschis ? 'chevronDown' : 'chevronRight')),
-        el('h4.panelmembru__t', opt.eticheta + ' ' + (idx + 1)),
+        el('h4.panelmembru__t', opt.eticheta + ' ' + (opt.nr || idx + 1)),
         !deschis ? el('span.t-sm.t-mute', sumarFamilie) : null
       ]),
       /* În gospodărie, acțiunile rândului stau în meniul „⋯", ca în tabelele
@@ -382,8 +383,10 @@ var ScreenCaseProd = (function () {
               onclick: function (e) { e.stopPropagation(); opt.editeazaCartela(m); } },
               cuDocument ? [ Icons.el('pencil'), 'Editare' ] : '✎ Editare')
           : null,
-        /* ca panoul EMD din platformă: buton ghost cu coșul roșu */
-        el('button.btn.btn--sm.btn--ghost.membrurand__del', { type: 'button', title: 'Șterge',
+        /* ca panoul EMD din platformă: buton ghost cu coșul roșu. Membrul
+           venit din gospodărie iese din componență doar odată cu ieșirea din
+           gospodărie, deci nu are ștergere aici. */
+        m._dinGospodarie ? null : el('button.btn.btn--sm.btn--ghost.membrurand__del', { type: 'button', title: 'Șterge',
           'aria-label': 'Șterge',
           onclick: function (e) {
             e.stopPropagation();
@@ -403,6 +406,7 @@ var ScreenCaseProd = (function () {
         oninput: function (e) { m.prenume = e.target.value; } }),
       cuDocument ? null
         : f({ label: 'Rudenie față de beneficiar', tip: 'select', value: m.rudenie, placeholder: 'Selectați',
+            readonly: !!m._dinGospodarie,
             optiuni: NOM.rudenie, onchange: function (e) { m.rudenie = e.target.value; } }),
       fCartela({ label: 'IDNP', value: m.idnp, placeholder: '13 cifre',
         oninput: function (e) { m.idnp = e.target.value; } }),
@@ -419,7 +423,8 @@ var ScreenCaseProd = (function () {
       UI.multiField({ wide: true, label: 'Statut ocupațional', value: DB.ocupatii(m.statutOcupational),
         optiuni: DB.nom.statutOcupational, readonly: dinCartela,
         onchange: function (lista) { m.statutOcupational = lista; } }),
-      fCartela({ label: 'Reședința', value: m.resedinta,
+      /* reședința ține de anexa nr. 3, nu de cartelă: rămâne editabilă */
+      f({ label: 'Reședința', value: m.resedinta,
         oninput: function (e) { m.resedinta = e.target.value; } }),
       cuDocument ? null
         : el('div.span-2', f({ label: 'Comentariu narativ', tip: 'textarea', rows: 2,
@@ -533,6 +538,38 @@ var ScreenCaseProd = (function () {
     ]);
   }
 
+  /* Membrii gospodăriei cazului, în afară de beneficiar, intră automat în
+     componența familiei (pct. 49 din Ordin: persoanele din gospodăria comună).
+     Identitatea vine din cartelă, rudenia din apel; reședința și comentariul
+     narativ țin de anexa nr. 3 și se păstrează pe caz, în ev.familieGosp. */
+  function membriDinGospodarie(c) {
+    var g = gospodariaCazului(c);
+    if (!g) return [];
+    var ev = c.evalInit || (c.evalInit = { risks: [] });
+    var extra = ev.familieGosp || (ev.familieGosp = {});
+    return (g.membri || []).filter(function (mb) {
+      return mb.idnp && mb.idnp !== c.idnp;
+    }).map(function (mb) {
+      var p = Household.persoana(mb) || {};
+      var x = extra[mb.idnp] || (extra[mb.idnp] = {});
+      var v = {
+        _dinCartela: true, _dinGospodarie: true,
+        idnp: mb.idnp, nume: p.nume || '', prenume: p.prenume || '',
+        dataNasterii: p.dataNasterii || '', sex: p.sex || '', etnie: p.etnie || '',
+        gradDizabilitate: p.gradDizabilitate || '', statutOcupational: p.statutOcupational || '',
+        rudenie: Household.rudenie(c.idnp, mb.idnp)
+      };
+      ['resedinta', 'comentariu', '_deschis'].forEach(function (k) {
+        Object.defineProperty(v, k, {
+          get: function () { return k === 'resedinta' && x[k] === undefined ? g.adresa || '' : x[k]; },
+          set: function (val) { x[k] = val; },
+          enumerable: true
+        });
+      });
+      return v;
+    });
+  }
+
   function componentaFamiliei(c, rr) {
     var ev = c.evalInit || (c.evalInit = { risks: [] });
     var familia = ev.familia || (ev.familia = []);
@@ -554,15 +591,24 @@ var ScreenCaseProd = (function () {
       rrLoc();
     }
 
+    var dinGosp = membriDinGospodarie(c);
+
     return el('div.card', [
       el('div.card__head', el('div', [
         el('h2', 'III. Componența familiei'),
         null
       ])),
       el('div.card__body', [
+        dinGosp.length
+          ? el('div', dinGosp.map(function (m, i) {
+              return panelPersoana({ m: m, idx: i, lista: dinGosp, caz: c,
+                editabil: editabil, rrLoc: rrLoc, cuDocument: false,
+                eticheta: 'Membru' });
+            }))
+          : null,
         familia.length
           ? el('div', familia.map(function (m, i) {
-              return panelPersoana({ m: m, idx: i, lista: familia, caz: c,
+              return panelPersoana({ m: m, idx: i, nr: dinGosp.length + i + 1, lista: familia, caz: c,
                 editabil: editabil, rrLoc: rrLoc, cuDocument: false,
                 eticheta: 'Membru' });
             }))
@@ -1251,7 +1297,7 @@ var ScreenCaseProd = (function () {
           ? el('div', membri.map(function (m, i) {
               return panelPersoana({ m: m, idx: i, lista: membri, caz: c,
                 editabil: editabil, rrLoc: rrLoc, cuDocument: true,
-                eticheta: 'Membru',
+                eticheta: 'Membru', rudenie: Household.rudenie(c.idnp, m.idnp),
                 editeazaCartela: function (membru) { editeazaCartelaMembrului(membru); },
                 stergeMembru: function (membru) { scoateMembru(membru); } });
             }))

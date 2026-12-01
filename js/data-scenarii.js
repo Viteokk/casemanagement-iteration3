@@ -537,6 +537,19 @@ var ScenariiSeed = (function () {
       ] };
     }
 
+    /* Răspunsul simulat al apelului de rudenie: gradul membrului față de
+       beneficiar, pentru gospodăriile G-000601 și G-000602. */
+    DB.rudeniiApel = [
+      { membru: '2999000000102', beneficiar: '2999000000101', rudenie: 'Soț/Soție' },
+      { membru: '2999000000103', beneficiar: '2999000000101', rudenie: 'Fiu/Fiică' },
+      { membru: '2999000000101', beneficiar: '2999000000102', rudenie: 'Soț/Soție' },
+      { membru: '2999000000103', beneficiar: '2999000000102', rudenie: 'Fiu/Fiică' },
+      { membru: '2999000000101', beneficiar: '2999000000103', rudenie: 'Tată' },
+      { membru: '2999000000102', beneficiar: '2999000000103', rudenie: 'Mamă' },
+      { membru: '2999000000202', beneficiar: '2999000000201', rudenie: 'Soț/Soție' },
+      { membru: '2999000000201', beneficiar: '2999000000202', rudenie: 'Soț/Soție' }
+    ];
+
     if (!DB.caz('SCENEVAL00001')) {
       DB.cazuri.push({
         id: 'SCENEVAL00001', idnp: '2999000000101', beneficiar: 'Bejan Tudor',
@@ -544,10 +557,10 @@ var ScenariiSeed = (function () {
         etapa: 'InitialEvaluation', status: 'Activ', dataCreare: '2026-08-01',
         gospodarie: 'G-000601', evalInit: { risks: [], membri: [],
           /* Componența familiei, ca în Figma (Evaluare inițială — pasul complet) */
+          /* Aliona și Mihai sunt în gospodărie, deci intră automat; aici
+             rămâne doar ruda care locuiește în altă parte. */
           familia: [
-            { nume: 'Bejan', prenume: 'Aliona', rudenie: 'Soț/Soție' },
-            { nume: 'Bejan', prenume: 'Mihai', rudenie: 'Fiu/Fiică' },
-            { nume: 'Bejan', prenume: 'Ion', rudenie: '' }
+            { nume: 'Bejan', prenume: 'Ion', rudenie: 'Tată' }
           ] },
         jurnal: [], documente: [], sesizari: []
       });
