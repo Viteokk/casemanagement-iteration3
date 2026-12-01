@@ -46,7 +46,7 @@ var DBPlatforma = (function () {
   var utilizatori = [
     {
       id: 'p1', idnp: '2001033022539', nume: 'Silvia Mămăligă',
-      email: 's.mamaliga@exemplu.md', telefon: '+373 69 112 233',
+      email: 'silvia.mamaliga@exemplu.md', telefon: '+373 69 112 233',
       titlu: 'Specialist protecția drepturilor copilului',
       adresa: 'r-nul Strășeni, sat. Găleștii Noi',
       dataNasterii: '1985-04-12', sex: 'F',
