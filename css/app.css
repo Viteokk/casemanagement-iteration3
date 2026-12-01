@@ -1902,7 +1902,7 @@ body.is-auth .main { max-width: none; margin: 0; padding: 0; }
 .gospsec .card__head .field__err { margin-top: 4px; }
 
 /* Formulare în pașii cazului (formulare-pas.js) — randorul Form Builder, ca pe prod */
-.fbr { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+.fbr { display: block; }
 .fbr__section { border: 1px solid var(--border); border-radius: 12px; background: var(--background); margin-bottom: 24px; overflow: hidden; }
 .fbr__sectionhead { display: flex; align-items: center; gap: 10px; padding: 22px 24px; background: color-mix(in srgb, var(--muted) 60%, transparent); border-bottom: 1px solid var(--border); }
 .fbr__sectionhead h3 { margin: 0; font-size: 16px; font-weight: 600; }
@@ -1918,18 +1918,6 @@ body.is-auth .main { max-width: none; margin: 0; padding: 0; }
 .fbr .fbr__textarea { min-height: 88px; resize: vertical; }
 .fbr__checks { display: flex; flex-direction: column; gap: 8px; }
 .fbr__checks input[type=checkbox] { width: 16px; height: 16px; margin: 0; flex: none; }
-.fbr__panel { position: sticky; top: 80px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--background); }
-.fbr__scorehead { padding: 20px 24px 22px; background: #050b18; color: #fff; }
-.fbr__scorelabel { font-size: 14px; color: rgba(255,255,255,.55); margin-bottom: 4px; }
-.fbr__scoretotal { font-size: 32px; font-weight: 700; color: var(--primary); }
-.fbr__scoremax { font-size: 15px; color: rgba(255,255,255,.55); }
-.fbr__scorebar { margin-top: 14px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; }
-.fbr__scorebar > div { height: 100%; background: var(--primary); }
-.fbr__scorebody { padding: 16px 24px 20px; }
-.fbr__scoreitem { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line-2); font-size: 13.5px; }
-.fbr__scoreitem span:last-child { font-weight: 600; }
-.fbr__note { margin-top: 14px; font-size: 12.5px; color: var(--ink-500, #64748b); }
 [data-formular].panelmembru { overflow: visible; }
 [data-formular].panelmembru > .card__head { border-radius: var(--radius) var(--radius) 0 0; }
 [data-formular].panelmembru:not(.is-open) > .card__head { border-radius: var(--radius); }
-@media (max-width: 1100px) { .fbr { grid-template-columns: 1fr; } .fbr__panel { position: static; } }

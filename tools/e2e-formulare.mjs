@@ -60,7 +60,7 @@ try {
     const titluri=[...f.querySelectorAll('.fbr__sectionhead h3')].map(h=>h.textContent);
     const sel=f.querySelector('.fbr__section select'); sel.value=sel.options[1].value; sel.dispatchEvent(new Event('change')); await w(200);
     const pastrat=document.querySelector('[data-formular="anexa-4"] .fbr__section select').value;
-    const panou=!!document.querySelector('[data-formular="anexa-4"] .fbr__panel .fbr__scorehead');
+    const panou=!!document.querySelector('[data-formular="anexa-4"] .fbr__panel') || document.querySelector('[data-formular="anexa-4"]').innerText.includes('Scor total');
     const risc=document.body.innerText.includes('Nivel risc') || document.body.innerText.includes('Nivel de risc');
     const c0=DB.caz('SCENEVAL00001'); const txt=f.querySelector('.fbr__form').innerText;
     const dateCaz=!!f.querySelector('.benegrid') || txt.includes(c0.idnp) || txt.includes('Caz nr.');
@@ -69,7 +69,7 @@ try {
     return {n:titluri.length, vb:titluri.some(t=>t.startsWith('V.B')), vc:titluri.some(t=>t.startsWith('V.C')), pastrat, panou, risc, dateCaz, err}; })()`);
   check('A4: all 11 sections of the Order are shown', r.n === 11 && r.vb && r.vc, r);
   check('A4: a choice answer is kept after re-render', !!r.pastrat, r);
-  check('A4: score panel shown, no risk level anywhere', r.panou && !r.risc, r);
+  check('A4: no score panel and no risk level', !r.panou && !r.risc, r);
   check('A4: form holds only questions, no case or beneficiary data', r.dateCaz === false, r);
   check('A4: Finalizează flags unanswered mandatory questions', r.err.some(x => /Data evaluării/.test(x)), r);
 

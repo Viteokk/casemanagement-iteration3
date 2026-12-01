@@ -124,8 +124,7 @@ var FormularePas = (function () {
 
   /* ------------------------------------------------------------ randorul constructorului */
   /* Ca pe prod: fiecare secțiune e un card cu antet (bulină + titlu), întrebările au
-     eticheta, „*” la obligatorii și „?” cu sugestia; în dreapta, panoul cu scorul total
-     și scorul pe secțiuni. */
+     eticheta, „*” la obligatorii și „?” cu sugestia. Fără panou de scor. */
   function randor(c, t, R, rr) {
     var form = el('div.fbr__form');
     t.sections.forEach(function (s) {
@@ -140,41 +139,7 @@ var FormularePas = (function () {
     form.appendChild(el('div.formactions', [
       el('button.btn.btn--primary', { type: 'button', onclick: function () { finalizeaza(t, R, form); } }, 'Finalizează')
     ]));
-    return el('div.fbr', [ form, panouScor(t, R) ]);
-  }
-
-  function scor(q, R) {
-    var v = R[q.id];
-    return (q.options || []).reduce(function (a, o) {
-      var ales = Array.isArray(v) ? v.indexOf(o.text) !== -1 : v === o.text;
-      return a + (ales ? (o.score || 0) : 0);
-    }, 0);
-  }
-  function scorMax(q) {
-    if (!q.options || !q.options.length) return 0;
-    var sc = q.options.map(function (o) { return o.score || 0; });
-    return q.type === 'Alegere multipla' ? sc.reduce(function (a, b) { return a + b; }, 0) : Math.max.apply(null, sc);
-  }
-
-  function panouScor(t, R) {
-    var total = 0, max = 0;
-    var randuri = t.sections.map(function (s) {
-      var sc = 0;
-      s.questions.forEach(function (q) { sc += scor(q, R); max += scorMax(q); });
-      total += sc;
-      return el('div.fbr__scoreitem', [ el('span', s.title), el('span', String(sc)) ]);
-    });
-    return el('div.fbr__panel', [
-      el('div.fbr__scorehead', [
-        el('div.fbr__scorelabel', 'Scor total'),
-        el('div', [ el('span.fbr__scoretotal', String(total)), el('span.fbr__scoremax', ' / ' + max) ]),
-        el('div.fbr__scorebar', el('div', { style: 'width:' + (max ? Math.round(total / max * 100) : 0) + '%' }))
-      ]),
-      el('div.fbr__scorebody', [
-        el('div', randuri),
-        el('div.fbr__note', 'Răspunsurile sunt validate automat la trimitere.')
-      ])
-    ]);
+    return el('div.fbr', [ form ]);
   }
 
   function finalizeaza(t, R, form) {
