@@ -356,8 +356,7 @@ var ScreenCaseProd = (function () {
     var antet = el('div.card__head' + (cuDocument ? '.membrurand' : ''), cuDocument ? {} : { style: 'cursor:pointer;',
         onclick: function () { m._deschis = !deschis; rrLoc(); } }, [
       el('div.hstack', cuDocument ? [
-        el('span.membrurand__t', (idx + 1) + ' · ' + sumar.toUpperCase()),
-        opt.rudenie ? el('span.gosprand__t', opt.rudenie) : null
+        el('span.membrurand__t', (idx + 1) + ' · ' + sumar.toUpperCase())
       ] : [
         el('span.t-mute', Icons.el(deschis ? 'chevronDown' : 'chevronRight')),
         el('h4.panelmembru__t', opt.eticheta + ' ' + (opt.nr || idx + 1)),
@@ -386,7 +385,7 @@ var ScreenCaseProd = (function () {
         /* ca panoul EMD din platformă: buton ghost cu coșul roșu. Membrul
            venit din gospodărie iese din componență doar odată cu ieșirea din
            gospodărie, deci nu are ștergere aici. */
-        m._dinGospodarie ? null : el('button.btn.btn--sm.btn--ghost.membrurand__del', { type: 'button', title: 'Șterge',
+        m._dinApel ? null : el('button.btn.btn--sm.btn--ghost.membrurand__del', { type: 'button', title: 'Șterge',
           'aria-label': 'Șterge',
           onclick: function (e) {
             e.stopPropagation();
@@ -406,7 +405,7 @@ var ScreenCaseProd = (function () {
         oninput: function (e) { m.prenume = e.target.value; } }),
       cuDocument ? null
         : f({ label: 'Rudenie față de beneficiar', tip: 'select', value: m.rudenie, placeholder: 'Selectați',
-            readonly: !!m._dinGospodarie,
+            readonly: !!m._dinApel,
             optiuni: NOM.rudenie, onchange: function (e) { m.rudenie = e.target.value; } }),
       fCartela({ label: 'IDNP', value: m.idnp, placeholder: '13 cifre',
         oninput: function (e) { m.idnp = e.target.value; } }),
@@ -538,30 +537,30 @@ var ScreenCaseProd = (function () {
     ]);
   }
 
-  /* Membrii gospodăriei cazului, în afară de beneficiar, intră automat în
-     componența familiei (pct. 49 din Ordin: persoanele din gospodăria comună).
-     Identitatea vine din cartelă, rudenia din apel; reședința și comentariul
-     narativ țin de anexa nr. 3 și se păstrează pe caz, în ev.familieGosp. */
-  function membriDinGospodarie(c) {
+  /* Rudele de gradul I vin din apelul pe beneficiarul cazului (pct. 49 din
+     Ordin), locuiesc sau nu în gospodăria lui; nu se adaugă manual. Identitatea
+     vine din cartelă, rudenia din apel; reședința (implicit adresa gospodăriei,
+     pentru cine locuiește acolo, altfel adresa din cartelă) și comentariul
+     narativ țin de anexa nr. 3 și se păstrează pe caz, în ev.rudeApel. */
+  function rudeDinApel(c) {
     var g = gospodariaCazului(c);
-    if (!g) return [];
     var ev = c.evalInit || (c.evalInit = { risks: [] });
-    var extra = ev.familieGosp || (ev.familieGosp = {});
-    return (g.membri || []).filter(function (mb) {
-      return mb.idnp && mb.idnp !== c.idnp;
-    }).map(function (mb) {
-      var p = Household.persoana(mb) || {};
-      var x = extra[mb.idnp] || (extra[mb.idnp] = {});
+    var extra = ev.rudeApel || (ev.rudeApel = {});
+    return Household.rudeApel(c.idnp).map(function (r) {
+      var p = DB.beneficiar(r.idnp) || Household.persoana({ idnp: r.idnp }) || {};
+      var inGosp = !!g && (g.membri || []).some(function (mb) { return mb.idnp === r.idnp; });
+      var x = extra[r.idnp] || (extra[r.idnp] = {});
       var v = {
-        _dinCartela: true, _dinGospodarie: true,
-        idnp: mb.idnp, nume: p.nume || '', prenume: p.prenume || '',
+        _dinCartela: true, _dinApel: true,
+        idnp: r.idnp, nume: p.nume || '', prenume: p.prenume || '',
         dataNasterii: p.dataNasterii || '', sex: p.sex || '', etnie: p.etnie || '',
         gradDizabilitate: p.gradDizabilitate || '', statutOcupational: p.statutOcupational || '',
-        rudenie: Household.rudenie(c.idnp, mb.idnp)
+        rudenie: r.rudenie
       };
+      var resedintaImplicita = inGosp ? g.adresa || '' : p.adresaResedinta || p.adresa || '';
       ['resedinta', 'comentariu', '_deschis'].forEach(function (k) {
         Object.defineProperty(v, k, {
-          get: function () { return k === 'resedinta' && x[k] === undefined ? g.adresa || '' : x[k]; },
+          get: function () { return k === 'resedinta' && x[k] === undefined ? resedintaImplicita : x[k]; },
           set: function (val) { x[k] = val; },
           enumerable: true
         });
@@ -571,8 +570,6 @@ var ScreenCaseProd = (function () {
   }
 
   function componentaFamiliei(c, rr) {
-    var ev = c.evalInit || (c.evalInit = { risks: [] });
-    var familia = ev.familia || (ev.familia = []);
     var editabil = DB.etapaKey(c) === 'InitialEvaluation';
 
     function rrLoc() {
@@ -581,43 +578,17 @@ var ScreenCaseProd = (function () {
       requestAnimationFrame(function () { window.scrollTo(0, y); });
     }
 
-    /* Membrul familiei se completează manual, direct în panel — e o declarație
-       din anexa nr. 3, nu o legătură cu registrul de beneficiari. (Alegerea din
-       cartelă se face doar la membrii gospodăriei.) */
-    function persoanaNoua() {
-      familia.push({ nume: '', prenume: '', rudenie: '', idnp: '', dataNasterii: '', sex: '', etnie: '',
-        gradDizabilitate: '', statutOcupational: '', resedinta: '',
-        comentariu: '', _deschis: true });
-      rrLoc();
-    }
-
-    var dinGosp = membriDinGospodarie(c);
+    var rude = rudeDinApel(c);
 
     return el('div.card', [
-      el('div.card__head', el('div', [
-        el('h2', 'III. Componența familiei'),
-        null
-      ])),
-      el('div.card__body', [
-        dinGosp.length
-          ? el('div', dinGosp.map(function (m, i) {
-              return panelPersoana({ m: m, idx: i, lista: dinGosp, caz: c,
-                editabil: editabil, rrLoc: rrLoc, cuDocument: false,
-                eticheta: 'Membru' });
-            }))
-          : null,
-        familia.length
-          ? el('div', familia.map(function (m, i) {
-              return panelPersoana({ m: m, idx: i, nr: dinGosp.length + i + 1, lista: familia, caz: c,
-                editabil: editabil, rrLoc: rrLoc, cuDocument: false,
-                eticheta: 'Membru' });
-            }))
-          : null,
-        editabil
-          ? el('button.btn.mt-12', { type: 'button', onclick: persoanaNoua },
-              [ Icons.el('circlePlus'), 'Adaugă membru de familie' ])
-          : null
-      ])
+      el('div.card__head', el('h2', 'III. Rudele de gradul I ale beneficiarului')),
+      el('div.card__body', rude.length
+        ? rude.map(function (m, i) {
+            return panelPersoana({ m: m, idx: i, lista: rude, caz: c,
+              editabil: editabil, rrLoc: rrLoc, cuDocument: false,
+              eticheta: 'Membru' });
+          })
+        : el('p.t-mute', 'Nicio rudă de gradul I.'))
     ]);
   }
 
@@ -1248,7 +1219,7 @@ var ScreenCaseProd = (function () {
     var eroare = editabil && st.erGosp && !gospodarieCompletata(c);
     return el('div.card.gospsec' + (eroare ? '.is-invalid' : ''), [
       el('div.card__head', el('div', [
-        el('h2', editabil ? [ 'Membrii gospodăriei', el('span.req', '*') ] : 'Membrii gospodăriei'),
+        el('h2', editabil ? [ 'Membrii familiei în gospodărie', el('span.req', '*') ] : 'Membrii familiei în gospodărie'),
         eroare ? el('div.field__err', 'Gospodăria este obligatorie.') : null
       ])),
       el('div.card__body', [
@@ -1297,7 +1268,7 @@ var ScreenCaseProd = (function () {
           ? el('div', membri.map(function (m, i) {
               return panelPersoana({ m: m, idx: i, lista: membri, caz: c,
                 editabil: editabil, rrLoc: rrLoc, cuDocument: true,
-                eticheta: 'Membru', rudenie: Household.rudenie(c.idnp, m.idnp),
+                eticheta: 'Membru',
                 editeazaCartela: function (membru) { editeazaCartelaMembrului(membru); },
                 stergeMembru: function (membru) { scoateMembru(membru); } });
             }))

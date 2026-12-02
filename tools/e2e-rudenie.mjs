@@ -38,17 +38,22 @@ try {
   await sleep(1500);
   const H = `const w=ms=>new Promise(r=>setTimeout(r,ms));
     const tab=n=>[...document.querySelectorAll('.tabs button')].find(b=>b.textContent===n).click();
-    const fam=()=>[...document.querySelectorAll('.card')].find(c=>c.querySelector('h2')?.textContent==='III. Componența familiei');
+    const fam=()=>[...document.querySelectorAll('.card')].find(c=>c.querySelector('h2')?.textContent==='III. Rudele de gradul I ale beneficiarului');
     const famRows=()=>[...fam().querySelectorAll('.panelmembru > .card__head')].map(e=>e.innerText.replace(/\\n/g,' | '));
     const gospRows=()=>[...document.querySelectorAll('.gospsec .membrurand')].map(e=>e.innerText.replace(/\\n/g,' | '));`;
 
   let r = await evaluate(`(async()=>{${H}
     location.hash='#/caz/SCENEVAL00001'; await w(500); tab('Evaluare inițială'); await w(300);
-    return {gosp:gospRows(), fam:famRows()}; })()`);
-  check('Household: members show kinship from the call, beneficiary has none',
-    r.gosp.join() === '1 · BEJAN TUDOR,2 · BEJAN ALIONA | Soț/Soție,3 · BEJAN MIHAI | Fiu/Fiică', r);
-  check('Family: household members are included automatically, then manual ones',
+    const titluri=[...document.querySelectorAll('.card__head h2')].map(h=>h.childNodes[0].textContent);
+    const adauga=[...fam().querySelectorAll('button')].some(b=>/Adaugă/.test(b.textContent));
+    return {gosp:gospRows(), fam:famRows(), titluri, adauga}; })()`);
+  check('Section titles: "Membrii familiei în gospodărie" and "III. Rudele de gradul I ale beneficiarului"',
+    r.titluri.includes('Membrii familiei în gospodărie') && r.titluri.includes('III. Rudele de gradul I ale beneficiarului') && !r.titluri.some(t => /Membrii gospodăriei|Componența familiei/.test(t)), r);
+  check('Household: member rows show no kinship',
+    r.gosp.join() === '1 · BEJAN TUDOR,2 · BEJAN ALIONA,3 · BEJAN MIHAI', r);
+  check('Relatives: first-degree relatives come from the call, in and outside the household',
     r.fam.join() === 'Membru 1 | Bejan Aliona · Soț/Soție,Membru 2 | Bejan Mihai · Fiu/Fiică,Membru 3 | Bejan Ion · Tată', r);
+  check('Relatives: no manual add', !r.adauga, r);
 
   r = await evaluate(`(async()=>{${H}
     const p=[...fam().querySelectorAll('.panelmembru')];
@@ -58,9 +63,9 @@ try {
     const camp=t=>[...open.querySelectorAll('.field')].find(f=>(f.querySelector('label')?.innerText||'').startsWith(t)).querySelector('select,input,textarea');
     const rud=camp('Rudenie'); const res=camp('Reședința'); const com=camp('Comentariu');
     return {del, rud:rud.value, rudRo:rud.disabled, numeRo:camp('Nume').disabled, res:res.value, resRo:res.disabled, comRo:com.disabled}; })()`);
-  check('Family: auto-included members cannot be deleted there, manual ones can', r.del.join() === '0,0,1', r);
-  check('Family: kinship and card data are read-only', r.rud === 'Soț/Soție' && r.rudRo && r.numeRo, r);
-  check('Family: residence defaults to the household address and stays editable with the comment',
+  check('Relatives: no relative can be deleted', r.del.join() === '0,0,0', r);
+  check('Relatives: kinship and card data are read-only', r.rud === 'Soț/Soție' && r.rudRo && r.numeRo, r);
+  check('Relatives: residence of a household member defaults to the household address, editable with the comment',
     /Ismail 84/.test(r.res) && !r.resRo && !r.comRo, r);
 
   r = await evaluate(`(async()=>{${H}
@@ -68,14 +73,17 @@ try {
     const ta=[...open.querySelectorAll('.field')].find(f=>(f.querySelector('label')?.innerText||'').startsWith('Comentariu')).querySelector('textarea');
     ta.value='Fără probleme de sănătate'; ta.dispatchEvent(new Event('change')); await w(100);
     tab('Inițiere caz'); await w(200); tab('Evaluare inițială'); await w(300);
-    const kept=DB.caz('SCENEVAL00001').evalInit.familieGosp['2999000000102'].comentariu;
+    const kept=DB.caz('SCENEVAL00001').evalInit.rudeApel['2999000000102'].comentariu;
+    const p=[...fam().querySelectorAll('.panelmembru')]; p[2].querySelector('.card__head').click(); await w(300);
+    const open2=fam().querySelectorAll('.panelmembru')[2];
+    const resIon=[...open2.querySelectorAll('.field')].find(f=>(f.querySelector('label')?.innerText||'').startsWith('Reședința')).querySelector('input,textarea,select').value;
     const g=DB.gospodarie('G-000601'); const mb=g.membri.find(m=>m.idnp==='2999000000103');
     g.membri.splice(g.membri.indexOf(mb),1); tab('Inițiere caz'); await w(200); tab('Evaluare inițială'); await w(300);
     const fam1=famRows(); g.membri.push(mb);
-    return {kept, fam1}; })()`);
-  check('Family: comment on an auto-included member is kept on the case', r.kept === 'Fără probleme de sănătate', r);
-  check('Family: a member who leaves the household leaves the family composition',
-    r.fam1.length === 2 && !r.fam1.join().includes('Mihai') && r.fam1[1] === 'Membru 2 | Bejan Ion · Tată', r);
+    return {kept, resIon, fam1}; })()`);
+  check('Relatives: comment is kept on the case', r.kept === 'Fără probleme de sănătate', r);
+  check('Relatives: a relative outside the household has the address from the card', /Alba Iulia 12/.test(r.resIon), r);
+  check('Relatives: leaving the household does not remove a relative from the call', r.fam1.length === 3 && r.fam1.join().includes('Mihai'), r);
 } catch (e) {
   check('run', false, String(e));
 } finally {

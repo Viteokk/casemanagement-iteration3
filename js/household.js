@@ -133,6 +133,15 @@ var Household = (function () {
     return r ? r.rudenie : '';
   }
 
+  /* Rudele de gradul I ale beneficiarului, cum le întoarce apelul pe beneficiar
+     (locuiesc sau nu în gospodăria lui): [{ idnp, rudenie }]. */
+  function rudeApel(idnpBeneficiar) {
+    if (!idnpBeneficiar) return [];
+    return (DB.rudeniiApel || []).filter(function (x) {
+      return x.beneficiar === idnpBeneficiar && x.membru !== idnpBeneficiar;
+    }).map(function (x) { return { idnp: x.membru, rudenie: x.rudenie }; });
+  }
+
   function adresaText(o) {
     var p = [];
     /* Raionul se scrie doar când aduce ceva: la „mun. Chișinău / Chișinău"
@@ -689,7 +698,7 @@ var Household = (function () {
     gospodariaLui: gospodariaLui, istoricApartenente: istoricApartenente,
     statut: statut, fapte: fapte,
     persoana: persoana, promoveazaMembrii: promoveazaMembrii,
-    adresaText: adresaText, rudenie: rudenie,
+    adresaText: adresaText, rudenie: rudenie, rudeApel: rudeApel,
     deces: deces
   };
 })();

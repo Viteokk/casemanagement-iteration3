@@ -89,6 +89,9 @@ var ScenariiSeed = (function () {
            ocup: 'Casnic/Casnică', adresa: a601, strada: 'Ismail', nr: '84', gosp: 'G-000601' });
     pers({ idnp: '2999000000103', nume: 'Bejan', prenume: 'Mihai', dn: '2013-05-27', sex: 'M',
            ocup: 'Elev/Elevă', adresa: a601, strada: 'Ismail', nr: '84', gosp: 'G-000601' });
+    /* Tatăl lui Tudor: rudă de gradul I din apel, locuiește în altă parte (fără gospodărie). */
+    pers({ idnp: '2999000000104', nume: 'Bejan', prenume: 'Ion', dn: '1951-02-11', sex: 'M',
+           ocup: 'Pensionar/Pensionară sau a atins de pensionare', adresa: 'mun. Chișinău, str. Alba Iulia 12', strada: 'Alba Iulia', nr: '12' });
     gosp('G-000601', a601, [
       mb('2999000000101'),
       mb('2999000000102'),
@@ -542,6 +545,7 @@ var ScenariiSeed = (function () {
     DB.rudeniiApel = [
       { membru: '2999000000102', beneficiar: '2999000000101', rudenie: 'Soț/Soție' },
       { membru: '2999000000103', beneficiar: '2999000000101', rudenie: 'Fiu/Fiică' },
+      { membru: '2999000000104', beneficiar: '2999000000101', rudenie: 'Tată' },
       { membru: '2999000000101', beneficiar: '2999000000102', rudenie: 'Soț/Soție' },
       { membru: '2999000000103', beneficiar: '2999000000102', rudenie: 'Fiu/Fiică' },
       { membru: '2999000000101', beneficiar: '2999000000103', rudenie: 'Tată' },
@@ -555,13 +559,8 @@ var ScenariiSeed = (function () {
         id: 'SCENEVAL00001', idnp: '2999000000101', beneficiar: 'Bejan Tudor',
         org: 'ASC-CHI-B', manager: 'u1', localitateASC: 'ASC Botanica',
         etapa: 'InitialEvaluation', status: 'Activ', dataCreare: '2026-08-01',
-        gospodarie: 'G-000601', evalInit: { risks: [], membri: [],
-          /* Componența familiei, ca în Figma (Evaluare inițială — pasul complet) */
-          /* Aliona și Mihai sunt în gospodărie, deci intră automat; aici
-             rămâne doar ruda care locuiește în altă parte. */
-          familia: [
-            { nume: 'Bejan', prenume: 'Ion', rudenie: 'Tată' }
-          ] },
+        /* Rudele de gradul I (Aliona, Mihai, Ion) vin din apelul pe beneficiar. */
+        gospodarie: 'G-000601', evalInit: { risks: [], membri: [] },
         jurnal: [], documente: [], sesizari: []
       });
       DB.cazuri.push({
