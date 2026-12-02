@@ -675,7 +675,7 @@ var ScreenHousehold = (function () {
             placeholder: 'Selectați', optiuni: DB.nom.nivelStudii,
             onchange: function (e) { d.nivelStudii = e.target.value; } }),
           UI.field({ label: 'Aflat peste hotare', tip: 'select', value: d.pesteHotare,
-            placeholder: 'Selectați', optiuni: DB.nom.daNu,
+            placeholder: 'Selectați', optiuni: DB.nom.pesteHotare,
             onchange: function (e) { d.pesteHotare = e.target.value; } })
         ]),
         el('label.check.mt-12', [

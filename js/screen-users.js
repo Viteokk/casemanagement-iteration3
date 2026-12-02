@@ -351,7 +351,7 @@ var ScreenUsers = (function () {
               onchange: function (e) { d.gradDizabilitate = e.target.value; deseneaza(); } }),
             UI.field({ label: 'Studii', tip: 'select', value: d.nivelStudii, optiuni: DB.nom.nivelStudii,
               onchange: function (e) { d.nivelStudii = e.target.value; } }),
-            UI.field({ label: 'Aflat peste hotare', tip: 'select', value: d.pesteHotare, optiuni: DB.nom.daNu,
+            UI.field({ label: 'Aflat peste hotare', tip: 'select', value: d.pesteHotare, optiuni: DB.nom.pesteHotare,
               onchange: function (e) { d.pesteHotare = e.target.value; } })
           ]),
 

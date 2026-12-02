@@ -54,21 +54,21 @@ try {
   r = await evaluate(`(async()=>{${H}
     location.hash='#/utilizator-editare/'+idnp; await w(500);
     const c=camp('Aflat peste hotare'); const opt=[...c.querySelectorAll('option')].map(o=>o.value).filter(Boolean);
-    alege('Aflat peste hotare','Da'); await w(100);
+    alege('Aflat peste hotare','A plecat peste hotare'); await w(100);
     [...document.querySelectorAll('button')].find(b=>b.textContent==='Salvare').click(); await w(300);
     const salvat=DB.beneficiar(idnp).pesteHotare;
     location.hash='#/utilizator/'+idnp; await w(500);
     return {opt:opt.join(), salvat, afisat:item().querySelector('.dl__v').textContent}; })()`);
-  check('Edit form: "Aflat peste hotare" is a select with Da / Nu', r.opt === 'Da,Nu', r);
-  check('Edit form: the selected value is saved and shown on the card', r.salvat === 'Da' && r.afisat === 'Da', r);
+  check('Edit form: "Aflat peste hotare" is a select with Absent / A plecat peste hotare', r.opt === 'Absent,A plecat peste hotare', r);
+  check('Edit form: the selected value is saved and shown on the card', r.salvat === 'A plecat peste hotare' && r.afisat === 'A plecat peste hotare', r);
 
   r = await evaluate(`(async()=>{${H}
     location.hash='#/utilizator-editare/'+idnp; await w(500);
     const precompletat=camp('Aflat peste hotare').querySelector('select').value;
-    alege('Aflat peste hotare','Nu'); await w(100);
+    alege('Aflat peste hotare','Absent'); await w(100);
     [...document.querySelectorAll('button')].find(b=>b.textContent==='Salvare').click(); await w(300);
     return {precompletat, salvat:DB.beneficiar(idnp).pesteHotare}; })()`);
-  check('Edit form is prefilled and the value can be changed', r.precompletat === 'Da' && r.salvat === 'Nu', r);
+  check('Edit form is prefilled and the value can be changed', r.precompletat === 'A plecat peste hotare' && r.salvat === 'Absent', r);
 } catch (e) {
   check('run', false, String(e));
 } finally {
