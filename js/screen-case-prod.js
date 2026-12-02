@@ -263,12 +263,12 @@ var ScreenCaseProd = (function () {
     var form = el('fieldset.formlock', { disabled: blocat });
 
     /* Ordinea și cardurile sunt cele din Figma („Evaluare inițială — pasul
-       complet”): Data completării, Membrii gospodăriei, III. Componența
-       familiei, Riscuri de vulnerabilitate, Componența EMD, Comentarii,
-       Opinia beneficiarului. Câmpurile de evaluare (data, ora, locul) țin de
-       formularele condiționate (ex. anexa nr. 4), nu de pagină. */
+       complet”): Data efectuării evaluării inițiale, Membrii familiei în
+       gospodărie, III. Rudele de gradul I, Riscuri de vulnerabilitate, Componența EMD, Comentarii,
+       Opinia beneficiarului. Data e doar cea a pasului: formularele
+       condiționate (ex. anexa nr. 4) nu au întrebări de tip dată. */
     form.appendChild(el('div.card', el('div.card__body',
-      el('div.evdet__camp', UI.field({ label: 'Data completării', obligatoriu: true, tip: 'date',
+      el('div.evdet__camp', UI.field({ label: 'Data efectuării evaluării inițiale', obligatoriu: true, tip: 'date',
         value: ev.data || '', onchange: function (e) { ev.data = e.target.value; } })))));
     form.appendChild(membriiGospodariei(c, rr));
     form.appendChild(componentaFamiliei(c, rr));

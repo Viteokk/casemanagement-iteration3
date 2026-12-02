@@ -348,12 +348,15 @@ const informareVI = {
    vulnerabilitate") made of parts: the situations, the risk evaluation (Annex 4 for domestic
    violence) and the information on rights (Annex 20). Each part keeps its title; a part with
    several sections (Annex 4) groups them under that title. */
-const parte = (title, t) => t.content.sections.map(sec => Object.assign({}, sec, { part: title }));
+/* The forms in the initial evaluation carry no date questions: the date is the step's own
+   "Data efectuării evaluării inițiale". */
+const faraDate = secs => secs.map(sec => Object.assign({}, sec, { questions: sec.questions.filter(q => q.kind !== 'date') }));
+const parte = (title, t) => faraDate(t.content.sections).map(sec => Object.assign({}, sec, { part: title }));
 const formularRisc = (id, risc, nume, parti) => ({
   id, anexa: null, module: 'csm', status: 'Published', version: 1,
   title: ro(nume),
   display: { stage: 'InitialEvaluation', rule: { type: 'risk', any: [risc] } },
-  content: { sections: parti.length > 1 ? [].concat(...parti.map(x => parte(x[0], x[1]))) : parti[0][1].content.sections }
+  content: { sections: parti.length > 1 ? [].concat(...parti.map(x => parte(x[0], x[1]))) : faraDate(parti[0][1].content.sections) }
 });
 const T_SIT = 'Situații care indică la riscul de vulnerabilitate';
 const formVF = formularRisc('risc-vf', 'Violență în familie', 'Violență în familie', [

@@ -68,7 +68,8 @@ try {
     const err=[...document.querySelectorAll('[data-formular="risc-vf"] .fbr__q.is-err')].map(e=>e.querySelector('.fbr__label').textContent);
     const parti=[...f.querySelectorAll('.fbr__part')].map(h=>h.textContent); const qe=sec('risc-vf','X. Riscul evaluat').querySelector('select');
     const riscEv=qe?'select:'+[...qe.options].map(o=>o.value).filter(Boolean).join():'';
-    return {parti, titluri, riscEv, n:titluri.length, vb:titluri.some(t=>t.startsWith('V.B')), vc:titluri.some(t=>t.startsWith('V.C')), pastrat, panou, risc, dateCaz, err}; })()`);
+    const date=f.querySelectorAll('input[type=date]').length;
+    return {date, parti, titluri, riscEv, n:titluri.length, vb:titluri.some(t=>t.startsWith('V.B')), vc:titluri.some(t=>t.startsWith('V.C')), pastrat, panou, risc, dateCaz, err}; })()`);
   check('VF form: situations, the 11 Annex 4 sections plus "X. Riscul evaluat", then the information', r.n === 14 && r.vb && r.vc &&
     r.titluri[0] === 'Situații care indică la riscul de vulnerabilitate' && r.titluri[12] === 'X. Riscul evaluat' &&
     r.titluri[13] === 'Informarea victimei violenței în familie despre drepturile sale', r);
@@ -77,7 +78,8 @@ try {
   check('A4: a choice answer is kept after re-render', !!r.pastrat, r);
   check('A4: no score panel and no computed risk level', !r.panou && !r.risc, r);
   check('A4: form holds only questions, no case or beneficiary data', r.dateCaz === false, r);
-  check('A4: Finalizează flags unanswered mandatory questions', r.err.some(x => /Data evaluării/.test(x)), r);
+  check('VF form: Finalizează flags unanswered mandatory questions', r.err.some(x => /Caz de violență în familie/.test(x)), r);
+  check('VF form: no date questions', r.date === 0, r);
 
   r = await evaluate(`(async()=>{${H}
     DB.caz('SCENEVAL00001').evalInit.risks=[]; tab('Inițiere caz'); await w(200); tab('Evaluare inițială'); await w(300);

@@ -46,7 +46,9 @@ try {
     location.hash='#/caz/SCENEVAL00001'; await w(500); tab('Evaluare inițială'); await w(300);
     const titluri=[...document.querySelectorAll('.card__head h2')].map(h=>h.childNodes[0].textContent);
     const adauga=[...fam().querySelectorAll('button')].some(b=>/Adaugă/.test(b.textContent));
-    return {gosp:gospRows(), fam:famRows(), titluri, adauga}; })()`);
+    const etichete=[...document.querySelectorAll('.field label')].map(l=>l.textContent.replace('*','').trim());
+    return {gosp:gospRows(), fam:famRows(), titluri, adauga, etichete}; })()`);
+  check('IE date field is "Data efectuării evaluării inițiale"', r.etichete.includes('Data efectuării evaluării inițiale') && !r.etichete.includes('Data completării'), r.etichete.slice(0,5));
   check('Section titles: "Membrii familiei în gospodărie" and "III. Rudele de gradul I ale beneficiarului"',
     r.titluri.includes('Membrii familiei în gospodărie') && r.titluri.includes('III. Rudele de gradul I ale beneficiarului') && !r.titluri.some(t => /Membrii gospodăriei|Componența familiei/.test(t)), r);
   check('Household: member rows show no kinship',

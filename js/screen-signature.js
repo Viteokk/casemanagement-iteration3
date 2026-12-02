@@ -229,7 +229,8 @@ var Semnatura = (function () {
       el('div.dl.dl--tight', { style: 'margin-bottom:18px' }, [
         UI.dlItem('Beneficiar', c.beneficiar),
         UI.dlItem('IDNP', c.idnp),
-        UI.dlItem('Data completării', ev.data ? UI.dataRo(ev.data) : ''),
+        UI.dlItem(formular === 'Evaluare inițială' ? 'Data efectuării evaluării inițiale' : 'Data completării',
+          ev.data ? UI.dataRo(ev.data) : ''),
         UI.dlItem('Manager de caz', numeUser(c.manager))
       ]),
       el('div.t-mute', { style: 'border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);' +
