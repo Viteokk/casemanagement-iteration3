@@ -93,10 +93,21 @@ try {
       ev.risks=[risc]; tab('Inițiere caz'); await w(150); tab('Evaluare inițială'); await w(250); out[risc]=list().join(); }
     ev.risks=['Victima infracțiunilor']; tab('Inițiere caz'); await w(150); tab('Evaluare inițială'); await w(250);
     document.querySelector('[data-formular="risc-vi"] .card__head').click(); await w(300);
-    const opt=[...document.querySelector('[data-formular="risc-vi"] .fbr__section').querySelectorAll('label.check')].map(l=>l.textContent.trim());
+    const opt=[...document.querySelector('[data-formular="risc-vi"] .fbr__section .fbr__checks').children].map(l=>l.textContent.trim());
     const titlu=document.querySelector('[data-formular="risc-vi"] .panelmembru__t').textContent;
     const sectiuni=[...document.querySelectorAll('[data-formular="risc-vi"] .fbr__sectionhead h3')].map(h=>h.textContent);
-    ev.risks=[]; return {out, opt, titlu, sectiuni}; })()`);
+    const vi=()=>document.querySelector('[data-formular="risc-vi"] .fbr__section');
+    const sub0=vi().querySelectorAll('.fbr__sub').length;
+    [...vi().querySelectorAll('label.check')].find(l=>l.textContent.trim()==='Victima violului').querySelector('input').click(); await w(300);
+    const subs=[...vi().querySelectorAll('.fbr__sub')];
+    const subViol=subs.map(x=>[...x.querySelectorAll('label.check')].map(l=>l.textContent.trim()).join('|'));
+    const subSub=subs[0] && subs[0].parentElement.querySelector(':scope > label.check').textContent.trim();
+    [...vi().querySelectorAll('label.check')].find(l=>l.textContent.trim()==='Victima violului').querySelector('input').click(); await w(300);
+    const subDupa=vi().querySelectorAll('.fbr__sub').length;
+    ev.risks=[]; return {out, opt, titlu, sectiuni, sub0, subViol, subSub, subDupa}; })()`);
+  check('IE: crime victim sub-situations are hidden until their situation is checked', r.sub0 === 0, r);
+  check('IE: checking "Victima violului" shows its 2 sub-situations under it', r.subViol.length === 1 && r.subViol[0] === 'Situație 1|Situație 2' && r.subSub === 'Victima violului', r);
+  check('IE: unchecking it hides the sub-situations again', r.subDupa === 0, r);
   check('IE: low income, disability, child with disability, disadvantaged child each show their situations',
     r.out['Venituri Mici'] === 'risc-vm' && r.out['Dizabilitate și etate'] === 'risc-de' &&
     r.out['Copil cu dizabilități'] === 'risc-cd' && r.out['Copil în situație defavorizată'] === 'risc-cdef', r);

@@ -2871,6 +2871,72 @@ DB.formulareOrdin = [
       "dependsOn": null,
       "dependsValue": null,
       "tooltip": ""
+     },
+     {
+      "id": "q2",
+      "text": "Victima violului",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q2_o1",
+        "text": "Situație 1",
+        "score": 0
+       },
+       {
+        "id": "q2_o2",
+        "text": "Situație 2",
+        "score": 0
+       }
+      ],
+      "dependsOn": "q1",
+      "dependsValue": "Victima violului",
+      "conditional": true,
+      "tooltip": ""
+     },
+     {
+      "id": "q3",
+      "text": "Victima torturii",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q3_o1",
+        "text": "Situație 1",
+        "score": 0
+       },
+       {
+        "id": "q3_o2",
+        "text": "Situație 2",
+        "score": 0
+       }
+      ],
+      "dependsOn": "q1",
+      "dependsValue": "Victima torturii",
+      "conditional": true,
+      "tooltip": ""
+     },
+     {
+      "id": "q4",
+      "text": "Victima trafic ființe umane",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q4_o1",
+        "text": "Situație 1",
+        "score": 0
+       },
+       {
+        "id": "q4_o2",
+        "text": "Situație 2",
+        "score": 0
+       }
+      ],
+      "dependsOn": "q1",
+      "dependsValue": "Victima trafic ființe umane",
+      "conditional": true,
+      "tooltip": ""
      }
     ],
     "part": "Situații care indică la riscul de vulnerabilitate"
@@ -2880,18 +2946,18 @@ DB.formulareOrdin = [
     "title": "Informarea",
     "questions": [
      {
-      "id": "q2",
+      "id": "q5",
       "text": "Informarea",
       "type": "Alegere multipla",
       "required": true,
       "options": [
        {
-        "id": "q2_o1",
+        "id": "q5_o1",
         "text": "Material informativ înmânat persoanei.",
         "score": 0
        },
        {
-        "id": "q2_o2",
+        "id": "q5_o2",
         "text": "Drepturile au fost explicate într-o limbă pe care persoana o înțelege.",
         "score": 0
        }

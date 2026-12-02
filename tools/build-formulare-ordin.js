@@ -307,6 +307,12 @@ const sitCDef = situatii('situatii-cdef', 'Copil în situație defavorizată', '
   'Copil cu acces limitat sau inexistent la educație (neînmatriculat într-o instituție de învățământ)']);
 const sitVI = situatii('situatii-vi', 'Victima infracțiunilor', 'Victima infracțiunii', [
   'Victima violului', 'Victima torturii', 'Victima trafic ființe umane']);
+/* Each crime victim situation has its own sub-situations, shown only when it is checked
+   (conditional question on the multiple choice). The document gives two per situation
+   without their text yet: "Situație 1/2" are placeholders until received. */
+sitVI.content.sections[0].questions.push(...['Victima violului', 'Victima torturii', 'Victima trafic ființe umane'].map((v, i) => ({
+  kind: 'multi-choice', key: 'sub' + (i + 1), text: ro(v), options: opts(['Situație 1', 'Situație 2']),
+  visibleWhen: { key: 'situatii', equals: v } })));
 
 /* Information on the rights of the crime victim: same shape as Annex 20. The list of
    rights is not in the Order text; to be received with the form. */

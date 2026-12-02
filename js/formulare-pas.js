@@ -75,8 +75,26 @@ var FormularePas = (function () {
     return t.sections.reduce(function (a, s) { return a.concat(s.questions); }, []);
   }
 
-  /* Afișare condiționată a constructorului: răspunsul la întrebarea dependsOn = dependsValue. */
-  function vizibila(q, R) { return !q.conditional || !q.dependsOn || R[q.dependsOn] === q.dependsValue; }
+  /* Afișare condiționată a constructorului: răspunsul la întrebarea dependsOn = dependsValue
+     (la alegerea multiplă: opțiunea dependsValue e bifată). */
+  function vizibila(q, R) {
+    if (!q.conditional || !q.dependsOn) return true;
+    var r = R[q.dependsOn];
+    return Array.isArray(r) ? r.indexOf(q.dependsValue) !== -1 : r === q.dependsValue;
+  }
+
+  /* Întrebările condiționate de o opțiune a unei alegeri multiple se arată sub opțiunea
+     bifată, nu separat în secțiune. */
+  function subIntrebari(t, q, optiune) {
+    return intrebari(t).filter(function (x) {
+      return x.conditional && x.dependsOn === q.id && x.dependsValue === optiune;
+    });
+  }
+  function subOptiune(t, q) {
+    if (!q.conditional || !q.dependsOn) return false;
+    var p = intrebari(t).filter(function (x) { return x.id === q.dependsOn; })[0];
+    return !!p && p.type === 'Alegere multipla';
+  }
 
   /* ------------------------------------------------------------ secțiunea din pas */
   function sectiune(c, pas, rr) {
@@ -139,8 +157,8 @@ var FormularePas = (function () {
       form.appendChild(el('div.fbr__section', [
         el('div.fbr__sectionhead', [ el('span.fbr__dot'), el('h3', titlu) ]),
         el('div.fbr__sectionbody', s.questions.map(function (q) {
-          if (!vizibila(q, R)) return null;
-          return intrebare(c, q, R, rr);
+          if (!vizibila(q, R) || subOptiune(t, q)) return null;
+          return intrebare(c, t, q, R, rr);
         }))
       ]));
     });
@@ -169,18 +187,18 @@ var FormularePas = (function () {
     UI.toast('Formular finalizat', t.name, 'ok');
   }
 
-  function intrebare(c, q, R, rr) {
+  function intrebare(c, t, q, R, rr) {
     return el('div.field.fbr__q', { 'data-qid': q.id }, [
       el('label.fbr__label', [
         el('span', q.text),
         q.required ? el('span.fbr__req', '*') : null,
         q.tooltip ? el('span.fbr__help', { tabindex: 0, 'aria-label': q.tooltip }, [ '?', el('span.fbr__tip', q.tooltip) ]) : null
       ]),
-      control(c, q, R, rr)
+      control(c, t, q, R, rr)
     ]);
   }
 
-  function control(c, q, R, rr) {
+  function control(c, t, q, R, rr) {
     if (q.type === 'Da/Nu' || q.type === 'Alegere unica') {
       return el('select.fbr__select', {
         'aria-label': q.text,
@@ -192,7 +210,9 @@ var FormularePas = (function () {
     if (q.type === 'Alegere multipla') {
       var alese = R[q.id] || (R[q.id] = []);
       return el('div.fbr__checks', q.options.map(function (o) {
-        return el('label.check', [
+        var bifat = alese.indexOf(o.text) !== -1;
+        var sub = bifat ? subIntrebari(t, q, o.text) : [];
+        var eticheta = el('label.check', [
           el('input', { type: 'checkbox', checked: alese.indexOf(o.text) !== -1, onchange: function () {
             var i = alese.indexOf(o.text);
             if (i === -1) alese.push(o.text); else alese.splice(i, 1);
@@ -201,6 +221,12 @@ var FormularePas = (function () {
           } }),
           el('span', o.text)
         ]);
+        if (!sub.length) return eticheta;
+        return el('div', [ eticheta, el('div.fbr__sub', sub.map(function (x) {
+          var n = control(c, t, x, R, rr);
+          n.setAttribute('data-qid', x.id);
+          return n;
+        })) ]);
       }));
     }
     if (q.type === 'Text deschis') {
