@@ -588,17 +588,20 @@ var ScreenHousehold = (function () {
     ['nivelStudii', 'Studii'], ['cauzaDizabilitatii', 'Cauza dizabilității'],
     ['nrCertificatDiz', 'Numărul certificatului de dizabilitate'],
     ['dizDataDeLa', 'Data stabilirii gradului de dizabilitate'],
-    ['persoanaReadmisa', 'Persoana readmisă'], ['etnie', 'Etnia'],
+    ['persoanaReadmisa', 'Persoana readmisă'], ['pesteHotare', 'Aflat peste hotare'], ['etnie', 'Etnia'],
     ['raion', 'Raion/Municipiu'], ['localitate', 'Localitatea'], ['strada', 'Strada'],
     ['nrCasa', 'Nr.'], ['bloc', 'Bloc'], ['apartament', 'Apartament']
   ];
+
+  /* câmpurile-bifă ale cartelei: lipsa valorii înseamnă „nu” */
+  var BIFE = ['persoanaReadmisa', 'pesteHotare'];
 
   function editeazaMembru(g, membru, rerender) {
     var p = Household.persoana(membru);
     var b = membru.idnp ? DB.beneficiar(membru.idnp) : null;
     var s = b || p;
     var d = {};
-    CAMPURI_CARTELA.forEach(function (c) { d[c[0]] = s[c[0]] || (c[0] === 'persoanaReadmisa' ? false : ''); });
+    CAMPURI_CARTELA.forEach(function (c) { d[c[0]] = s[c[0]] || (BIFE.indexOf(c[0]) !== -1 ? false : ''); });
     d.statutOcupational = DB.ocupatii(s.statutOcupational);
     d.ajutorSocial = !!membru.ajutorSocial;
     var m;
@@ -611,7 +614,7 @@ var ScreenHousehold = (function () {
             var schimbate = [];
             if (b) {
               CAMPURI_CARTELA.forEach(function (c) {
-                var vechi = c[0] === 'persoanaReadmisa' ? !!b[c[0]] : (b[c[0]] || '');
+                var vechi = BIFE.indexOf(c[0]) !== -1 ? !!b[c[0]] : (b[c[0]] || '');
                 var schimbat = c[0] === 'statutOcupational'
                   ? DB.ocupatiiText(vechi) !== DB.ocupatiiText(d[c[0]])
                   : vechi !== d[c[0]];
@@ -677,6 +680,11 @@ var ScreenHousehold = (function () {
           el('input', { type: 'checkbox', checked: d.persoanaReadmisa,
             onchange: function (e) { d.persoanaReadmisa = e.target.checked; } }),
           el('span', 'Persoana readmisă')
+        ]),
+        el('label.check.mt-12', [
+          el('input', { type: 'checkbox', checked: d.pesteHotare,
+            onchange: function (e) { d.pesteHotare = e.target.checked; } }),
+          el('span', 'Aflat peste hotare')
         ]),
 
         el('h3.mt-16', 'Dizabilitate'),
