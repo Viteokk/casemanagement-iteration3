@@ -180,7 +180,6 @@ var ScreenUsers = (function () {
      'raion','localitate','strada','nrCasa','bloc','apartament'].forEach(function (k) { d[k] = b[k] || ''; });
     d.tipAct = b.tipAct || (b.ec ? 'ec' : (b.bp ? 'bp' : (b.faraIdnp ? 'bp' : 'idnp')));
     d.persoanaReadmisa = !!b.persoanaReadmisa;
-    d.pesteHotare = !!b.pesteHotare;
     d.statutOcupational = DB.ocupatii(b.statutOcupational);
     d.telefon = String(b.telefon || '').replace('+373', '').trim();
     d.telefonContact = String(b.telefonContact || '').replace('+373', '').trim();
@@ -351,7 +350,9 @@ var ScreenUsers = (function () {
               optiuni: DB.nom.gradDizabilitate,
               onchange: function (e) { d.gradDizabilitate = e.target.value; deseneaza(); } }),
             UI.field({ label: 'Studii', tip: 'select', value: d.nivelStudii, optiuni: DB.nom.nivelStudii,
-              onchange: function (e) { d.nivelStudii = e.target.value; } })
+              onchange: function (e) { d.nivelStudii = e.target.value; } }),
+            UI.field({ label: 'Aflat peste hotare', tip: 'select', value: d.pesteHotare, optiuni: DB.nom.daNu,
+              onchange: function (e) { d.pesteHotare = e.target.value; } })
           ]),
 
           /* Cartela afișează cauza, numărul certificatului și data stabilirii gradului.
@@ -372,11 +373,6 @@ var ScreenUsers = (function () {
             el('input', { type: 'checkbox', checked: d.persoanaReadmisa,
               onchange: function (e) { d.persoanaReadmisa = e.target.checked; } }),
             el('span', 'Persoana readmisă')
-          ]),
-          el('label.check.mt-12', [
-            el('input', { type: 'checkbox', checked: d.pesteHotare,
-              onchange: function (e) { d.pesteHotare = e.target.checked; } }),
-            el('span', 'Aflat peste hotare')
           ]),
 
           el('h3.mt-20', 'Adresa'),
@@ -480,7 +476,7 @@ var ScreenUsers = (function () {
         gradDizabilitate: d.gradDizabilitate, tipDizabilitate: '',
         cauzaDizabilitatii: d.cauzaDizabilitatii || '', nrCertificatDiz: d.nrCertificatDiz || '',
         dizDataDeLa: d.dizDataDeLa || '', dizDataPanaLa: '',
-        nivelStudii: d.nivelStudii, persoanaReadmisa: d.persoanaReadmisa, pesteHotare: !!d.pesteHotare,
+        nivelStudii: d.nivelStudii, persoanaReadmisa: d.persoanaReadmisa, pesteHotare: d.pesteHotare || '',
         raion: d.raion, localitate: d.localitate, strada: d.strada,
         nrCasa: d.nrCasa, bloc: d.bloc, apartament: d.apartament,
         adresa: adresaText(d), adresaResedinta: adresaText(d),
@@ -704,10 +700,7 @@ var ScreenUsers = (function () {
             el('div.dl__k', 'Persoana readmisă'),
             el('div.dl__v', el('input', { type: 'checkbox', checked: !!b.persoanaReadmisa, disabled: true }))
           ]),
-          el('div.dl__item', [
-            el('div.dl__k', 'Aflat peste hotare'),
-            el('div.dl__v', el('input', { type: 'checkbox', checked: !!b.pesteHotare, disabled: true }))
-          ]),
+          UI.dlItem('Aflat peste hotare', UI.dt(b.pesteHotare)),
           UI.dlItem('Sincronizat din MConnect', b.ultimaSincronizare
             ? UI.dataOra(b.ultimaSincronizare) + (u ? ' · ' + u.nume : '')
             : 'nesincronizat')

@@ -39,33 +39,36 @@ try {
   const H = `const w=ms=>new Promise(r=>setTimeout(r,ms));
     const idnp=DB.caz('SCENEVAL00001').idnp;
     const item=()=>[...document.querySelectorAll('.dl__item')].find(i=>i.querySelector('.dl__k').textContent==='Aflat peste hotare');
-    const bifa=t=>[...document.querySelectorAll('label.check')].find(l=>l.textContent.trim()===t);`;
+    const camp=t=>[...document.querySelectorAll('.field')].find(f=>(f.querySelector('label')||{}).textContent===t);
+    const alege=(t,v)=>{const s=camp(t).querySelector('select'); s.value=v; s.dispatchEvent(new Event('change'));};`;
 
   let r = await evaluate(`(async()=>{${H}
     location.hash='#/utilizator/'+idnp; await w(500);
-    const i=item(); const cb=i&&i.querySelector('input[type=checkbox]');
+    const i=item();
     const ordine=[...document.querySelectorAll('.dl__k')].map(k=>k.textContent);
-    return {are:!!i, bifat:cb&&cb.checked, blocat:cb&&cb.disabled,
+    return {are:!!i, val:i&&i.querySelector('.dl__v').textContent,
       dupa:ordine.indexOf('Aflat peste hotare')===ordine.indexOf('Persoana readmisă')+1}; })()`);
   check('Card shows "Aflat peste hotare" after "Persoana readmisă"', r.are && r.dupa, r);
-  check('Card: field is a read-only checkbox, unchecked by default', r.bifat === false && r.blocat === true, r);
+  check('Card: field is a read-only value, empty by default', r.val === '—', r);
 
   r = await evaluate(`(async()=>{${H}
     location.hash='#/utilizator-editare/'+idnp; await w(500);
-    const l=bifa('Aflat peste hotare'); l.querySelector('input').click(); await w(100);
+    const c=camp('Aflat peste hotare'); const opt=[...c.querySelectorAll('option')].map(o=>o.value).filter(Boolean);
+    alege('Aflat peste hotare','Da'); await w(100);
     [...document.querySelectorAll('button')].find(b=>b.textContent==='Salvare').click(); await w(300);
     const salvat=DB.beneficiar(idnp).pesteHotare;
     location.hash='#/utilizator/'+idnp; await w(500);
-    return {are:!!l, salvat, afisat:item().querySelector('input').checked}; })()`);
-  check('Edit form: checking "Aflat peste hotare" is saved on the card', r.are && r.salvat === true && r.afisat === true, r);
+    return {opt:opt.join(), salvat, afisat:item().querySelector('.dl__v').textContent}; })()`);
+  check('Edit form: "Aflat peste hotare" is a select with Da / Nu', r.opt === 'Da,Nu', r);
+  check('Edit form: the selected value is saved and shown on the card', r.salvat === 'Da' && r.afisat === 'Da', r);
 
   r = await evaluate(`(async()=>{${H}
     location.hash='#/utilizator-editare/'+idnp; await w(500);
-    const precompletat=bifa('Aflat peste hotare').querySelector('input').checked;
-    bifa('Aflat peste hotare').querySelector('input').click(); await w(100);
+    const precompletat=camp('Aflat peste hotare').querySelector('select').value;
+    alege('Aflat peste hotare','Nu'); await w(100);
     [...document.querySelectorAll('button')].find(b=>b.textContent==='Salvare').click(); await w(300);
     return {precompletat, salvat:DB.beneficiar(idnp).pesteHotare}; })()`);
-  check('Edit form is prefilled and the field can be unchecked', r.precompletat === true && r.salvat === false, r);
+  check('Edit form is prefilled and the value can be changed', r.precompletat === 'Da' && r.salvat === 'Nu', r);
 } catch (e) {
   check('run', false, String(e));
 } finally {

@@ -594,7 +594,7 @@ var ScreenHousehold = (function () {
   ];
 
   /* câmpurile-bifă ale cartelei: lipsa valorii înseamnă „nu” */
-  var BIFE = ['persoanaReadmisa', 'pesteHotare'];
+  var BIFE = ['persoanaReadmisa'];
 
   function editeazaMembru(g, membru, rerender) {
     var p = Household.persoana(membru);
@@ -674,17 +674,14 @@ var ScreenHousehold = (function () {
           UI.field({ label: 'Studii', tip: 'select', value: d.nivelStudii,
             placeholder: 'Selectați', optiuni: DB.nom.nivelStudii,
             onchange: function (e) { d.nivelStudii = e.target.value; } }),
-          null
+          UI.field({ label: 'Aflat peste hotare', tip: 'select', value: d.pesteHotare,
+            placeholder: 'Selectați', optiuni: DB.nom.daNu,
+            onchange: function (e) { d.pesteHotare = e.target.value; } })
         ]),
         el('label.check.mt-12', [
           el('input', { type: 'checkbox', checked: d.persoanaReadmisa,
             onchange: function (e) { d.persoanaReadmisa = e.target.checked; } }),
           el('span', 'Persoana readmisă')
-        ]),
-        el('label.check.mt-12', [
-          el('input', { type: 'checkbox', checked: d.pesteHotare,
-            onchange: function (e) { d.pesteHotare = e.target.checked; } }),
-          el('span', 'Aflat peste hotare')
         ]),
 
         el('h3.mt-16', 'Dizabilitate'),
