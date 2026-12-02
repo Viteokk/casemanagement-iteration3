@@ -1906,6 +1906,7 @@ body.is-auth .main { max-width: none; margin: 0; padding: 0; }
 .fbr__section { border: 1px solid var(--border); border-radius: 12px; background: var(--background); margin-bottom: 24px; overflow: hidden; }
 .fbr__sectionhead { display: flex; align-items: center; gap: 10px; padding: 22px 24px; background: color-mix(in srgb, var(--muted) 60%, transparent); border-bottom: 1px solid var(--border); }
 .fbr__sectionhead h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.fbr__part { margin: 8px 0 16px; font-size: 18px; font-weight: 600; }
 .fbr__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--primary); flex: none; }
 .fbr__sectionbody { padding: 20px 24px; display: flex; flex-direction: column; gap: 20px; }
 .fbr__q.is-err .fbr__label { color: #b91c1c; }

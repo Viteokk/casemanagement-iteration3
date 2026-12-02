@@ -323,6 +323,51 @@ const informareVI = {
   ] }
 };
 
+/* Annex 4 grids with several columns become one question per column, in the form-builder types. */
+(function a4ToFbShape() {
+  const s = anexa4.content.sections;
+  const iv = s.find(x => x.key === 'iv');
+  iv.questions = [
+    { kind: 'multi-choice', key: 'tipuri', text: ro('Tipurile de violență prezente'), options: opts(['Fizică', 'Psihologică', 'Sexuală', 'Economică', 'Spirituală']) },
+    { kind: 'multi-choice', key: 'mediu', text: ro('Mediul în care s-a produs violența'), options: opts(['Mediu fizic', 'Mediu digital']) },
+    { kind: 'textarea', key: 'descriere', text: ro('Descriere scurtă / sursă') }
+  ];
+  const vii = s.find(x => x.key === 'vii');
+  vii.questions = [
+    { kind: 'multi-choice', key: 'recomandate', text: ro('Măsuri recomandate'), options: opts(masuri) },
+    { kind: 'multi-choice', key: 'realizate', text: ro('Măsuri realizate în timpul evaluării'), options: opts(masuri) },
+    { kind: 'textarea', key: 'institutie', text: ro('Instituție/responsabil, observații') }
+  ];
+  const viii = s.find(x => x.key === 'viii');
+  viii.questions = elemente.map((e, i) => ({ kind: 'textarea', key: 'plan' + i, text: ro(e + ' — decizie / acțiune, responsabil, termen'), tooltip: descrieri[e] }))
+    .concat(viii.questions.filter(q => q.kind !== 'grid'));
+})();
+
+/* ---------------- One form per risk in the initial evaluation ----------------
+   The step 2 structure lists, for each risk, ONE form ("Formulare aferente riscului de
+   vulnerabilitate") made of parts: the situations, the risk evaluation (Annex 4 for domestic
+   violence) and the information on rights (Annex 20). Each part keeps its title; a part with
+   several sections (Annex 4) groups them under that title. */
+const parte = (title, t) => t.content.sections.map(sec => Object.assign({}, sec, { part: title }));
+const formularRisc = (id, risc, nume, parti) => ({
+  id, anexa: null, module: 'csm', status: 'Published', version: 1,
+  title: ro(nume),
+  display: { stage: 'InitialEvaluation', rule: { type: 'risk', any: [risc] } },
+  content: { sections: parti.length > 1 ? [].concat(...parti.map(x => parte(x[0], x[1]))) : parti[0][1].content.sections }
+});
+const T_SIT = 'Situații care indică la riscul de vulnerabilitate';
+const formVF = formularRisc('risc-vf', 'Violență în familie', 'Violență în familie', [
+  [T_SIT, sitVF], ['Evaluarea riscului pentru cazurile de violență în familie', anexa4],
+  ['Informarea victimei violenței în familie despre drepturile sale', anexa20]]);
+const formVM = formularRisc('risc-vm', 'Venituri Mici', 'Venituri mici', [[T_SIT, sitVM]]);
+const formDE = formularRisc('risc-de', 'Dizabilitate și etate', 'Dizabilitate și/sau etate', [[T_SIT, sitDE]]);
+const formCD = formularRisc('risc-cd', 'Copil cu dizabilități', 'Copil cu dizabilitate', [[T_SIT, sitCD]]);
+const formCDef = formularRisc('risc-cdef', 'Copil în situație defavorizată', 'Copil în situație defavorizată', [[T_SIT, sitCDef]]);
+/* The risk evaluations for trafficking and rape are still to be received from the MMPS Directorate. */
+const formVI = formularRisc('risc-vi', 'Victima infracțiunilor', 'Victima infracțiunii', [
+  [T_SIT, sitVI], ['Informarea victimei infracțiunii despre drepturile sale', informareVI]]);
+formVF.document = anexa4.document;
+
 /* ---------------- conversion to the esocial-formbuilder template model ----------------
    Template: { name, domain, sections: [ { id, title, questions: [ { id, text, type, required,
    tooltip, conditional, dependsOn, dependsValue, options: [ { id, text, score } ] } ] } ] }.
@@ -337,11 +382,13 @@ function toFB(t) {
   let nq = 0, ns = 0;
   const qid = () => 'q' + (++nq);
   const sections = [];
-  const sectiune = (title, src) => { const s = { id: 's' + (++ns), title, questions: [] }; if (src) s.src = src; sections.push(s); return s; };
+  let part = null;
+  const sectiune = (title, src) => { const s = { id: 's' + (++ns), title, questions: [] }; if (part) s.part = part; if (src) s.src = src; sections.push(s); return s; };
   const byKey = {};   // old question key -> new question (for conditions)
   let tooltip = null; // info text waiting for the next question
 
   t.content.sections.forEach(sec => {
+    part = sec.part || null;
     let cur = sectiune(sec.title.ro, sec.key);
     sec.questions.forEach(q => {
       if (q.kind === 'label') {                      // sub-heading -> its own section
@@ -385,27 +432,8 @@ function toFB(t) {
   return out;
 }
 
-/* Annex 4 grids with several columns become one question per column, in the form-builder types. */
-(function a4ToFbShape() {
-  const s = anexa4.content.sections;
-  const iv = s.find(x => x.key === 'iv');
-  iv.questions = [
-    { kind: 'multi-choice', key: 'tipuri', text: ro('Tipurile de violență prezente'), options: opts(['Fizică', 'Psihologică', 'Sexuală', 'Economică', 'Spirituală']) },
-    { kind: 'multi-choice', key: 'mediu', text: ro('Mediul în care s-a produs violența'), options: opts(['Mediu fizic', 'Mediu digital']) },
-    { kind: 'textarea', key: 'descriere', text: ro('Descriere scurtă / sursă') }
-  ];
-  const vii = s.find(x => x.key === 'vii');
-  vii.questions = [
-    { kind: 'multi-choice', key: 'recomandate', text: ro('Măsuri recomandate'), options: opts(masuri) },
-    { kind: 'multi-choice', key: 'realizate', text: ro('Măsuri realizate în timpul evaluării'), options: opts(masuri) },
-    { kind: 'textarea', key: 'institutie', text: ro('Instituție/responsabil, observații') }
-  ];
-  const viii = s.find(x => x.key === 'viii');
-  viii.questions = elemente.map((e, i) => ({ kind: 'textarea', key: 'plan' + i, text: ro(e + ' — decizie / acțiune, responsabil, termen'), tooltip: descrieri[e] }))
-    .concat(viii.questions.filter(q => q.kind !== 'grid'));
-})();
 
-const all = [sitVF, anexa4, anexa20, sitVM, sitDE, sitCD, sitCDef, sitVI, informareVI, ...complexe, anexa1, anexa14].map(t => {
+const all = [formVF, formVM, formDE, formCD, formCDef, formVI, ...complexe, anexa1, anexa14].map(t => {
   const fb = toFB(t);
   // keep per-question tooltips declared in the source (Annex 4, VIII)
   const src = t.content.sections.flatMap(x => x.questions).filter(q => q.tooltip);
@@ -414,8 +442,9 @@ const all = [sitVF, anexa4, anexa20, sitVM, sitDE, sitCD, sitCDef, sitVI, inform
 });
 const header = `/* Formularele din Ordinul MC & MCS (ver. 15, pilot), ca șabloane esocial-formbuilder
    (name / sections / questions cu tipurile constructorului). Generat din textul Ordinului
-   de tools/build-formulare-ordin.js — nu edita manual. Situațiile pe riscuri și informarea
-   victimei infracțiunii vin din structura formularelor pentru Evaluarea inițială, nu din Ordin. Pe lângă modelul constructorului:
+   de tools/build-formulare-ordin.js — nu edita manual. La Evaluarea inițială e câte un
+   formular pe risc (structura formularelor pentru pasul 2): situațiile, evaluarea riscului și
+   informarea sunt părți ale lui (section.part). Pe lângă modelul constructorului:
    display (pasul și regula de afișare în caz). */\n`;
 fs.writeFileSync(OUT, header + 'DB.formulareOrdin = ' + JSON.stringify(all, null, 1) + ';\n');
 all.forEach(t => console.log(t.id, t.name.slice(0, 55), '| sections', t.sections.length, '| questions', t.sections.reduce((a, x) => a + x.questions.length, 0)));

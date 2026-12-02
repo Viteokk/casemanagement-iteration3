@@ -51,25 +51,28 @@ try {
     DB.caz('SCENEVAL00001').evalInit.risks=['Violență în familie']; tab('Inițiere caz'); await w(200); tab('Evaluare inițială'); await w(300);
     return {fara, cu:list()}; })()`);
   check('IE: no forms section without a triggering risk', r.fara === false, r);
-  check('IE: VF risk shows its situations, Annex 4 and Annex 20', r.cu.join() === 'situatii-vf,anexa-4,anexa-20', r);
+  check('IE: VF risk shows one form (situations, Annex 4, Annex 20)', r.cu.join() === 'risc-vf', r);
 
   // Annex 4 rendered like the prod form builder
   r = await evaluate(`(async()=>{${H}
-    document.querySelector('[data-formular="anexa-4"] .card__head').click(); await w(300);
-    const f=document.querySelector('[data-formular="anexa-4"]');
+    document.querySelector('[data-formular="risc-vf"] .card__head').click(); await w(300);
+    const f=document.querySelector('[data-formular="risc-vf"]');
     const titluri=[...f.querySelectorAll('.fbr__sectionhead h3')].map(h=>h.textContent);
     const sel=f.querySelector('.fbr__section select'); sel.value=sel.options[1].value; sel.dispatchEvent(new Event('change')); await w(200);
-    const pastrat=document.querySelector('[data-formular="anexa-4"] .fbr__section select').value;
-    const panou=!!document.querySelector('[data-formular="anexa-4"] .fbr__panel') || document.querySelector('[data-formular="anexa-4"]').innerText.includes('Scor total');
+    const pastrat=document.querySelector('[data-formular="risc-vf"] .fbr__section select').value;
+    const panou=!!document.querySelector('[data-formular="risc-vf"] .fbr__panel') || document.querySelector('[data-formular="risc-vf"]').innerText.includes('Scor total');
     const risc=document.body.innerText.includes('Nivel risc') || document.body.innerText.includes('Nivel de risc');
     const c0=DB.caz('SCENEVAL00001'); const txt=f.querySelector('.fbr__form').innerText;
     const dateCaz=!!f.querySelector('.benegrid') || txt.includes(c0.idnp) || txt.includes('Caz nr.');
-    [...document.querySelectorAll('[data-formular="anexa-4"] button')].find(b=>b.textContent==='Finalizează').click(); await w(100);
-    const err=[...document.querySelectorAll('[data-formular="anexa-4"] .fbr__q.is-err')].map(e=>e.querySelector('.fbr__label').textContent);
-    const ultima=titluri[titluri.length-1]; const qe=sec('anexa-4','X. Riscul evaluat').querySelector('select');
+    [...document.querySelectorAll('[data-formular="risc-vf"] button')].find(b=>b.textContent==='Finalizează').click(); await w(100);
+    const err=[...document.querySelectorAll('[data-formular="risc-vf"] .fbr__q.is-err')].map(e=>e.querySelector('.fbr__label').textContent);
+    const parti=[...f.querySelectorAll('.fbr__part')].map(h=>h.textContent); const qe=sec('risc-vf','X. Riscul evaluat').querySelector('select');
     const riscEv=qe?'select:'+[...qe.options].map(o=>o.value).filter(Boolean).join():'';
-    return {ultima, riscEv, n:titluri.length, vb:titluri.some(t=>t.startsWith('V.B')), vc:titluri.some(t=>t.startsWith('V.C')), pastrat, panou, risc, dateCaz, err}; })()`);
-  check('A4: all 11 sections of the Order plus "X. Riscul evaluat" are shown', r.n === 12 && r.vb && r.vc && r.ultima === 'X. Riscul evaluat', r);
+    return {parti, titluri, riscEv, n:titluri.length, vb:titluri.some(t=>t.startsWith('V.B')), vc:titluri.some(t=>t.startsWith('V.C')), pastrat, panou, risc, dateCaz, err}; })()`);
+  check('VF form: situations, the 11 Annex 4 sections plus "X. Riscul evaluat", then the information', r.n === 14 && r.vb && r.vc &&
+    r.titluri[0] === 'Situații care indică la riscul de vulnerabilitate' && r.titluri[12] === 'X. Riscul evaluat' &&
+    r.titluri[13] === 'Informarea victimei violenței în familie despre drepturile sale', r);
+  check('VF form: Annex 4 sections are grouped under their part title', r.parti.join() === 'Evaluarea riscului pentru cazurile de violență în familie', r);
   check('A4: assessed risk is a single choice of high / medium / low', r.riscEv === 'select:Risc înalt,Risc mediu,Risc scăzut', r);
   check('A4: a choice answer is kept after re-render', !!r.pastrat, r);
   check('A4: no score panel and no computed risk level', !r.panou && !r.risc, r);
@@ -78,7 +81,7 @@ try {
 
   r = await evaluate(`(async()=>{${H}
     DB.caz('SCENEVAL00001').evalInit.risks=[]; tab('Inițiere caz'); await w(200); tab('Evaluare inițială'); await w(300);
-    return {lista:list(), pastrat:!!DB.caz('SCENEVAL00001').formulare['anexa-4']}; })()`);
+    return {lista:list(), pastrat:!!DB.caz('SCENEVAL00001').formulare['risc-vf']}; })()`);
   check('IE: removing the risk hides the forms and keeps the answers', r.lista.length === 0 && r.pastrat, r);
 
   // Initial Evaluation: every risk in the structure has its situations checklist
@@ -87,15 +90,17 @@ try {
     for (const risc of ['Venituri Mici','Dizabilitate și etate','Copil cu dizabilități','Copil în situație defavorizată','Victima infracțiunilor','Refugiat']) {
       ev.risks=[risc]; tab('Inițiere caz'); await w(150); tab('Evaluare inițială'); await w(250); out[risc]=list().join(); }
     ev.risks=['Victima infracțiunilor']; tab('Inițiere caz'); await w(150); tab('Evaluare inițială'); await w(250);
-    document.querySelector('[data-formular="situatii-vi"] .card__head').click(); await w(300);
-    const opt=[...document.querySelectorAll('[data-formular="situatii-vi"] label.check')].map(l=>l.textContent.trim());
-    const titlu=document.querySelector('[data-formular="situatii-vi"] .panelmembru__t').textContent;
-    ev.risks=[]; return {out, opt, titlu}; })()`);
+    document.querySelector('[data-formular="risc-vi"] .card__head').click(); await w(300);
+    const opt=[...document.querySelector('[data-formular="risc-vi"] .fbr__section').querySelectorAll('label.check')].map(l=>l.textContent.trim());
+    const titlu=document.querySelector('[data-formular="risc-vi"] .panelmembru__t').textContent;
+    const sectiuni=[...document.querySelectorAll('[data-formular="risc-vi"] .fbr__sectionhead h3')].map(h=>h.textContent);
+    ev.risks=[]; return {out, opt, titlu, sectiuni}; })()`);
   check('IE: low income, disability, child with disability, disadvantaged child each show their situations',
-    r.out['Venituri Mici'] === 'situatii-vm' && r.out['Dizabilitate și etate'] === 'situatii-de' &&
-    r.out['Copil cu dizabilități'] === 'situatii-cd' && r.out['Copil în situație defavorizată'] === 'situatii-cdef', r);
-  check('IE: crime victim shows situations and the rights information form', r.out['Victima infracțiunilor'] === 'situatii-vi,informare-vi', r);
-  check('IE: crime victim situations are rape, torture, trafficking', r.opt.join('|') === 'Victima violului|Victima torturii|Victima trafic ființe umane' && /Victima infracțiunii$/.test(r.titlu), r);
+    r.out['Venituri Mici'] === 'risc-vm' && r.out['Dizabilitate și etate'] === 'risc-de' &&
+    r.out['Copil cu dizabilități'] === 'risc-cd' && r.out['Copil în situație defavorizată'] === 'risc-cdef', r);
+  check('IE: crime victim shows one form', r.out['Victima infracțiunilor'] === 'risc-vi', r);
+  check('IE: crime victim situations are rape, torture, trafficking', r.opt.join('|') === 'Victima violului|Victima torturii|Victima trafic ființe umane' && r.titlu === 'Victima infracțiunii', r);
+  check('IE: crime victim form has situations then the rights information', r.sectiuni.join('|') === 'Situații care indică la riscul de vulnerabilitate|Informarea victimei infracțiunii despre drepturile sale', r);
   check('IE: risk without a structure (Refugiat) shows no forms', r.out['Refugiat'] === '', r);
 
   // Complex Evaluation: one form per confirmed risk; "other risks" adds a form

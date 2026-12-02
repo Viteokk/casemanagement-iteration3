@@ -127,9 +127,17 @@ var FormularePas = (function () {
      eticheta, „*” la obligatorii și „?” cu sugestia. Fără panou de scor. */
   function randor(c, t, R, rr) {
     var form = el('div.fbr__form');
+    /* Un formular poate avea părți (section.part): o parte cu o singură secțiune
+       îi dă titlul; una cu mai multe le grupează sub titlul ei. */
+    var nrParte = {};
+    t.sections.forEach(function (s) { if (s.part) nrParte[s.part] = (nrParte[s.part] || 0) + 1; });
+    var parteaCurenta = null;
     t.sections.forEach(function (s) {
+      var titlu = s.part && nrParte[s.part] === 1 ? s.part : s.title;
+      if (s.part && nrParte[s.part] > 1 && s.part !== parteaCurenta) form.appendChild(el('h3.fbr__part', s.part));
+      parteaCurenta = s.part || null;
       form.appendChild(el('div.fbr__section', [
-        el('div.fbr__sectionhead', [ el('span.fbr__dot'), el('h3', s.title) ]),
+        el('div.fbr__sectionhead', [ el('span.fbr__dot'), el('h3', titlu) ]),
         el('div.fbr__sectionbody', s.questions.map(function (q) {
           if (!vizibila(q, R)) return null;
           return intrebare(c, q, R, rr);
