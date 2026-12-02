@@ -201,6 +201,12 @@ const anexa4 = {
       { key: 'ix', title: ro('IX. Statutul cazului'), questions: [
         { kind: 'single-choice', key: 'statut', text: ro('Caz de violență în familie'), required: true,
           options: opts(['Confirmat', 'Necesită verificare suplimentară', 'Infirmat']) }
+      ] },
+      /* Added at the Directorate's request (step 2 form structure), not in the Order text:
+         the manager picks the assessed risk level, one option only. */
+      { key: 'x', title: ro('X. Riscul evaluat'), questions: [
+        { kind: 'single-choice', key: 'riscEvaluat', text: ro('Riscul evaluat'),
+          options: opts(['Risc înalt', 'Risc mediu', 'Risc scăzut']) }
       ] }
     ],
     /* Nivelul de risc, secțiunea V a anexei: se evaluează în ordine, prima regulă îndeplinită câștigă. */
@@ -266,6 +272,53 @@ const anexa14 = {
     { key: 'i', title: ro('Date privind referirea'), questions: [
       { kind: 'date', key: 'data', text: ro('Data referirii'), required: true },
       { kind: 'textarea', key: 'motiv', text: ro('Motivul referirii'), required: true }
+    ] }
+  ] }
+};
+
+/* ---------------- Initial evaluation: situations that indicate each risk ----------------
+   From the step 2 form structure ("Structura Formularelor la Evaluarea inițială"), not the Order.
+   One checklist per risk; the SI administrator adds or removes situations in the form builder.
+   The document gives two situations per risk; the sub-situations of the crime victim
+   (rape, torture, trafficking) are not given yet. */
+const situatii = (id, risc, nume, lista) => ({
+  id, anexa: null, module: 'csm', status: 'Published', version: 1,
+  title: ro('Situații care indică la riscul de vulnerabilitate: ' + nume),
+  display: { stage: 'InitialEvaluation', rule: { type: 'risk', any: [risc] } },
+  content: { sections: [
+    { key: 'situatii', title: ro('Situații care indică la riscul de vulnerabilitate'), questions: [
+      { kind: 'multi-choice', key: 'situatii', text: ro('Situații identificate'), options: opts(lista) }
+    ] }
+  ] }
+});
+const sitVF = situatii('situatii-vf', 'Violență în familie', 'Violență în familie', [
+  'Existența unor suspiciuni de săvârșire a unor acte sau amenințări de violență fizică, sexuală, psihologică, economică ori spirituală',
+  'Frica față de agresor sau față de consecințele solicitării ajutorului']);
+const sitVM = situatii('situatii-vm', 'Venituri Mici', 'Venituri mici', [
+  'A fost solicitat ajutor social sau alte prestații de asistență socială',
+  'Familia are în întreținere trei sau mai mulți copii']);
+const sitDE = situatii('situatii-de', 'Dizabilitate și etate', 'Dizabilitate și/sau etate', [
+  'Persoana este în etate', 'Persoana cu dizabilitate']);
+const sitCD = situatii('situatii-cd', 'Copil cu dizabilități', 'Copil cu dizabilitate', [
+  'Copilul prezintă limitări funcționale cauzate de dizabilitate care afectează dezvoltarea, autonomia corespunzătoare vârstei și participarea la viața familială, educațională și comunitară',
+  'Copilul prezintă dificultăți de mobilitate și necesită dispozitive asistive, tehnologii de suport sau ajutorul unei alte persoane pentru deplasare']);
+const sitCDef = situatii('situatii-cdef', 'Copil în situație defavorizată', 'Copil în situație defavorizată', [
+  'Copil care se confruntă cu circumstanțe ce pot afecta bunăstarea sa',
+  'Copil cu acces limitat sau inexistent la educație (neînmatriculat într-o instituție de învățământ)']);
+const sitVI = situatii('situatii-vi', 'Victima infracțiunilor', 'Victima infracțiunii', [
+  'Victima violului', 'Victima torturii', 'Victima trafic ființe umane']);
+
+/* Information on the rights of the crime victim: same shape as Annex 20. The list of
+   rights is not in the Order text; to be received with the form. */
+const informareVI = {
+  id: 'informare-vi', anexa: null, module: 'csm', status: 'Published', version: 1,
+  title: ro('Informarea victimei infracțiunii despre drepturile sale'),
+  display: { stage: 'InitialEvaluation', rule: { type: 'risk', any: ['Victima infracțiunilor'] } },
+  content: { sections: [
+    { key: 'confirmare', title: ro('Informarea'), questions: [
+      { kind: 'multi-choice', key: 'informare', text: ro('Informarea'), required: true,
+        options: opts(['Material informativ înmânat persoanei.', 'Drepturile au fost explicate într-o limbă pe care persoana o înțelege.']) },
+      { kind: 'date', key: 'data', text: ro('Data'), required: true }
     ] }
   ] }
 };
@@ -352,7 +405,7 @@ function toFB(t) {
     .concat(viii.questions.filter(q => q.kind !== 'grid'));
 })();
 
-const all = [anexa4, anexa20, ...complexe, anexa1, anexa14].map(t => {
+const all = [sitVF, anexa4, anexa20, sitVM, sitDE, sitCD, sitCDef, sitVI, informareVI, ...complexe, anexa1, anexa14].map(t => {
   const fb = toFB(t);
   // keep per-question tooltips declared in the source (Annex 4, VIII)
   const src = t.content.sections.flatMap(x => x.questions).filter(q => q.tooltip);
@@ -361,7 +414,8 @@ const all = [anexa4, anexa20, ...complexe, anexa1, anexa14].map(t => {
 });
 const header = `/* Formularele din Ordinul MC & MCS (ver. 15, pilot), ca șabloane esocial-formbuilder
    (name / sections / questions cu tipurile constructorului). Generat din textul Ordinului
-   de tools/build-formulare-ordin.js — nu edita manual. Pe lângă modelul constructorului:
+   de tools/build-formulare-ordin.js — nu edita manual. Situațiile pe riscuri și informarea
+   victimei infracțiunii vin din structura formularelor pentru Evaluarea inițială, nu din Ordin. Pe lângă modelul constructorului:
    display (pasul și regula de afișare în caz). */\n`;
 fs.writeFileSync(OUT, header + 'DB.formulareOrdin = ' + JSON.stringify(all, null, 1) + ';\n');
 all.forEach(t => console.log(t.id, t.name.slice(0, 55), '| sections', t.sections.length, '| questions', t.sections.reduce((a, x) => a + x.questions.length, 0)));

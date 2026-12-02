@@ -1,8 +1,56 @@
 /* Formularele din Ordinul MC & MCS (ver. 15, pilot), ca șabloane esocial-formbuilder
    (name / sections / questions cu tipurile constructorului). Generat din textul Ordinului
-   de tools/build-formulare-ordin.js — nu edita manual. Pe lângă modelul constructorului:
+   de tools/build-formulare-ordin.js — nu edita manual. Situațiile pe riscuri și informarea
+   victimei infracțiunii vin din structura formularelor pentru Evaluarea inițială, nu din Ordin. Pe lângă modelul constructorului:
    display (pasul și regula de afișare în caz). */
 DB.formulareOrdin = [
+ {
+  "id": "situatii-vf",
+  "anexa": null,
+  "name": "Situații care indică la riscul de vulnerabilitate: Violență în familie",
+  "domain": "",
+  "status": "Activ",
+  "display": {
+   "stage": "InitialEvaluation",
+   "rule": {
+    "type": "risk",
+    "any": [
+     "Violență în familie"
+    ]
+   }
+  },
+  "document": null,
+  "sections": [
+   {
+    "id": "s1",
+    "title": "Situații care indică la riscul de vulnerabilitate",
+    "questions": [
+     {
+      "id": "q1",
+      "text": "Situații identificate",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q1_o1",
+        "text": "Existența unor suspiciuni de săvârșire a unor acte sau amenințări de violență fizică, sexuală, psihologică, economică ori spirituală",
+        "score": 0
+       },
+       {
+        "id": "q1_o2",
+        "text": "Frica față de agresor sau față de consecințele solicitării ajutorului",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   }
+  ]
+ },
  {
   "id": "anexa-4",
   "anexa": 4,
@@ -2549,6 +2597,39 @@ DB.formulareOrdin = [
       "tooltip": ""
      }
     ]
+   },
+   {
+    "id": "s12",
+    "title": "X. Riscul evaluat",
+    "questions": [
+     {
+      "id": "q103",
+      "text": "Riscul evaluat",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q103_o1",
+        "text": "Risc înalt",
+        "score": 0
+       },
+       {
+        "id": "q103_o2",
+        "text": "Risc mediu",
+        "score": 0
+       },
+       {
+        "id": "q103_o3",
+        "text": "Risc scăzut",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
    }
   ],
   "statusQuestion": "q102"
@@ -2595,6 +2676,304 @@ DB.formulareOrdin = [
       "dependsOn": null,
       "dependsValue": null,
       "tooltip": "1) Dreptul de a beneficia de protecție și asistență, indiferent dacă depun sau nu plângere și indiferent dacă participă sau nu la procedurile judiciare împotriva agresorului.\n2) Dreptul de a fi protejate împotriva oricărei forme de violență, amenințare, control, umilire, intimidare sau abuz.\n3) Dreptul de a beneficia de asistență socială, psihologică, medicală și juridică, în funcție de necesitățile identificate.\n4) Dreptul de a beneficia de servicii specializate pentru victimele violenței în familie, inclusiv adăpost, consiliere psihologică, asistență socială, asistență juridică și alte forme de sprijin disponibile.\n5) Dreptul de a solicita măsuri urgente de protecție, inclusiv ordin de restricție de urgență emis de poliție și ordonanță de protecție emisă de instanța de judecată, în condițiile legii.\n6) Dreptul de a fi informate despre instituțiile la care se pot adresa pentru ajutor, inclusiv poliție, structura teritorială de asistență socială, primărie, instituții medicale, servicii specializate și organizații necomerciale specializate.\n7) Dreptul de a depune cerere sau sesizare privind violența în familie la poliție, instanța de judecată, structura teritorială de asistență socială sau autoritatea administrației publice locale.\n8) Dreptul de a fi informate despre locul unde poate fi depusă cererea, inclusiv la domiciliul victimei, la locul aflării temporare, la domiciliul agresorului, la locul unde victima a solicitat ajutor sau la locul unde s-a produs actul de violență.\n9) Dreptul de a fi informate despre ce urmează după depunerea sesizării sau cererii și care este rolul victimei în procedurile respective.\n10) Dreptul de a fi informate despre posibilitatea obținerii asistenței juridice garantate de stat, inclusiv a unui avocat gratuit, în condițiile legii.\n11) Dreptul de a beneficia gratuit de examinare medico-legală și de eliberarea actelor medico-legale prevăzute de lege, în cazurile și condițiile stabilite de legislație.\n12) Dreptul la confidențialitate, protecția vieții private, protecția identității și protecția datelor cu caracter personal.\n13) Dreptul de a fi informate despre riscurile identificate în cadrul evaluării și despre măsurile recomandate pentru siguranța victimei și, după caz, a copiilor sau altor persoane dependente.\n14) Dreptul de a participa la elaborarea planului de siguranță, atunci când există risc pentru viață, sănătate, integritate sau libertate.\n15) Dreptul de a fi informate că nicio persoană și nicio instituție nu are dreptul să descurajeze raportarea violenței sau solicitarea protecției.\n16) Dreptul de a fi informate că încălcarea ordinului de restricție de urgență sau a ordonanței de protecție de către agresor atrage răspundere conform legii.\n17) Dreptul de a solicita despăgubiri de la agresor pentru prejudiciul material și moral cauzat prin actele de violență, în condițiile legii.\n18) Dreptul de a solicita compensație financiară din partea statului, în condițiile legii, dacă prin infracțiune a fost cauzată o vătămare gravă a integrității corporale sau a sănătății.\n19) Dreptul de a fi informate dacă există sau nu un pericol pentru viața ori sănătatea lor în cazul eliberării unei persoane reținute sau condamnate, în cazurile prevăzute de lege.\n20) Dreptul de a fi informate despre anularea, modificarea sau încetarea măsurilor de protecție, atunci când aceste informații sunt relevante pentru siguranța victimei."
+     },
+     {
+      "id": "q2",
+      "text": "Data",
+      "type": "Data",
+      "required": true,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "situatii-vm",
+  "anexa": null,
+  "name": "Situații care indică la riscul de vulnerabilitate: Venituri mici",
+  "domain": "",
+  "status": "Activ",
+  "display": {
+   "stage": "InitialEvaluation",
+   "rule": {
+    "type": "risk",
+    "any": [
+     "Venituri Mici"
+    ]
+   }
+  },
+  "document": null,
+  "sections": [
+   {
+    "id": "s1",
+    "title": "Situații care indică la riscul de vulnerabilitate",
+    "questions": [
+     {
+      "id": "q1",
+      "text": "Situații identificate",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q1_o1",
+        "text": "A fost solicitat ajutor social sau alte prestații de asistență socială",
+        "score": 0
+       },
+       {
+        "id": "q1_o2",
+        "text": "Familia are în întreținere trei sau mai mulți copii",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "situatii-de",
+  "anexa": null,
+  "name": "Situații care indică la riscul de vulnerabilitate: Dizabilitate și/sau etate",
+  "domain": "",
+  "status": "Activ",
+  "display": {
+   "stage": "InitialEvaluation",
+   "rule": {
+    "type": "risk",
+    "any": [
+     "Dizabilitate și etate"
+    ]
+   }
+  },
+  "document": null,
+  "sections": [
+   {
+    "id": "s1",
+    "title": "Situații care indică la riscul de vulnerabilitate",
+    "questions": [
+     {
+      "id": "q1",
+      "text": "Situații identificate",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q1_o1",
+        "text": "Persoana este în etate",
+        "score": 0
+       },
+       {
+        "id": "q1_o2",
+        "text": "Persoana cu dizabilitate",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "situatii-cd",
+  "anexa": null,
+  "name": "Situații care indică la riscul de vulnerabilitate: Copil cu dizabilitate",
+  "domain": "",
+  "status": "Activ",
+  "display": {
+   "stage": "InitialEvaluation",
+   "rule": {
+    "type": "risk",
+    "any": [
+     "Copil cu dizabilități"
+    ]
+   }
+  },
+  "document": null,
+  "sections": [
+   {
+    "id": "s1",
+    "title": "Situații care indică la riscul de vulnerabilitate",
+    "questions": [
+     {
+      "id": "q1",
+      "text": "Situații identificate",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q1_o1",
+        "text": "Copilul prezintă limitări funcționale cauzate de dizabilitate care afectează dezvoltarea, autonomia corespunzătoare vârstei și participarea la viața familială, educațională și comunitară",
+        "score": 0
+       },
+       {
+        "id": "q1_o2",
+        "text": "Copilul prezintă dificultăți de mobilitate și necesită dispozitive asistive, tehnologii de suport sau ajutorul unei alte persoane pentru deplasare",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "situatii-cdef",
+  "anexa": null,
+  "name": "Situații care indică la riscul de vulnerabilitate: Copil în situație defavorizată",
+  "domain": "",
+  "status": "Activ",
+  "display": {
+   "stage": "InitialEvaluation",
+   "rule": {
+    "type": "risk",
+    "any": [
+     "Copil în situație defavorizată"
+    ]
+   }
+  },
+  "document": null,
+  "sections": [
+   {
+    "id": "s1",
+    "title": "Situații care indică la riscul de vulnerabilitate",
+    "questions": [
+     {
+      "id": "q1",
+      "text": "Situații identificate",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q1_o1",
+        "text": "Copil care se confruntă cu circumstanțe ce pot afecta bunăstarea sa",
+        "score": 0
+       },
+       {
+        "id": "q1_o2",
+        "text": "Copil cu acces limitat sau inexistent la educație (neînmatriculat într-o instituție de învățământ)",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "situatii-vi",
+  "anexa": null,
+  "name": "Situații care indică la riscul de vulnerabilitate: Victima infracțiunii",
+  "domain": "",
+  "status": "Activ",
+  "display": {
+   "stage": "InitialEvaluation",
+   "rule": {
+    "type": "risk",
+    "any": [
+     "Victima infracțiunilor"
+    ]
+   }
+  },
+  "document": null,
+  "sections": [
+   {
+    "id": "s1",
+    "title": "Situații care indică la riscul de vulnerabilitate",
+    "questions": [
+     {
+      "id": "q1",
+      "text": "Situații identificate",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q1_o1",
+        "text": "Victima violului",
+        "score": 0
+       },
+       {
+        "id": "q1_o2",
+        "text": "Victima torturii",
+        "score": 0
+       },
+       {
+        "id": "q1_o3",
+        "text": "Victima trafic ființe umane",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "informare-vi",
+  "anexa": null,
+  "name": "Informarea victimei infracțiunii despre drepturile sale",
+  "domain": "",
+  "status": "Activ",
+  "display": {
+   "stage": "InitialEvaluation",
+   "rule": {
+    "type": "risk",
+    "any": [
+     "Victima infracțiunilor"
+    ]
+   }
+  },
+  "document": null,
+  "sections": [
+   {
+    "id": "s1",
+    "title": "Informarea",
+    "questions": [
+     {
+      "id": "q1",
+      "text": "Informarea",
+      "type": "Alegere multipla",
+      "required": true,
+      "options": [
+       {
+        "id": "q1_o1",
+        "text": "Material informativ înmânat persoanei.",
+        "score": 0
+       },
+       {
+        "id": "q1_o2",
+        "text": "Drepturile au fost explicate într-o limbă pe care persoana o înțelege.",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
      },
      {
       "id": "q2",

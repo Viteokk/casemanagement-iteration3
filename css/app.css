@@ -1917,7 +1917,7 @@ body.is-auth .main { max-width: none; margin: 0; padding: 0; }
 .fbr__help:hover .fbr__tip, .fbr__help:focus .fbr__tip { display: block; }
 .fbr .fbr__textarea { min-height: 88px; resize: vertical; }
 .fbr__checks { display: flex; flex-direction: column; gap: 8px; }
-.fbr__checks input[type=checkbox] { width: 16px; height: 16px; margin: 0; flex: none; }
+.fbr__checks input[type=checkbox] { width: 16px; min-width: 0; height: 16px; padding: 0; margin: 0; flex: none; }
 [data-formular].panelmembru { overflow: visible; }
 [data-formular].panelmembru > .card__head { border-radius: var(--radius) var(--radius) 0 0; }
 [data-formular].panelmembru:not(.is-open) > .card__head { border-radius: var(--radius); }
