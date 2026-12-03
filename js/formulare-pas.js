@@ -163,30 +163,11 @@ var FormularePas = (function () {
         }))
       ]));
     });
+    /* Un singur buton: „Salvează” păstrează răspunsurile pe caz, fără verificarea obligatorii. */
     form.appendChild(el('div.formactions', [
-      el('button.btn', { type: 'button', onclick: function () { UI.toast('Formular salvat', t.name, 'ok'); } }, 'Salvează'),
-      el('button.btn.btn--primary', { type: 'button', onclick: function () { finalizeaza(t, R, form); } }, 'Finalizează')
+      el('button.btn.btn--primary', { type: 'button', onclick: function () { UI.toast('Formular salvat', t.name, 'ok'); } }, 'Salvează')
     ]));
     return el('div.fbr', [ form ]);
-  }
-
-  function finalizeaza(t, R, form) {
-    var prima = null;
-    t.sections.forEach(function (s) {
-      s.questions.forEach(function (q) {
-        var nod = form.querySelector('[data-qid="' + q.id + '"]');
-        if (!nod) return;
-        var gol = Array.isArray(R[q.id]) ? !R[q.id].length : !R[q.id];
-        nod.classList.toggle('is-err', !!q.required && gol);
-        if (q.required && gol && !prima) prima = nod;
-      });
-    });
-    if (prima) {
-      prima.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      UI.toast('Completați toate câmpurile obligatorii (*)', null, 'warn');
-      return;
-    }
-    UI.toast('Formular finalizat', t.name, 'ok');
   }
 
   function intrebare(c, t, q, R, rr) {

@@ -64,12 +64,13 @@ try {
     const risc=document.body.innerText.includes('Nivel risc') || document.body.innerText.includes('Nivel de risc');
     const c0=DB.caz('SCENEVAL00001'); const txt=f.querySelector('.fbr__form').innerText;
     const dateCaz=!!f.querySelector('.benegrid') || txt.includes(c0.idnp) || txt.includes('Caz nr.');
-    [...document.querySelectorAll('[data-formular="risc-vf"] button')].find(b=>b.textContent==='Finalizează').click(); await w(100);
+    [...document.querySelectorAll('[data-formular="risc-vf"] button')].find(b=>b.textContent==='Salvează').click(); await w(100);
     const err=[...document.querySelectorAll('[data-formular="risc-vf"] .fbr__q.is-err')].map(e=>e.querySelector('.fbr__label').textContent);
+    const avertizare=document.body.innerText.includes('Completați toate câmpurile obligatorii');
     const parti=[...f.querySelectorAll('.fbr__part')].map(h=>h.textContent); const qe=sec('risc-vf','X. Riscul evaluat').querySelector('select');
     const riscEv=qe?'select:'+[...qe.options].map(o=>o.value).filter(Boolean).join():'';
     const date=f.querySelectorAll('input[type=date]').length;
-    return {date, parti, titluri, riscEv, n:titluri.length, vb:titluri.some(t=>t.startsWith('V.B')), vc:titluri.some(t=>t.startsWith('V.C')), pastrat, panou, risc, dateCaz, err}; })()`);
+    return {date, parti, titluri, riscEv, n:titluri.length, vb:titluri.some(t=>t.startsWith('V.B')), vc:titluri.some(t=>t.startsWith('V.C')), pastrat, panou, risc, dateCaz, err, avertizare}; })()`);
   check('VF form: situations, the 11 Annex 4 sections plus "X. Riscul evaluat", then the information', r.n === 14 && r.vb && r.vc &&
     r.titluri[0] === 'Situații care indică la riscul de vulnerabilitate' && r.titluri[12] === 'X. Riscul evaluat' &&
     r.titluri[13] === 'Informarea victimei violenței în familie despre drepturile sale', r);
@@ -78,7 +79,7 @@ try {
   check('A4: a choice answer is kept after re-render', !!r.pastrat, r);
   check('A4: no score panel and no computed risk level', !r.panou && !r.risc, r);
   check('A4: form holds only questions, no case or beneficiary data', r.dateCaz === false, r);
-  check('VF form: Finalizează flags unanswered mandatory questions', r.err.some(x => /Caz de violență în familie/.test(x)), r);
+  check('VF form: Salvează saves without checking mandatory questions', r.err.length === 0 && !r.avertizare, r);
   check('VF form: no date questions', r.date === 0, r);
 
   r = await evaluate(`(async()=>{${H}
@@ -145,7 +146,7 @@ try {
   check('IE: trafficking keeps its sub-situations under the checkbox', r.subTrafic.join() === 'Situație 1|Situație 2', r);
   check('IE: "Acțiuni întreprinse" appears only on immediate intervention', !r.trafic.includes('Acțiuni întreprinse') && r.cuActiuni.includes('Acțiuni întreprinse') && r.cuActiuni.length === 55, r);
   check('IE: TFU safety plan has its two dates, as on DEV', r.datele === 2, r);
-  check('Forms: each form has Salvează next to Finalizează', r.butoane.join('|') === 'Salvează|Finalizează' && r.toast, r);
+  check('Forms: each form has one button, Salvează', r.butoane.join('|') === 'Salvează' && r.toast, r);
 
   // Only the Initial Evaluation forms built on DEV: the other steps show no forms
   r = await evaluate(`(async()=>{${H}
