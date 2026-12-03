@@ -116,28 +116,48 @@ try {
   check('IE: crime victim form has situations then the rights information', r.sectiuni.join('|') === 'Situații care indică la riscul de vulnerabilitate|Informarea victimei infracțiunii despre drepturile sale', r);
   check('IE: risk without a structure (Refugiat) shows no forms', r.out['Refugiat'] === '', r);
 
-  // Complex Evaluation: one form per confirmed risk; "other risks" adds a form
+  // Crime victim: the TFU evaluation (as on DEV) appears in the situations section only for trafficking
   r = await evaluate(`(async()=>{${H}
-    const c=DB.caz('SCENPOST00001'); c.evalComplexa={risks:[{den:'Venituri Mici',confirmed:true,interventionMeasures:[]},{den:'Refugiat',confirmed:false,interventionMeasures:[]}],emd:[]};
-    location.hash='#/caz/SCENPOST00001'; await w(500); tab('Evaluare complexă'); await w(300); const l1=list();
-    document.querySelector('[data-formular="anexa-9"] .card__head').click(); await w(300);
-    const da=sec('anexa-9','Alte riscuri').querySelector('select'); da.value='Da'; da.dispatchEvent(new Event('change')); await w(200);
-    [...sec('anexa-9','Alte riscuri').querySelectorAll('label.check')].find(l=>l.textContent.trim()==='Violență în familie').querySelector('input').click(); await w(300);
-    return {l1, l2:list()}; })()`);
-  check('EC: confirmed risk shows its form, rejected risk does not', r.l1.join() === 'anexa-9', r);
-  check('EC: "other risk" in a form adds the form of that risk', r.l2.join() === 'anexa-9,anexa-10', r);
+    const ev=DB.caz('SCENEVAL00001').evalInit;
+    ev.risks=['Victima infracțiunilor']; tab('Inițiere caz'); await w(150); tab('Evaluare inițială'); await w(250);
+    const f=()=>document.querySelector('[data-formular="risc-vi"]');
+    if (!f().classList.contains('is-open')) { f().querySelector('.card__head').click(); await w(300); }
+    const vi=()=>f().querySelector('.fbr__section');
+    const etichete=()=>[...vi().querySelectorAll('.fbr__sectionbody > .fbr__q .fbr__label > span:first-child')].map(s=>s.textContent);
+    const bifa=t=>[...vi().querySelectorAll('label.check')].find(l=>l.textContent.trim()===t).querySelector('input').click();
+    const inainte=etichete();
+    bifa('Victima torturii'); await w(300);
+    const tortura=etichete();
+    bifa('Victima torturii'); await w(200);
+    bifa('Victima trafic ființe umane'); await w(300);
+    const trafic=etichete();
+    const subTrafic=[...vi().querySelectorAll('.fbr__sub')].map(x=>[...x.querySelectorAll('label.check')].map(l=>l.textContent.trim()).join('|'));
+    const decizia=[...vi().querySelectorAll('.fbr__q')].find(q=>q.querySelector('.fbr__label span').textContent==='Decizia').querySelector('select');
+    decizia.value='Este necesară intervenția imediată.'; decizia.dispatchEvent(new Event('change')); await w(300);
+    const cuActiuni=etichete();
+    const datele=vi().querySelectorAll('input[type=date]').length;
+    const butoane=[...f().querySelectorAll('.formactions button')].map(b=>b.textContent);
+    [...f().querySelectorAll('.formactions button')].find(b=>b.textContent==='Salvează').click(); await w(200);
+    const toast=document.body.innerText.includes('Formular salvat');
+    ev.risks=[]; delete DB.caz('SCENEVAL00001').formulare; return {inainte, tortura, trafic, subTrafic, cuActiuni, datele, butoane, toast}; })()`);
+  check('IE: no TFU questions until trafficking is checked (torture shows none)', r.inainte.join('|') === 'Situații identificate' && r.tortura.join('|') === 'Situații identificate', r);
+  check('IE: trafficking shows the TFU questions in the situations section, with their labels', r.trafic.length === 54 && r.trafic[1].startsWith('Persoana care a exercitat') && r.trafic.includes('Aprecierea siguranței') && r.trafic[53] === 'Data revizuirii planului', r);
+  check('IE: trafficking keeps its sub-situations under the checkbox', r.subTrafic.join() === 'Situație 1|Situație 2', r);
+  check('IE: "Acțiuni întreprinse" appears only on immediate intervention', !r.trafic.includes('Acțiuni întreprinse') && r.cuActiuni.includes('Acțiuni întreprinse') && r.cuActiuni.length === 55, r);
+  check('IE: TFU safety plan has its two dates, as on DEV', r.datele === 2, r);
+  check('Forms: each form has Salvează next to Finalizează', r.butoane.join('|') === 'Salvează|Finalizează' && r.toast, r);
 
-  // PIA and Monitoring
+  // Only the Initial Evaluation forms built on DEV: the other steps show no forms
   r = await evaluate(`(async()=>{${H}
+    const c=DB.caz('SCENPOST00001'); c.evalComplexa={risks:[{den:'Venituri Mici',confirmed:true,interventionMeasures:[]}],emd:[]};
+    location.hash='#/caz/SCENPOST00001'; await w(500); tab('Evaluare complexă'); await w(300); const ec=list();
     location.hash='#/caz/7HQ2M4XKPVDNL'; await w(500);
     tab('Elaborare PIA'); await w(300); const pia=list();
-    tab('Monitorizare și revizuire PIA'); await w(300); const m1=list();
     DB.caz('7HQ2M4XKPVDNL').pia.risks[0].interventionMeasures.push({type:'Referire la alte servicii',locationName:'ANOFM',statut:'Nou'});
-    tab('Elaborare PIA'); await w(200); tab('Monitorizare și revizuire PIA'); await w(300); const m2=list();
-    return {pia,m1,m2}; })()`);
-  check('PIA: cooperation agreement (Annex 1) is shown', r.pia.join() === 'anexa-1', r);
-  check('Monitoring: no section without an external referral', r.m1.length === 0, r);
-  check('Monitoring: external referral measure shows Annex 14', r.m2.join() === 'anexa-14', r);
+    tab('Monitorizare și revizuire PIA'); await w(300); const mon=list();
+    return {ec, pia, mon, ids:DB.formulareOrdin.map(t=>t.id)}; })()`);
+  check('Forms: only the 6 Initial Evaluation forms from DEV', r.ids.join() === 'risc-vf,risc-vm,risc-de,risc-cd,risc-cdef,risc-vi', r);
+  check('Other steps (Complex Evaluation, PIA, Monitoring) show no forms', !r.ec.length && !r.pia.length && !r.mon.length, r);
 } catch (e) {
   check('run', false, String(e));
 } finally {

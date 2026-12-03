@@ -314,6 +314,50 @@ sitVI.content.sections[0].questions.push(...['Victima violului', 'Victima tortur
   kind: 'multi-choice', key: 'sub' + (i + 1), text: ro(v), options: opts(['Situație 1', 'Situație 2']),
   visibleWhen: { key: 'situatii', equals: v } })));
 
+/* Risk evaluation for trafficking victims (TFU, form received from the MMPS Directorate),
+   copied as it is in the DEV form builder (template "Victima infracțiunii (varianta 2)"):
+   in the situations section, after the sub-situations, every question shown only when
+   "Victima trafic ființe umane" is checked; "Acțiuni întreprinse" only on immediate
+   intervention. The two dates of the safety plan are kept, as on DEV. */
+(function tfuVI() {
+  const TFU = { key: 'situatii', equals: 'Victima trafic ființe umane' };
+  const q = [];
+  let n = 0;
+  const add = (kind, text, extra) => q.push(Object.assign({ kind, key: 'tfu' + (++n), text: ro(text), visibleWhen: TFU }, extra || {}));
+  const DA_NU_NSC = ['Da', 'Nu', 'Nu se cunoaște'];
+  ['Persoana care a exercitat/exercită controlul o poate localiza, contacta în prezent',
+   'Există amenințări sau intimidări față de persoană ori de apropiații săi',
+   'Persoana declară că este impusă de cineva/ceva să revină în exploatare',
+   'Persoana nu are un loc sigur unde să locuiască ori nu se poate deplasa în siguranță',
+   'Există indicii de urgență (medicală, criză psihologică sau risc de autovătămare)',
+   'Există indicii că un copil este implicat',
+   'Alte situații care afectează siguranța persoanei (exemple: telefon monitorizat sau acte reținute care îi împiedică deplasarea, etc.)'
+  ].forEach(t => { add('single-choice', t, { options: opts(DA_NU_NSC) }); add('text', 'Comentarii/Justificări'); });
+  add('single-choice', 'Aprecierea siguranței', { options: opts(['Pericol', 'Niciun risc identificat']),
+    tooltip: 'Un singur indiciu poate justifica intervenția imediată.' });
+  add('text', 'Opinia profesionistului');
+  add('text', 'Opinia persoanei pentru propria siguranță');
+  ['Cazare și transport', 'Hrană, îmbrăcăminte, igienă, mijloace de trai', 'Asistență medicală',
+   'Sprijin psihologic', 'Intervenția specialistului în sănătate mintală', 'Asistență juridică',
+   'Perfectarea actelor de identitate', 'Stabilirea statutului migrațional', 'Traducere/interpretariat',
+   'Adaptări pentru dizabilitate, sarcină, alte necesități speciale', 'Protecția copilului',
+   'Contact cu familia/persoane de încredere', 'Prestații sociale/suport material', 'Alte necesități individuale'
+  ].forEach(t => { add('single-choice', t, { options: opts(['Da', 'Nu']) }); add('text', 'Comentarii'); });
+  add('text', 'Servicii deja accesate/bariere de acces');
+  add('single-choice', 'Decizia', { key: 'tfuDecizia',
+    options: opts(['Este necesară intervenția imediată.', 'Nu a fost identificată o necesitate de intervenție imediată.']),
+    tooltip: 'Indiferent de decizia luată, se va perfecta Planul individual de siguranță și va fi realizată consilierea informațională despre drepturi și servicii (formular specializat).' });
+  add('text', 'Acțiuni întreprinse', { visibleWhen: { key: 'tfuDecizia', equals: 'Este necesară intervenția imediată.' },
+    tooltip: 'Se apelează 112, se facilitează accesul la asistență medicală sau la cazare sigură ori se sesizează autoritatea tutelară, accesul la avocat garantat de stat, intervenția ONG.' });
+  add('text', 'Asistentul social comunitar');
+  add('text', 'Persoană de încredere');
+  add('text', 'Serviciu specializat de protecție a victimelor traficului');
+  add('date', 'Data elaborării', { keepDate: true });
+  add('text', 'Planul a fost explicat victimei de către', { tooltip: "Dacă traficantul o contactează telefonic sau prin intermediul altor persoane: să nu accepte întâlniri și să nu ofere informații despre locul unde se află. Să anunțe asistentul social sau poliția. Dacă traficantul o amenință sau o șantajează: să nu cedeze presiunilor, să solicite ajutorul poliției la 112 și să informeze o persoană de încredere. Dacă este urmărită sau observă că este supravegheată: să se deplaseze într-un loc public și sigur, să solicite ajutor și să nu meargă acasă dacă acest lucru i-ar pune siguranța în pericol. Dacă i se propune un loc de muncă sau o plecare în străinătate în condiții suspecte: să nu accepte propunerea până nu verifică angajatorul, contractul și condițiile de muncă. Să solicite sfatul unei persoane de încredere. Dacă cineva încearcă să-i ia actele/telefonul/banii: să nu permită reținerea documentelor și să solicite ajutorul autorităților. Dacă ajunge din nou într-o situație de exploatare sau este constrânsă să facă ceva împotriva voinței sale: să încerce să ajungă într-un loc sigur, să apeleze 112 și să contacteze serviciile specializate pentru victimele traficului de persoane. Persoane/servicii la care poate solicita ajutor: Poliția – 112; asistentul social comunitar; persoană de încredere; serviciu specializat de protecție a victimelor traficului; specialistul în domeniul violenței în familie și reabilitării victimelor infracțiunilor. Victima trebuie să păstreze acest plan și să îl poată consulta ori de câte ori se confruntă cu o situație de risc. Dacă nu poate acționa conform recomandărilor din cauza constrângerii sau a pericolului, prioritatea este să își salveze viața și să solicite ajutor atunci când are posibilitatea." });
+  add('date', 'Data revizuirii planului', { keepDate: true });
+  sitVI.content.sections[0].questions.push(...q);
+})();
+
 /* Information on the rights of the crime victim: same shape as Annex 20. The list of
    rights is not in the Order text; to be received with the form. */
 const informareVI = {
@@ -355,8 +399,9 @@ const informareVI = {
    violence) and the information on rights (Annex 20). Each part keeps its title; a part with
    several sections (Annex 4) groups them under that title. */
 /* The forms in the initial evaluation carry no date questions: the date is the step's own
-   "Data efectuării evaluării inițiale". */
-const faraDate = secs => secs.map(sec => Object.assign({}, sec, { questions: sec.questions.filter(q => q.kind !== 'date') }));
+   "Data efectuării evaluării inițiale". Except the dates of the TFU safety plan (keepDate),
+   which the DEV template has. */
+const faraDate = secs => secs.map(sec => Object.assign({}, sec, { questions: sec.questions.filter(q => q.kind !== 'date' || q.keepDate) }));
 const parte = (title, t) => faraDate(t.content.sections).map(sec => Object.assign({}, sec, { part: title }));
 const formularRisc = (id, risc, nume, parti) => ({
   id, anexa: null, module: 'csm', status: 'Published', version: 1,
@@ -372,7 +417,7 @@ const formVM = formularRisc('risc-vm', 'Venituri Mici', 'Venituri mici', [[T_SIT
 const formDE = formularRisc('risc-de', 'Dizabilitate și etate', 'Dizabilitate și/sau etate', [[T_SIT, sitDE]]);
 const formCD = formularRisc('risc-cd', 'Copil cu dizabilități', 'Copil cu dizabilitate', [[T_SIT, sitCD]]);
 const formCDef = formularRisc('risc-cdef', 'Copil în situație defavorizată', 'Copil în situație defavorizată', [[T_SIT, sitCDef]]);
-/* The risk evaluations for trafficking and rape are still to be received from the MMPS Directorate. */
+/* The risk evaluation for trafficking (TFU) is in the situations section; the one for rape is still to be received from the MMPS Directorate. */
 const formVI = formularRisc('risc-vi', 'Victima infracțiunilor', 'Victima infracțiunii', [
   [T_SIT, sitVI], ['Informarea victimei infracțiunii despre drepturile sale', informareVI]]);
 formVF.document = anexa4.document;
@@ -442,7 +487,9 @@ function toFB(t) {
 }
 
 
-const all = [formVF, formVM, formDE, formCD, formCDef, formVI, ...complexe, anexa1, anexa14].map(t => {
+/* Only the Initial Evaluation forms built in the DEV form builder (one per risk); the forms of
+   the other steps (Annexes 1, 6-12, 14) are not in the prototype for now. */
+const all = [formVF, formVM, formDE, formCD, formCDef, formVI].map(t => {
   const fb = toFB(t);
   // keep per-question tooltips declared in the source (Annex 4, VIII)
   const src = t.content.sections.flatMap(x => x.questions).filter(q => q.tooltip);

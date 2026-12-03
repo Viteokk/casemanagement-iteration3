@@ -83,15 +83,16 @@ var FormularePas = (function () {
     return Array.isArray(r) ? r.indexOf(q.dependsValue) !== -1 : r === q.dependsValue;
   }
 
-  /* Întrebările condiționate de o opțiune a unei alegeri multiple se arată sub opțiunea
-     bifată, nu separat în secțiune. */
+  /* Sub-alegerile multiple condiționate de o opțiune a unei alegeri multiple se arată sub
+     opțiunea bifată (ex. „Victima violului” → Situație 1/2). Celelalte întrebări condiționate
+     rămân la locul lor în secțiune, cu eticheta lor. */
   function subIntrebari(t, q, optiune) {
     return intrebari(t).filter(function (x) {
-      return x.conditional && x.dependsOn === q.id && x.dependsValue === optiune;
+      return x.conditional && x.dependsOn === q.id && x.dependsValue === optiune && x.type === 'Alegere multipla';
     });
   }
   function subOptiune(t, q) {
-    if (!q.conditional || !q.dependsOn) return false;
+    if (!q.conditional || !q.dependsOn || q.type !== 'Alegere multipla') return false;
     var p = intrebari(t).filter(function (x) { return x.id === q.dependsOn; })[0];
     return !!p && p.type === 'Alegere multipla';
   }
@@ -163,6 +164,7 @@ var FormularePas = (function () {
       ]));
     });
     form.appendChild(el('div.formactions', [
+      el('button.btn', { type: 'button', onclick: function () { UI.toast('Formular salvat', t.name, 'ok'); } }, 'Salvează'),
       el('button.btn.btn--primary', { type: 'button', onclick: function () { finalizeaza(t, R, form); } }, 'Finalizează')
     ]));
     return el('div.fbr', [ form ]);
