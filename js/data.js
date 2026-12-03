@@ -430,9 +430,14 @@ var DB = (function () {
        propriul tip de act (denumirea încă neconfirmată). */
     /* Operațiunile pe componența gospodăriei cer doar motivul — actul
        confirmativ nu se mai atașează pe fiecare mișcare. */
-    motivIesire: ['A părăsit locuința', 'S-a mutat în altă gospodărie',
-                  'Schimbare de domiciliu', 'Separare de familie', 'Deces',
-                  'Plecare peste hotare', 'Instituționalizare', 'Alt motiv'],
+    motivAdaugare: ['Nou în gospodărie – stabilit prin Ancheta socială',
+                    'Nou în gospodărie – declarat de solicitant de AS',
+                    'Migrat din altă gospodărie – stabilit de Ancheta socială',
+                    'Migrat din altă gospodărie – declarat de solicitant de AS'],
+    motivIesire: ['Migrat în altă gospodărie',
+                  'Lipsa în gospodărie – stabilit prin Ancheta socială',
+                  'Plecat din gospodărie – declarat de solicitant de AS',
+                  'Decesul membrului gospodăriei - stabilit automatizat de AGE'],
     localizare: ['La adresă', 'În altă localitate', 'Peste hotare', 'Instituție rezidențială'],
     stareCivila: ['Necăsătorit/ă', 'Căsătorit/ă', 'Divorțat/ă', 'Văduv/ă'],
     nivelStudii: ['Fără studii', 'Primare', 'Gimnaziale', 'Medii generale', 'Profesional tehnic', 'Superioare'],

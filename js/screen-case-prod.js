@@ -906,7 +906,7 @@ var ScreenCaseProd = (function () {
        adăugată are deja gospodărie. Managerul confirmă mutarea aici, sursa
        pierde membrul (cu motiv și istoric) și ambele statute se recalculează. */
     function mutaDinAltaGospodarie(b, gVeche) {
-      var d = { motiv: 'S-a mutat în altă gospodărie' };
+      var d = { motiv: 'Migrat în altă gospodărie' };
       var m;
       function act() {
         m.setActiuni([
@@ -1085,18 +1085,48 @@ var ScreenCaseProd = (function () {
            intră în cea a cazului. */
         if (conflict) { mutaDinAltaGospodarie(b, conflict.gospodarie); return; }
 
-        var gCaz = gospodariaSectiunii();
-        gCaz.membri.push({
-          idnp: cheie, localizare: 'La adresă', comentariu: '',
-          ajutorSocial: false, dataIntrare: '2026-08-26', _deschis: true
-        });
-        gCaz.istoric = gCaz.istoric || [];
-        gCaz.istoric.push({ data: UI.acum(), actiune: 'Membru adăugat',
-          detaliu: ((b.nume || '') + ' ' + (b.prenume || '')).trim() + ' — din cazul ' + c.id,
-          user: App.rol().utilizator });
-        Household.recalculeazaStatut(gCaz, 'Membru adăugat din cazul ' + c.id + '.');
-        rrLoc();
+        adaugaCuMotiv(b, cheie);
       });
+    }
+
+    /* Ca la scoatere: adăugarea unui membru nou cere motivul (nomenclatorul
+       motivelor de adăugare). */
+    function adaugaCuMotiv(b, cheie) {
+      var nume = ((b.nume || '') + ' ' + (b.prenume || '')).trim();
+      var motiv = '';
+      var m;
+
+      function act() {
+        m.setActiuni([
+          { text: 'Anulează', onclick: function () { m.close(); } },
+          { text: 'Adaugă membrul', tip: 'primary', disabled: !motiv,
+            onclick: function () {
+              var gCaz = gospodariaSectiunii();
+              gCaz.membri.push({
+                idnp: cheie, localizare: 'La adresă', comentariu: '',
+                ajutorSocial: false, dataIntrare: '2026-08-26', motivIntrare: motiv, _deschis: true
+              });
+              gCaz.istoric = gCaz.istoric || [];
+              gCaz.istoric.push({ data: UI.acum(), actiune: 'Membru adăugat',
+                detaliu: nume + ' — ' + motiv + ' · din cazul ' + c.id,
+                user: App.rol().utilizator });
+              Household.recalculeazaStatut(gCaz, 'Membru adăugat din cazul ' + c.id + '.');
+              m.close();
+              rrLoc();
+            } }
+        ]);
+      }
+
+      m = UI.modal({
+        titlu: 'Adaugă în gospodărie',
+        sub: nume.toUpperCase(),
+        body: el('div.formgrid', [
+          el('div.span-2', UI.field({ label: 'Motivul adăugării', obligatoriu: true, tip: 'select',
+            optiuni: DB.nom.motivAdaugare, wide: true,
+            onchange: function (e) { motiv = e.target.value; act(); } }))
+        ])
+      });
+      act();
     }
 
     /* Nu orice caz începe cu o gospodărie nouă: persoana fără gospodărie poate

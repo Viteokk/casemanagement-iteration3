@@ -429,7 +429,7 @@ var Household = (function () {
     var p = persoana(membru);
     g.fosti = g.fosti || [];
     g.fosti.push({ idnp: membru.idnp, nume: p.nume, prenume: p.prenume,
-                   dataIesire: membru.dataDeces, motiv: 'Deces' });
+                   dataIesire: membru.dataDeces, motiv: 'Decesul membrului gospodăriei - stabilit automatizat de AGE' });
     g.membri = g.membri.filter(function (x) { return x !== membru; });
 
     var notificari = [];
