@@ -424,9 +424,9 @@ const formRef = formularRisc('risc-ref', 'Refugiat', 'Refugiat', [[T_SIT, sitRef
 const formVI = formularRisc('risc-vi', 'Victima infracțiunilor', 'Victima infracțiunii', [
   [T_SIT, sitVI], ['Informarea victimei infracțiunii despre drepturile sale', informareVI]]);
 formVF.document = anexa4.document;
-/* Every Initial Evaluation form ends with the assessed risk level (single choice). The domestic
-   violence form already has it as "X. Riscul evaluat" (Annex 4), so it gets no extra section. */
-[formVM, formDE, formCD, formCDef, formRef, formVI].forEach(t => t.content.sections.push(
+/* The assessed risk level (single choice) closes only the domestic violence and crime victim
+   forms. Domestic violence already has it as "X. Riscul evaluat" (Annex 4). */
+[formVI].forEach(t => t.content.sections.push(
   { key: 'riscEvaluat', title: ro('Riscul evaluat'), questions: [
     { kind: 'single-choice', key: 'nivelRisc', text: ro('Care este nivelul riscului evaluat?'),
       options: opts(['Risc înalt', 'Risc mediu', 'Risc scăzut']) }
