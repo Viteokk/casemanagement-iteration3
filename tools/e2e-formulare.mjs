@@ -179,7 +179,8 @@ try {
     const vf=DB.formulareOrdin.find(t=>t.id==='risc-vf').sections.map(x=>x.title).filter(t=>/Riscul evaluat/.test(t));
     ev.risks=[]; return {out, vf}; })()`);
   const asteptat = 'Riscul evaluat|1|Care este nivelul riscului evaluat?|Risc înalt/Risc mediu/Risc scăzut|false';
-  check('Forms: VM, DE, CD, CDEF, Refugee, VI end with the single-choice risk level', Object.values(rn.out).length === 6 && Object.values(rn.out).every(x => x === asteptat), rn);
+  check('Forms: VI ends with the single-choice risk level', rn.out['risc-vi'] === asteptat, rn);
+  check('Forms: VM, DE, CD, CDEF, Refugee have no risk level section', ['risc-vm','risc-de','risc-cd','risc-cdef','risc-ref'].every(id => !rn.out[id].startsWith('Riscul evaluat')), rn);
   check('Forms: VF keeps only its own "X. Riscul evaluat"', rn.vf.join() === 'X. Riscul evaluat', rn);
 } catch (e) {
   check('run', false, String(e));
