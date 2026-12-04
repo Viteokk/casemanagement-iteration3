@@ -305,6 +305,8 @@ const sitCD = situatii('situatii-cd', 'Copil cu dizabilități', 'Copil cu dizab
 const sitCDef = situatii('situatii-cdef', 'Copil în situație defavorizată', 'Copil în situație defavorizată', [
   'Copil care se confruntă cu circumstanțe ce pot afecta bunăstarea sa',
   'Copil cu acces limitat sau inexistent la educație (neînmatriculat într-o instituție de învățământ)']);
+const sitRef = situatii('situatii-ref', 'Refugiat', 'Refugiat', [
+  'Persoană strămutată forțat ca urmare a războiului, conflictului armat sau persecuției']);
 const sitVI = situatii('situatii-vi', 'Victima infracțiunilor', 'Victima infracțiunii', [
   'Victima violului', 'Victima torturii', 'Victima trafic ființe umane']);
 /* Each crime victim situation has its own sub-situations, shown only when it is checked
@@ -417,10 +419,18 @@ const formVM = formularRisc('risc-vm', 'Venituri Mici', 'Venituri mici', [[T_SIT
 const formDE = formularRisc('risc-de', 'Dizabilitate și etate', 'Dizabilitate și/sau etate', [[T_SIT, sitDE]]);
 const formCD = formularRisc('risc-cd', 'Copil cu dizabilități', 'Copil cu dizabilitate', [[T_SIT, sitCD]]);
 const formCDef = formularRisc('risc-cdef', 'Copil în situație defavorizată', 'Copil în situație defavorizată', [[T_SIT, sitCDef]]);
+const formRef = formularRisc('risc-ref', 'Refugiat', 'Refugiat', [[T_SIT, sitRef]]);
 /* The risk evaluation for trafficking (TFU) is in the situations section; the one for rape is still to be received from the MMPS Directorate. */
 const formVI = formularRisc('risc-vi', 'Victima infracțiunilor', 'Victima infracțiunii', [
   [T_SIT, sitVI], ['Informarea victimei infracțiunii despre drepturile sale', informareVI]]);
 formVF.document = anexa4.document;
+/* Every Initial Evaluation form ends with the assessed risk level (single choice). The domestic
+   violence form already has it as "X. Riscul evaluat" (Annex 4), so it gets no extra section. */
+[formVM, formDE, formCD, formCDef, formRef, formVI].forEach(t => t.content.sections.push(
+  { key: 'riscEvaluat', title: ro('Riscul evaluat'), questions: [
+    { kind: 'single-choice', key: 'nivelRisc', text: ro('Care este nivelul riscului evaluat?'),
+      options: opts(['Risc înalt', 'Risc mediu', 'Risc scăzut']) }
+  ] }));
 
 /* ---------------- conversion to the esocial-formbuilder template model ----------------
    Template: { name, domain, sections: [ { id, title, questions: [ { id, text, type, required,
@@ -489,7 +499,7 @@ function toFB(t) {
 
 /* Only the Initial Evaluation forms built in the DEV form builder (one per risk); the forms of
    the other steps (Annexes 1, 6-12, 14) are not in the prototype for now. */
-const all = [formVF, formVM, formDE, formCD, formCDef, formVI].map(t => {
+const all = [formVF, formVM, formDE, formCD, formCDef, formRef, formVI].map(t => {
   const fb = toFB(t);
   // keep per-question tooltips declared in the source (Annex 4, VIII)
   const src = t.content.sections.flatMap(x => x.questions).filter(q => q.tooltip);

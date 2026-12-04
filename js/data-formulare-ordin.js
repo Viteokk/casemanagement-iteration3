@@ -2680,6 +2680,39 @@ DB.formulareOrdin = [
       "tooltip": ""
      }
     ]
+   },
+   {
+    "id": "s2",
+    "title": "Riscul evaluat",
+    "questions": [
+     {
+      "id": "q2",
+      "text": "Care este nivelul riscului evaluat?",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q2_o1",
+        "text": "Risc înalt",
+        "score": 0
+       },
+       {
+        "id": "q2_o2",
+        "text": "Risc mediu",
+        "score": 0
+       },
+       {
+        "id": "q2_o3",
+        "text": "Risc scăzut",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
    }
   ]
  },
@@ -2718,6 +2751,39 @@ DB.formulareOrdin = [
        {
         "id": "q1_o2",
         "text": "Persoana cu dizabilitate",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "Riscul evaluat",
+    "questions": [
+     {
+      "id": "q2",
+      "text": "Care este nivelul riscului evaluat?",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q2_o1",
+        "text": "Risc înalt",
+        "score": 0
+       },
+       {
+        "id": "q2_o2",
+        "text": "Risc mediu",
+        "score": 0
+       },
+       {
+        "id": "q2_o3",
+        "text": "Risc scăzut",
         "score": 0
        }
       ],
@@ -2774,6 +2840,39 @@ DB.formulareOrdin = [
       "tooltip": ""
      }
     ]
+   },
+   {
+    "id": "s2",
+    "title": "Riscul evaluat",
+    "questions": [
+     {
+      "id": "q2",
+      "text": "Care este nivelul riscului evaluat?",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q2_o1",
+        "text": "Risc înalt",
+        "score": 0
+       },
+       {
+        "id": "q2_o2",
+        "text": "Risc mediu",
+        "score": 0
+       },
+       {
+        "id": "q2_o3",
+        "text": "Risc scăzut",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
    }
   ]
  },
@@ -2812,6 +2911,114 @@ DB.formulareOrdin = [
        {
         "id": "q1_o2",
         "text": "Copil cu acces limitat sau inexistent la educație (neînmatriculat într-o instituție de învățământ)",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "Riscul evaluat",
+    "questions": [
+     {
+      "id": "q2",
+      "text": "Care este nivelul riscului evaluat?",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q2_o1",
+        "text": "Risc înalt",
+        "score": 0
+       },
+       {
+        "id": "q2_o2",
+        "text": "Risc mediu",
+        "score": 0
+       },
+       {
+        "id": "q2_o3",
+        "text": "Risc scăzut",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "risc-ref",
+  "anexa": null,
+  "name": "Refugiat",
+  "domain": "",
+  "status": "Activ",
+  "display": {
+   "stage": "InitialEvaluation",
+   "rule": {
+    "type": "risk",
+    "any": [
+     "Refugiat"
+    ]
+   }
+  },
+  "document": null,
+  "sections": [
+   {
+    "id": "s1",
+    "title": "Situații care indică la riscul de vulnerabilitate",
+    "questions": [
+     {
+      "id": "q1",
+      "text": "Situații identificate",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q1_o1",
+        "text": "Persoană strămutată forțat ca urmare a războiului, conflictului armat sau persecuției",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "Riscul evaluat",
+    "questions": [
+     {
+      "id": "q2",
+      "text": "Care este nivelul riscului evaluat?",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q2_o1",
+        "text": "Risc înalt",
+        "score": 0
+       },
+       {
+        "id": "q2_o2",
+        "text": "Risc mediu",
+        "score": 0
+       },
+       {
+        "id": "q2_o3",
+        "text": "Risc scăzut",
         "score": 0
        }
       ],
@@ -3851,6 +4058,39 @@ DB.formulareOrdin = [
      }
     ],
     "part": "Informarea victimei infracțiunii despre drepturile sale"
+   },
+   {
+    "id": "s3",
+    "title": "Riscul evaluat",
+    "questions": [
+     {
+      "id": "q60",
+      "text": "Care este nivelul riscului evaluat?",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q60_o1",
+        "text": "Risc înalt",
+        "score": 0
+       },
+       {
+        "id": "q60_o2",
+        "text": "Risc mediu",
+        "score": 0
+       },
+       {
+        "id": "q60_o3",
+        "text": "Risc scăzut",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
    }
   ]
  }

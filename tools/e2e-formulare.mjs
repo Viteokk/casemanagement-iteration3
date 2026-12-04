@@ -114,8 +114,8 @@ try {
     r.out['Copil cu dizabilități'] === 'risc-cd' && r.out['Copil în situație defavorizată'] === 'risc-cdef', r);
   check('IE: crime victim shows one form', r.out['Victima infracțiunilor'] === 'risc-vi', r);
   check('IE: crime victim situations are rape, torture, trafficking', r.opt.join('|') === 'Victima violului|Victima torturii|Victima trafic ființe umane' && r.titlu === 'Victima infracțiunii', r);
-  check('IE: crime victim form has situations then the rights information', r.sectiuni.join('|') === 'Situații care indică la riscul de vulnerabilitate|Informarea victimei infracțiunii despre drepturile sale', r);
-  check('IE: risk without a structure (Refugiat) shows no forms', r.out['Refugiat'] === '', r);
+  check('IE: crime victim form has situations then the rights information', r.sectiuni.join('|') === 'Situații care indică la riscul de vulnerabilitate|Informarea victimei infracțiunii despre drepturile sale|Riscul evaluat', r);
+  check('IE: refugee shows its form', r.out['Refugiat'] === 'risc-ref', r);
 
   // Crime victim: the TFU evaluation (as on DEV) appears in the situations section only for trafficking
   r = await evaluate(`(async()=>{${H}
@@ -157,8 +157,30 @@ try {
     DB.caz('7HQ2M4XKPVDNL').pia.risks[0].interventionMeasures.push({type:'Referire la alte servicii',locationName:'ANOFM',statut:'Nou'});
     tab('Monitorizare și revizuire PIA'); await w(300); const mon=list();
     return {ec, pia, mon, ids:DB.formulareOrdin.map(t=>t.id)}; })()`);
-  check('Forms: only the 6 Initial Evaluation forms from DEV', r.ids.join() === 'risc-vf,risc-vm,risc-de,risc-cd,risc-cdef,risc-vi', r);
+  check('Forms: only the Initial Evaluation forms (6 from DEV + refugee)', r.ids.join() === 'risc-vf,risc-vm,risc-de,risc-cd,risc-cdef,risc-ref,risc-vi', r);
+
   check('Other steps (Complex Evaluation, PIA, Monitoring) show no forms', !r.ec.length && !r.pia.length && !r.mon.length, r);
+
+  // Every form except VF (which has "X. Riscul evaluat") ends with the assessed risk level, single choice
+  const rn = await evaluate(`(async()=>{${H}
+    const ev=DB.caz('SCENEVAL00001').evalInit; const out={};
+    const riscuri={'risc-vm':'Venituri Mici','risc-de':'Dizabilitate și etate','risc-cd':'Copil cu dizabilități','risc-cdef':'Copil în situație defavorizată','risc-ref':'Refugiat','risc-vi':'Victima infracțiunilor'};
+    location.hash='#/caz/SCENEVAL00001'; await w(500);
+    for (const [id,risc] of Object.entries(riscuri)) {
+      ev.risks=[risc]; tab('Inițiere caz'); await w(150); tab('Evaluare inițială'); await w(250);
+      const f=()=>document.querySelector('[data-formular="'+id+'"]');
+      if (!f().classList.contains('is-open')) { f().querySelector('.card__head').click(); await w(250); }
+      const s=[...f().querySelectorAll('.fbr__section')].pop();
+      const q=s.querySelectorAll('.fbr__q');
+      const sel=q[0] && q[0].querySelector('select');
+      out[id]=[s.querySelector('.fbr__sectionhead h3').textContent, q.length, q[0].querySelector('.fbr__label span').textContent,
+        sel ? [...sel.options].map(o=>o.text).filter(Boolean).join('/') : 'no-select', !!q[0].querySelector('.fbr__req')].join('|');
+    }
+    const vf=DB.formulareOrdin.find(t=>t.id==='risc-vf').sections.map(x=>x.title).filter(t=>/Riscul evaluat/.test(t));
+    ev.risks=[]; return {out, vf}; })()`);
+  const asteptat = 'Riscul evaluat|1|Care este nivelul riscului evaluat?|Risc înalt/Risc mediu/Risc scăzut|false';
+  check('Forms: VM, DE, CD, CDEF, Refugee, VI end with the single-choice risk level', Object.values(rn.out).length === 6 && Object.values(rn.out).every(x => x === asteptat), rn);
+  check('Forms: VF keeps only its own "X. Riscul evaluat"', rn.vf.join() === 'X. Riscul evaluat', rn);
 } catch (e) {
   check('run', false, String(e));
 } finally {
