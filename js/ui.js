@@ -161,8 +161,7 @@ var UI = (function () {
     var lbl = el('label', [
       opt.label,
       opt.obligatoriu ? el('span.req', { title: 'Câmp obligatoriu în contextul curent' }, '*') : null,
-      opt.sursa === 'mc' ? el('span.src.src--mc', { title: 'Valoare preluată din MConnect' }, 'MConnect') : null,
-      opt.readonly ? el('span.lock', { title: 'Câmp needitabil — populat din registre (RB-04)' }, '🔒') : null
+      opt.sursa === 'mc' ? el('span.src.src--mc', { title: 'Valoare preluată din MConnect' }, 'MConnect') : null
     ]);
     wrap.appendChild(lbl);
 
@@ -204,8 +203,7 @@ var UI = (function () {
     var wrap = el('div.field' + (opt.wide ? '.field--wide.span-2' : '') + (opt.eroare ? '.is-invalid' : ''));
     wrap.appendChild(el('label', [
       opt.label,
-      opt.obligatoriu ? el('span.req', { title: 'Câmp obligatoriu în contextul curent' }, '*') : null,
-      opt.readonly ? el('span.lock', { title: 'Câmp needitabil — populat din registre (RB-04)' }, '🔒') : null
+      opt.obligatoriu ? el('span.req', { title: 'Câmp obligatoriu în contextul curent' }, '*') : null
     ]));
     var box = el('div.es-ms-wrap.ms-field');
     wrap.appendChild(box);
@@ -323,8 +321,7 @@ var UI = (function () {
         k,
         opt.obligatoriu ? el('span.req', '*') : null,
         opt.sursa === 'mc' ? el('span.src.src--mc', 'MConnect') : null,
-        opt.sursa === 'man' ? el('span.src.src--man', 'Manual') : null,
-        opt.readonly ? el('span.lock', { title: 'Needitabil (RB-04)' }, '🔒') : null
+        opt.sursa === 'man' ? el('span.src.src--man', 'Manual') : null
       ]),
       (v === '' || v === null || v === undefined)
         ? el('div.dl__v.dl__v--empty', 'necompletat')
