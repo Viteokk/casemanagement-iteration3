@@ -318,8 +318,12 @@ var ScreenCaseProd = (function () {
        rescriu aici. Ce ține de apartenență (comentariu, act) rămâne
        editabil pe panel. */
     var dinCartela = !!m._dinCartela;
+    /* Ruda de gradul I: apelul pe beneficiar dă doar rudenia, IDNP, numele, prenumele,
+       data nașterii și sexul — doar acestea sunt read-only; restul se completează manual. */
+    var manual = !!m._dinApel;
     function f(o) { return UI.field(o); }
     function fCartela(o) { if (dinCartela) o.readonly = true; return UI.field(o); }
+    function fDinCartela(o) { return manual ? f(o) : fCartela(o); }
 
     /* View mode — listă etichetă/valoare, ca la EMD. */
     if (!editabil) {
@@ -414,13 +418,15 @@ var ScreenCaseProd = (function () {
       fCartela({ label: 'Sex', tip: 'select', value: m.sex, placeholder: 'Selectați',
         optiuni: DB.nom.sex, onchange: function (e) { m.sex = e.target.value; } }),
       cuDocument ? null
-        : fCartela({ label: 'Etnia', tip: 'select', value: m.etnie, placeholder: 'Selectați',
-            optiuni: DB.nom.etnie, onchange: function (e) { m.etnie = e.target.value; } }),
-      fCartela({ label: 'Gradul de dizabilitate', tip: 'select', value: m.gradDizabilitate,
+        : manual
+          ? f({ label: 'Etnia', value: m.etnie, oninput: function (e) { m.etnie = e.target.value; } })
+          : fCartela({ label: 'Etnia', tip: 'select', value: m.etnie, placeholder: 'Selectați',
+              optiuni: DB.nom.etnie, onchange: function (e) { m.etnie = e.target.value; } }),
+      fDinCartela({ label: 'Gradul de dizabilitate', tip: 'select', value: m.gradDizabilitate,
         placeholder: 'Fără', optiuni: DB.nom.gradDizabilitate,
         onchange: function (e) { m.gradDizabilitate = e.target.value; } }),
       UI.multiField({ wide: true, label: 'Statut ocupațional', value: DB.ocupatii(m.statutOcupational),
-        optiuni: DB.nom.statutOcupational, readonly: dinCartela,
+        optiuni: DB.nom.statutOcupational, readonly: dinCartela && !manual,
         onchange: function (lista) { m.statutOcupational = lista; } }),
       /* reședința ține de anexa nr. 3, nu de cartelă: rămâne editabilă */
       f({ label: 'Reședința', value: m.resedinta,
@@ -538,10 +544,12 @@ var ScreenCaseProd = (function () {
   }
 
   /* Rudele de gradul I vin din apelul pe beneficiarul cazului (pct. 49 din
-     Ordin), locuiesc sau nu în gospodăria lui; nu se adaugă manual. Identitatea
-     vine din cartelă, rudenia din apel; reședința (implicit adresa gospodăriei,
-     pentru cine locuiește acolo, altfel adresa din cartelă) și comentariul
-     narativ țin de anexa nr. 3 și se păstrează pe caz, în ev.rudeApel. */
+     Ordin), locuiesc sau nu în gospodăria lui; nu se adaugă manual. Apelul dă
+     rudenia (type), IDNP, numele, prenumele, data nașterii și sexul: acestea sunt
+     read-only. Etnia (câmp liber), gradul de dizabilitate, statutul ocupațional,
+     reședința (implicit adresa gospodăriei, pentru cine locuiește acolo, altfel
+     adresa din cartelă) și comentariul narativ se completează manual și se
+     păstrează pe caz, în ev.rudeApel. */
   function rudeDinApel(c) {
     var g = gospodariaCazului(c);
     var ev = c.evalInit || (c.evalInit = { risks: [] });
@@ -553,12 +561,11 @@ var ScreenCaseProd = (function () {
       var v = {
         _dinCartela: true, _dinApel: true,
         idnp: r.idnp, nume: p.nume || '', prenume: p.prenume || '',
-        dataNasterii: p.dataNasterii || '', sex: p.sex || '', etnie: p.etnie || '',
-        gradDizabilitate: p.gradDizabilitate || '', statutOcupational: p.statutOcupational || '',
+        dataNasterii: p.dataNasterii || '', sex: p.sex || '',
         rudenie: r.rudenie
       };
       var resedintaImplicita = inGosp ? g.adresa || '' : p.adresaResedinta || p.adresa || '';
-      ['resedinta', 'comentariu', '_deschis'].forEach(function (k) {
+      ['etnie', 'gradDizabilitate', 'statutOcupational', 'resedinta', 'comentariu', '_deschis'].forEach(function (k) {
         Object.defineProperty(v, k, {
           get: function () { return k === 'resedinta' && x[k] === undefined ? resedintaImplicita : x[k]; },
           set: function (val) { x[k] = val; },
