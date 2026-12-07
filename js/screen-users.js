@@ -351,7 +351,7 @@ var ScreenUsers = (function () {
               onchange: function (e) { d.gradDizabilitate = e.target.value; deseneaza(); } }),
             UI.field({ label: 'Studii', tip: 'select', value: d.nivelStudii, optiuni: DB.nom.nivelStudii,
               onchange: function (e) { d.nivelStudii = e.target.value; } }),
-            UI.field({ label: 'Aflat peste hotare', tip: 'select', value: d.pesteHotare, optiuni: DB.nom.pesteHotare,
+            UI.field({ label: 'Plecat peste hotare', tip: 'select', value: d.pesteHotare, optiuni: DB.nom.pesteHotare,
               onchange: function (e) { d.pesteHotare = e.target.value; } })
           ]),
 
@@ -700,7 +700,7 @@ var ScreenUsers = (function () {
             el('div.dl__k', 'Persoana readmisă'),
             el('div.dl__v', el('input', { type: 'checkbox', checked: !!b.persoanaReadmisa, disabled: true }))
           ]),
-          UI.dlItem('Aflat peste hotare', UI.dt(b.pesteHotare)),
+          UI.dlItem('Plecat peste hotare', UI.dt(b.pesteHotare)),
           UI.dlItem('Sincronizat din MConnect', b.ultimaSincronizare
             ? UI.dataOra(b.ultimaSincronizare) + (u ? ' · ' + u.nume : '')
             : 'nesincronizat')
