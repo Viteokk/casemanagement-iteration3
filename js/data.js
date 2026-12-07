@@ -388,7 +388,7 @@ var DB = (function () {
 
   var nom = {
     sex: ['F', 'M'],
-    /* Aflat peste hotare (cartela beneficiarului) */
+    /* Plecat peste hotare (cartela beneficiarului) */
     pesteHotare: ['Absent', 'A plecat peste hotare'],
     /* Actul cu care se identifică persoana. BP și EC au același format —
        două litere de prefix și opt cifre: BP85746389, EC83625349. */
