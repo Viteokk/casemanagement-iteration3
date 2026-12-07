@@ -311,9 +311,9 @@ const sitVI = situatii('situatii-vi', 'Victima infracțiunilor', 'Victima infrac
   'Victima violului', 'Victima torturii', 'Victima trafic ființe umane']);
 /* Each crime victim situation has its own sub-situations, shown only when it is checked
    (conditional question on the multiple choice). The document gives two per situation
-   without their text yet: "Situație 1/2" are placeholders until received. */
+   without their text yet: "Test 1/2" are placeholders until MMPS sends the values. */
 sitVI.content.sections[0].questions.push(...['Victima violului', 'Victima torturii', 'Victima trafic ființe umane'].map((v, i) => ({
-  kind: 'multi-choice', key: 'sub' + (i + 1), text: ro(v), options: opts(['Situație 1', 'Situație 2']),
+  kind: 'multi-choice', key: 'sub' + (i + 1), text: ro(v), options: opts(['Test 1', 'Test 2']),
   visibleWhen: { key: 'situatii', equals: v } })));
 
 /* Risk evaluation for trafficking victims (TFU, form received from the MMPS Directorate),
