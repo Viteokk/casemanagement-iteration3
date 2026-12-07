@@ -64,7 +64,17 @@ try {
     const open=fam().querySelector('.panelmembru.is-open');
     const camp=t=>[...open.querySelectorAll('.field')].find(f=>(f.querySelector('label')?.innerText||'').startsWith(t)).querySelector('select,input,textarea');
     const rud=camp('Rudenie'); const res=camp('Reședința'); const com=camp('Comentariu');
-    return {del, rud:rud.value, rudRo:rud.disabled, numeRo:camp('Nume').disabled, res:res.value, resRo:res.disabled, comRo:com.disabled}; })()`);
+    const ro=['Nume','Prenume','Rudenie','IDNP','Data nașterii','Sex'].map(t=>camp(t).disabled);
+    const etnie=camp('Etnia');
+    const manual={etnieTag:etnie.tagName+':'+(etnie.type||''), etnieRo:etnie.disabled, gradRo:camp('Gradul de dizabilitate').disabled,
+      statutRo:!![...open.querySelectorAll('.field')].find(f=>(f.querySelector('label')?.innerText||'').startsWith('Statut ocupațional')).querySelector('[disabled],[aria-disabled="true"]')};
+    etnie.value='Moldovean'; etnie.dispatchEvent(new Event('input'));
+    const etnieKept=Object.values(DB.caz('SCENEVAL00001').evalInit.rudeApel||{}).some(x=>x.etnie==='Moldovean');
+    return {del, rud:rud.value, rudRo:rud.disabled, numeRo:camp('Nume').disabled, res:res.value, resRo:res.disabled, comRo:com.disabled, ro, manual, etnieKept}; })()`);
+  check('Relatives: only kinship, IDNP, last name, first name, birth date and sex are read-only', r.ro.every(Boolean), r);
+  check('Relatives: ethnicity is a free text field, disability and occupation are filled in manually',
+    r.manual.etnieTag === 'INPUT:text' && !r.manual.etnieRo && !r.manual.gradRo && !r.manual.statutRo, r);
+  check('Relatives: manually filled ethnicity is kept on the case', r.etnieKept, r);
   check('Relatives: no relative can be deleted', r.del.join() === '0,0,0', r);
   check('Relatives: kinship and card data are read-only', r.rud === 'Soț/Soție' && r.rudRo && r.numeRo, r);
   check('Relatives: residence of a household member defaults to the household address, editable with the comment',

@@ -2922,12 +2922,12 @@ DB.formulareOrdin = [
       "options": [
        {
         "id": "q2_o1",
-        "text": "Situație 1",
+        "text": "Test 1",
         "score": 0
        },
        {
         "id": "q2_o2",
-        "text": "Situație 2",
+        "text": "Test 2",
         "score": 0
        }
       ],
@@ -2944,12 +2944,12 @@ DB.formulareOrdin = [
       "options": [
        {
         "id": "q3_o1",
-        "text": "Situație 1",
+        "text": "Test 1",
         "score": 0
        },
        {
         "id": "q3_o2",
-        "text": "Situație 2",
+        "text": "Test 2",
         "score": 0
        }
       ],
@@ -2966,12 +2966,12 @@ DB.formulareOrdin = [
       "options": [
        {
         "id": "q4_o1",
-        "text": "Situație 1",
+        "text": "Test 1",
         "score": 0
        },
        {
         "id": "q4_o2",
-        "text": "Situație 2",
+        "text": "Test 2",
         "score": 0
        }
       ],
@@ -3920,6 +3920,4632 @@ DB.formulareOrdin = [
         "score": 0
        }
       ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ec-cd",
+  "name": "Evaluare complexă pentru vulnerabilitatea copil cu dizabilitate",
+  "domain": "",
+  "status": "Activ",
+  "display": {
+   "stage": "ComplexEvaluation",
+   "rule": {
+    "type": "risk",
+    "any": [
+     "Copil cu dizabilități"
+    ]
+   }
+  },
+  "document": "EC",
+  "sections": [
+   {
+    "id": "s1",
+    "title": "Situații de dificultate privind capacitatea de auto-deservire",
+    "questions": [
+     {
+      "id": "q1",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q1_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q1_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q2",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q2_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q2_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s2",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q3",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q3_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q3_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q4",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q4_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q4_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s3",
+    "title": "Situații de dificultate privind dezvoltarea și funcționalitatea copilului",
+    "questions": [
+     {
+      "id": "q5",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q5_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q5_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q6",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q6_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q6_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s4",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q7",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q7_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q7_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q8",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q8_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q8_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s5",
+    "title": "Situații de dificultate privind sănătatea mintală și comportamentul copilului",
+    "questions": [
+     {
+      "id": "q9",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q9_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q9_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q10",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q10_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q10_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s6",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q11",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q11_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q11_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q12",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q12_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q12_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s7",
+    "title": "Situații de dificultate privind dependențele nocive",
+    "questions": [
+     {
+      "id": "q13",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q13_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q13_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q14",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q14_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q14_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s8",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q15",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q15_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q15_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q16",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q16_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q16_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s9",
+    "title": "Situații de dificultate referitoare la situația și incluziunea educațională a copilului cu necesități speciale",
+    "questions": [
+     {
+      "id": "q17",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q17_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q17_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q18",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q18_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q18_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s10",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q19",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q19_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q19_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q20",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q20_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q20_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s11",
+    "title": "Situații de dificultate referitoare la adaptabilitatea locuinței la necesitățile copilului",
+    "questions": [
+     {
+      "id": "q21",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q21_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q21_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q22",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q22_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q22_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s12",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q23",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q23_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q23_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q24",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q24_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q24_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s13",
+    "title": "Recomandări de măsuri de intervenție propuse pentru PIA",
+    "questions": [
+     {
+      "id": "q25",
+      "text": "Se propune",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q25_o1",
+        "text": "Test 1",
+        "score": 0
+       },
+       {
+        "id": "q25_o2",
+        "text": "Test 2",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s14",
+    "title": "Alte riscuri de vulnerabilitate",
+    "questions": [
+     {
+      "id": "q26",
+      "text": "Au fost identificate și alte riscuri de vulnerabilități (persoane în situație) de vulnerabilitate în cadrul evaluării complexe?",
+      "type": "Da/Nu",
+      "required": false,
+      "options": [
+       {
+        "id": "q26_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q26_o2",
+        "text": "Nu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q27",
+      "text": "Bifați vulnerabilitatea corespunzătoare",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q27_o1",
+        "text": "Dizabilitate și/sau etate",
+        "score": 0
+       },
+       {
+        "id": "q27_o2",
+        "text": "Violență în familie",
+        "score": 0
+       },
+       {
+        "id": "q27_o3",
+        "text": "Copil în dificultate",
+        "score": 0
+       },
+       {
+        "id": "q27_o4",
+        "text": "Copil în situație de risc",
+        "score": 0
+       },
+       {
+        "id": "q27_o5",
+        "text": "Venituri mici",
+        "score": 0
+       },
+       {
+        "id": "q27_o6",
+        "text": "Refugiați",
+        "score": 0
+       }
+      ],
+      "conditional": true,
+      "dependsOn": "q26",
+      "dependsValue": "Da",
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s15",
+    "title": "Concluziile managerului de caz și ale membrilor EMD",
+    "questions": [
+     {
+      "id": "q28",
+      "text": "Managementul de caz a fost inițiat pentru vulnerabilitatea ”Copil cu dizabilitate” care s-a:",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q28_o1",
+        "text": "Confirmat",
+        "score": 0
+       },
+       {
+        "id": "q28_o2",
+        "text": "Infirmat",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q29",
+      "text": "Comentarii",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q30",
+      "text": "Opinia beneficiarului/ reprezentantului/ responsabilului legal",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ec-csd",
+  "name": "Evaluare complexă pentru vulnerabilitatea copil în situație de dificultate",
+  "domain": "",
+  "status": "Activ",
+  "display": {
+   "stage": "ComplexEvaluation",
+   "rule": {
+    "type": "risk",
+    "any": [
+     "Copil în situație defavorizată",
+     "Copil în situație de risc"
+    ]
+   }
+  },
+  "document": "EC",
+  "sections": [
+   {
+    "id": "s1",
+    "title": "Situații de dificultate aferente siguranței copilului",
+    "questions": [
+     {
+      "id": "q1",
+      "text": "Numărul total de copii (0 - 17 ani) în familia beneficiarului",
+      "type": "Numeric",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q2",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q2_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q2_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q3",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q3_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q3_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s2",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q4",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q4_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q4_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q5",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q5_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q5_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s3",
+    "title": "Situații de dificultate aferente sănătății copilului",
+    "questions": [
+     {
+      "id": "q6",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q6_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q6_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q7",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q7_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q7_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s4",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q8",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q8_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q8_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q9",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q9_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q9_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s5",
+    "title": "Situații de dificultate aferente realizărilor copilului",
+    "questions": [
+     {
+      "id": "q10",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q10_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q10_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q11",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q11_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q11_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s6",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q12",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q12_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q12_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q13",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q13_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q13_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s7",
+    "title": "Situații de dificultate în asigurarea îngrijirii și a sprijinului afectiv necesar copilului",
+    "questions": [
+     {
+      "id": "q14",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q14_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q14_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q15",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q15_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q15_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s8",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q16",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q16_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q16_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q17",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q17_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q17_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s9",
+    "title": "Situații de dificultate privind participarea copilului și exprimarea opiniei sale (Activismul)",
+    "questions": [
+     {
+      "id": "q18",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q18_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q18_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q19",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q19_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q19_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s10",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q20",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q20_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q20_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q21",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q21_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q21_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s11",
+    "title": "Situații de dificultate privind tratament demn și nediscriminatoriu a copilului (Respectul)",
+    "questions": [
+     {
+      "id": "q22",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q22_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q22_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q23",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q23_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q23_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s12",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q24",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q24_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q24_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q25",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q25_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q25_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s13",
+    "title": "Situații de dificultate privind autonomia și comportamentul corect al copilului (Responsabilitatea)",
+    "questions": [
+     {
+      "id": "q26",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q26_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q26_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q27",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q27_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q27_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s14",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q28",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q28_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q28_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q29",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q29_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q29_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s15",
+    "title": "Situații de dificultate privind asigurarea acceptării și integrării copilului (Incluziunea)",
+    "questions": [
+     {
+      "id": "q30",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q30_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q30_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q31",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q31_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q31_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s16",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q32",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q32_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q32_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q33",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q33_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q33_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s17",
+    "title": "Recomandări de măsuri de intervenție propuse pentru PIA",
+    "questions": [
+     {
+      "id": "q34",
+      "text": "Se propune",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q34_o1",
+        "text": "Test 1",
+        "score": 0
+       },
+       {
+        "id": "q34_o2",
+        "text": "Test 2",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s18",
+    "title": "Alte riscuri de vulnerabilitate",
+    "questions": [
+     {
+      "id": "q35",
+      "text": "Au fost identificate și alte riscuri de vulnerabilități (persoane în situație) de vulnerabilitate în cadrul evaluării complexe?",
+      "type": "Da/Nu",
+      "required": false,
+      "options": [
+       {
+        "id": "q35_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q35_o2",
+        "text": "Nu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q36",
+      "text": "Bifați vulnerabilitatea corespunzătoare",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q36_o1",
+        "text": "Venituri mici",
+        "score": 0
+       },
+       {
+        "id": "q36_o2",
+        "text": "Violență în familie",
+        "score": 0
+       },
+       {
+        "id": "q36_o3",
+        "text": "Copii în situație de risc",
+        "score": 0
+       },
+       {
+        "id": "q36_o4",
+        "text": "Copil cu dizabilități",
+        "score": 0
+       },
+       {
+        "id": "q36_o5",
+        "text": "Copil în situație defavorizată",
+        "score": 0
+       },
+       {
+        "id": "q36_o6",
+        "text": "Dizabilitate și/sau etate",
+        "score": 0
+       },
+       {
+        "id": "q36_o7",
+        "text": "Refugiat",
+        "score": 0
+       }
+      ],
+      "conditional": true,
+      "dependsOn": "q35",
+      "dependsValue": "Da",
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s19",
+    "title": "Concluziile managerului de caz și ale membrilor EMD",
+    "questions": [
+     {
+      "id": "q37",
+      "text": "Managementul de caz a fost inițiat pentru vulnerabilitatea ”Copil în situație de dificultate” care s-a:",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q37_o1",
+        "text": "Confirmat",
+        "score": 0
+       },
+       {
+        "id": "q37_o2",
+        "text": "Infirmat",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q38",
+      "text": "Comentarii",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q39",
+      "text": "Opinia reprezentantului/responsabilului legal / persoanei în grija căruia se află copilul",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ec-de",
+  "name": "Evaluare complexă pentru vulnerabilitatea dizabilitate și/sau etate",
+  "domain": "",
+  "status": "Activ",
+  "display": {
+   "stage": "ComplexEvaluation",
+   "rule": {
+    "type": "risk",
+    "any": [
+     "Dizabilitate și etate"
+    ]
+   }
+  },
+  "document": "EC",
+  "sections": [
+   {
+    "id": "s1",
+    "title": "Situații de dificultate privind capacitatea de auto-deservire",
+    "questions": [
+     {
+      "id": "q1",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q1_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q1_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q2",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q2_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q2_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s2",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q3",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q3_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q3_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q4",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q4_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q4_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s3",
+    "title": "Situații de dificultate privind limitările vizibile de funcționalitate",
+    "questions": [
+     {
+      "id": "q5",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q5_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q5_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q6",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q6_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q6_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s4",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q7",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q7_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q7_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q8",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q8_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q8_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s5",
+    "title": "Situații de dificultate privind sănătatea mintală",
+    "questions": [
+     {
+      "id": "q9",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q9_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q9_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q10",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q10_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q10_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s6",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q11",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q11_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q11_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q12",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q12_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q12_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s7",
+    "title": "Situații de dificultate privind dependențele nocive",
+    "questions": [
+     {
+      "id": "q13",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q13_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q13_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q14",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q14_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q14_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s8",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q15",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q15_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q15_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q16",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q16_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q16_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s9",
+    "title": "Situații de dificultate referitoare la starea emoțională persoanei",
+    "questions": [
+     {
+      "id": "q17",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q17_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q17_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q18",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q18_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q18_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s10",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q19",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q19_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q19_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q20",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q20_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q20_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s11",
+    "title": "Situații de dificultate referitoare la veniturile și rețeaua de suport",
+    "questions": [
+     {
+      "id": "q21",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q21_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q21_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q22",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q22_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q22_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s12",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q23",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q23_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q23_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q24",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q24_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q24_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s13",
+    "title": "Situații de dificultate referitoare la adaptabilitatea locuinței la necesitățile persoanei",
+    "questions": [
+     {
+      "id": "q25",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q25_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q25_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q26",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q26_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q26_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s14",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q27",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q27_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q27_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q28",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q28_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q28_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s15",
+    "title": "Situații de dificultate referitoare la deplasarea și accesul în instituții",
+    "questions": [
+     {
+      "id": "q29",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q29_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q29_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q30",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q30_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q30_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s16",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q31",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q31_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q31_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q32",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q32_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q32_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s17",
+    "title": "Situații de dificultate referitoare la drepturile și securitatea persoanei",
+    "questions": [
+     {
+      "id": "q33",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q33_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q33_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q34",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q34_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q34_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s18",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q35",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q35_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q35_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q36",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q36_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q36_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s19",
+    "title": "Recomandări de măsuri de intervenție propuse pentru PIA",
+    "questions": [
+     {
+      "id": "q37",
+      "text": "Se propune",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q37_o1",
+        "text": "Test 1",
+        "score": 0
+       },
+       {
+        "id": "q37_o2",
+        "text": "Test 2",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s20",
+    "title": "Alte riscuri de vulnerabilitate",
+    "questions": [
+     {
+      "id": "q38",
+      "text": "Au fost identificate și alte riscuri de vulnerabilități (persoane în situație) de vulnerabilitate în cadrul evaluării complexe?",
+      "type": "Da/Nu",
+      "required": false,
+      "options": [
+       {
+        "id": "q38_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q38_o2",
+        "text": "Nu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q39",
+      "text": "Bifați vulnerabilitatea corespunzătoare",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q39_o1",
+        "text": "Violență în familie",
+        "score": 0
+       },
+       {
+        "id": "q39_o2",
+        "text": "Copil cu dizabilități",
+        "score": 0
+       },
+       {
+        "id": "q39_o3",
+        "text": "Copil în dificultate",
+        "score": 0
+       },
+       {
+        "id": "q39_o4",
+        "text": "Copil în situație de risc",
+        "score": 0
+       },
+       {
+        "id": "q39_o5",
+        "text": "Venituri mici",
+        "score": 0
+       },
+       {
+        "id": "q39_o6",
+        "text": "Refugiați",
+        "score": 0
+       }
+      ],
+      "conditional": true,
+      "dependsOn": "q38",
+      "dependsValue": "Da",
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s21",
+    "title": "Concluziile managerului de caz și ale membrilor EMD",
+    "questions": [
+     {
+      "id": "q40",
+      "text": "Managementul de caz a fost inițiat pentru vulnerabilitatea ”Dizabilitate și/sau etate” care s-a:",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q40_o1",
+        "text": "Confirmat",
+        "score": 0
+       },
+       {
+        "id": "q40_o2",
+        "text": "Infirmat",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q41",
+      "text": "Comentarii",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q42",
+      "text": "Opinia beneficiarului/ reprezentantului/ responsabilului legal",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ec-vf",
+  "name": "Evaluare complexă pentru vulnerabilitatea violență în familie",
+  "domain": "",
+  "status": "Activ",
+  "display": {
+   "stage": "ComplexEvaluation",
+   "rule": {
+    "type": "risk",
+    "any": [
+     "Violență în familie"
+    ]
+   }
+  },
+  "document": "EC",
+  "sections": [
+   {
+    "id": "s1",
+    "title": "Situații de dificultate aferente stării de sănătate fizică și emoțională a victimei violenței în familie",
+    "questions": [
+     {
+      "id": "q1",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q1_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q1_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q2",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q2_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q2_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s2",
+    "title": "Necesitățile victimei violenței în familie în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q3",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q3_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q3_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q4",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q4_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q4_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s3",
+    "title": "Situații de dificultate aferente dependenței financiară a victimei violenței în familie față de agresor",
+    "questions": [
+     {
+      "id": "q5",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q5_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q5_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q6",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q6_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q6_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s4",
+    "title": "Necesitățile victimei violenței în familie în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q7",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q7_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q7_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q8",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q8_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q8_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s5",
+    "title": "Situații de dificultate aferente dependenței emoționale și psihologice a victimei violenței în familie față de agresor",
+    "questions": [
+     {
+      "id": "q9",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q9_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q9_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q10",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q10_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q10_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s6",
+    "title": "Necesitățile victimei violenței în familie în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q11",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q11_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q11_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q12",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q12_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q12_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s7",
+    "title": "Situații de dificultate aferente fricii victimei violenței în familie de represalii sau de escaladare a violenței",
+    "questions": [
+     {
+      "id": "q13",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q13_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q13_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q14",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q14_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q14_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s8",
+    "title": "Necesitățile victimei violenței în familie în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q15",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q15_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q15_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q16",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q16_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q16_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s9",
+    "title": "Situații de dificultate referitoare la copii și responsabilitățile parentale ale victimei violenței în familie",
+    "questions": [
+     {
+      "id": "q17",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q17_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q17_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q18",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q18_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q18_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s10",
+    "title": "Necesitățile victimei violenței în familie în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q19",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q19_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q19_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q20",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q20_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q20_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s11",
+    "title": "Situații de dificultate referitoare la presiunile sociale, culturale sau familiale asupra victimei violenței în familie",
+    "questions": [
+     {
+      "id": "q21",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q21_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q21_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q22",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q22_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q22_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s12",
+    "title": "Necesitățile victimei violenței în familie în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q23",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q23_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q23_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q24",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q24_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q24_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s13",
+    "title": "Situații de dificultate referitoare la încrederea victimei violenței în familie în autorități și instituții",
+    "questions": [
+     {
+      "id": "q25",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q25_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q25_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q26",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q26_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q26_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s14",
+    "title": "Necesitățile victimei violenței în familie în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q27",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q27_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q27_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q28",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q28_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q28_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s15",
+    "title": "Situații de dificultate referitoare la locuință alternativă / adăpostul victimei violenței în familie",
+    "questions": [
+     {
+      "id": "q29",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q29_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q29_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q30",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q30_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q30_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s16",
+    "title": "Necesitățile victimei violenței în familie în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q31",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q31_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q31_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q32",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q32_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q32_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s17",
+    "title": "Situații de dificultate referitoare la tolerarea și justificarea violenței în familie de către victima violenței în familie",
+    "questions": [
+     {
+      "id": "q33",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q33_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q33_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q34",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q34_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q34_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s18",
+    "title": "Necesitățile victimei violenței în familie în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q35",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q35_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q35_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q36",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q36_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q36_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s19",
+    "title": "Recomandări de măsuri de intervenție propuse pentru PIA",
+    "questions": [
+     {
+      "id": "q37",
+      "text": "Se propune",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q37_o1",
+        "text": "Test 1",
+        "score": 0
+       },
+       {
+        "id": "q37_o2",
+        "text": "Test 2",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s20",
+    "title": "Alte riscuri de vulnerabilitate",
+    "questions": [
+     {
+      "id": "q38",
+      "text": "Au fost identificate și alte riscuri de vulnerabilități (persoane în situație) de vulnerabilitate în cadrul evaluării complexe?",
+      "type": "Da/Nu",
+      "required": false,
+      "options": [
+       {
+        "id": "q38_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q38_o2",
+        "text": "Nu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q39",
+      "text": "Bifați vulnerabilitatea corespunzătoare",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q39_o1",
+        "text": "Dizabilitate și/sau etate",
+        "score": 0
+       },
+       {
+        "id": "q39_o2",
+        "text": "Copil cu dizabilități",
+        "score": 0
+       },
+       {
+        "id": "q39_o3",
+        "text": "Copil în dificultate",
+        "score": 0
+       },
+       {
+        "id": "q39_o4",
+        "text": "Copil în situație de risc",
+        "score": 0
+       },
+       {
+        "id": "q39_o5",
+        "text": "Venituri mici",
+        "score": 0
+       },
+       {
+        "id": "q39_o6",
+        "text": "Refugiați",
+        "score": 0
+       }
+      ],
+      "conditional": true,
+      "dependsOn": "q38",
+      "dependsValue": "Da",
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s21",
+    "title": "Concluziile managerului de caz și ale membrilor EMD",
+    "questions": [
+     {
+      "id": "q40",
+      "text": "Managementul de caz a fost inițiat pentru vulnerabilitatea ”Violență în familie” care s-a:",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q40_o1",
+        "text": "Confirmat",
+        "score": 0
+       },
+       {
+        "id": "q40_o2",
+        "text": "Infirmat",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q41",
+      "text": "Comentarii",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q42",
+      "text": "Opinia beneficiarului/ reprezentantului/ responsabilului legal",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ec-vm",
+  "name": "Evaluare complexă pentru vulnerabilitatea venituri mici",
+  "domain": "",
+  "status": "Activ",
+  "display": {
+   "stage": "ComplexEvaluation",
+   "rule": {
+    "type": "risk",
+    "any": [
+     "Venituri Mici"
+    ]
+   }
+  },
+  "document": "EC",
+  "sections": [
+   {
+    "id": "s1",
+    "title": "Situații de dificultate aferente veniturilor",
+    "questions": [
+     {
+      "id": "q1",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q1_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q1_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q2",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q2_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q2_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s2",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q3",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q3_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q3_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q4",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q4_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q4_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s3",
+    "title": "Situații de dificultate aferente statutului ocupațional și posibilitățile de integrare în muncă",
+    "questions": [
+     {
+      "id": "q5",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q5_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q5_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q6",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q6_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q6_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s4",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q7",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q7_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q7_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q8",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q8_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q8_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s5",
+    "title": "Situații de dificultate aferente stării sănătății și dependențele care prezintă dificultăți de integrare",
+    "questions": [
+     {
+      "id": "q9",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q9_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q9_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q10",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q10_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q10_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s6",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q11",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q11_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q11_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q12",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q12_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q12_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s7",
+    "title": "Situații de dificultate aferente locuinței și gospodăriei",
+    "questions": [
+     {
+      "id": "q13",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q13_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q13_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q14",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q14_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q14_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s8",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q15",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q15_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q15_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q16",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q16_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q16_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s9",
+    "title": "Situații de dificultate referitoare la asigurarea alimentației",
+    "questions": [
+     {
+      "id": "q17",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q17_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q17_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q18",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q18_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q18_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s10",
+    "title": "Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite",
+    "questions": [
+     {
+      "id": "q19",
+      "text": "Test 1",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q19_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q19_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q20",
+      "text": "Test 2",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q20_o1",
+        "text": "S-a stabilit",
+        "score": 0
+       },
+       {
+        "id": "q20_o2",
+        "text": "Nu-i aplicabil",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ],
+    "part": "Evaluarea situațiilor de dificultate și a necesităților"
+   },
+   {
+    "id": "s11",
+    "title": "Recomandări de măsuri de intervenție propuse pentru PIA",
+    "questions": [
+     {
+      "id": "q21",
+      "text": "Se propune",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q21_o1",
+        "text": "Test 1",
+        "score": 0
+       },
+       {
+        "id": "q21_o2",
+        "text": "Test 2",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s12",
+    "title": "Alte riscuri de vulnerabilitate",
+    "questions": [
+     {
+      "id": "q22",
+      "text": "Au fost identificate și alte riscuri de vulnerabilități (persoane în situație) de vulnerabilitate în cadrul evaluării complexe?",
+      "type": "Da/Nu",
+      "required": false,
+      "options": [
+       {
+        "id": "q22_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q22_o2",
+        "text": "Nu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q23",
+      "text": "Bifați vulnerabilitatea corespunzătoare",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q23_o1",
+        "text": "Violență în familie",
+        "score": 0
+       },
+       {
+        "id": "q23_o2",
+        "text": "Victimă a infracțiunii",
+        "score": 0
+       },
+       {
+        "id": "q23_o3",
+        "text": "Copil cu dizabilități",
+        "score": 0
+       },
+       {
+        "id": "q23_o4",
+        "text": "Copil în dificultate",
+        "score": 0
+       },
+       {
+        "id": "q23_o5",
+        "text": "Copil în situație de risc",
+        "score": 0
+       },
+       {
+        "id": "q23_o6",
+        "text": "Dizabilitate și etate",
+        "score": 0
+       },
+       {
+        "id": "q23_o7",
+        "text": "Refugiați",
+        "score": 0
+       }
+      ],
+      "conditional": true,
+      "dependsOn": "q22",
+      "dependsValue": "Da",
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s13",
+    "title": "Concluziile managerului de caz și ale membrilor EMD",
+    "questions": [
+     {
+      "id": "q24",
+      "text": "Managementul de caz a fost inițiat pentru vulnerabilitatea ”Venituri mici” care s-a:",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q24_o1",
+        "text": "Confirmat",
+        "score": 0
+       },
+       {
+        "id": "q24_o2",
+        "text": "Infirmat",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q25",
+      "text": "Comentarii",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q26",
+      "text": "Opinia beneficiarului/ reprezentantului/ responsabilului legal",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
       "conditional": false,
       "dependsOn": null,
       "dependsValue": null,

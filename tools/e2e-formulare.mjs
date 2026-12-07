@@ -107,7 +107,7 @@ try {
     const subDupa=vi().querySelectorAll('.fbr__sub').length;
     ev.risks=[]; return {out, opt, titlu, sectiuni, sub0, subViol, subSub, subDupa}; })()`);
   check('IE: crime victim sub-situations are hidden until their situation is checked', r.sub0 === 0, r);
-  check('IE: checking "Victima violului" shows its 2 sub-situations under it', r.subViol.length === 1 && r.subViol[0] === 'Situație 1|Situație 2' && r.subSub === 'Victima violului', r);
+  check('IE: checking "Victima violului" shows its 2 sub-situations (Test 1, Test 2) under it', r.subViol.length === 1 && r.subViol[0] === 'Test 1|Test 2' && r.subSub === 'Victima violului', r);
   check('IE: unchecking it hides the sub-situations again', r.subDupa === 0, r);
   check('IE: low income, disability, child with disability, disadvantaged child each show their situations',
     r.out['Venituri Mici'] === 'risc-vm' && r.out['Dizabilitate și etate'] === 'risc-de' &&
@@ -143,12 +143,12 @@ try {
     ev.risks=[]; delete DB.caz('SCENEVAL00001').formulare; return {inainte, tortura, trafic, subTrafic, cuActiuni, datele, butoane, toast}; })()`);
   check('IE: no TFU questions until trafficking is checked (torture shows none)', r.inainte.join('|') === 'Situații identificate' && r.tortura.join('|') === 'Situații identificate', r);
   check('IE: trafficking shows the TFU questions in the situations section, with their labels', r.trafic.length === 54 && r.trafic[1].startsWith('Persoana care a exercitat') && r.trafic.includes('Aprecierea siguranței') && r.trafic[53] === 'Data revizuirii planului', r);
-  check('IE: trafficking keeps its sub-situations under the checkbox', r.subTrafic.join() === 'Situație 1|Situație 2', r);
+  check('IE: trafficking keeps its sub-situations (Test 1, Test 2) under the checkbox', r.subTrafic.join() === 'Test 1|Test 2', r);
   check('IE: "Acțiuni întreprinse" appears only on immediate intervention', !r.trafic.includes('Acțiuni întreprinse') && r.cuActiuni.includes('Acțiuni întreprinse') && r.cuActiuni.length === 55, r);
   check('IE: TFU safety plan has its two dates, as on DEV', r.datele === 2, r);
   check('Forms: each form has one button, Salvează', r.butoane.join('|') === 'Salvează' && r.toast, r);
 
-  // Only the Initial Evaluation forms built on DEV: the other steps show no forms
+  // Initial Evaluation forms (DEV) and the Complex Evaluation forms; PIA and Monitoring show no forms
   r = await evaluate(`(async()=>{${H}
     const c=DB.caz('SCENPOST00001'); c.evalComplexa={risks:[{den:'Venituri Mici',confirmed:true,interventionMeasures:[]}],emd:[]};
     location.hash='#/caz/SCENPOST00001'; await w(500); tab('Evaluare complexă'); await w(300); const ec=list();
@@ -157,9 +157,34 @@ try {
     DB.caz('7HQ2M4XKPVDNL').pia.risks[0].interventionMeasures.push({type:'Referire la alte servicii',locationName:'ANOFM',statut:'Nou'});
     tab('Monitorizare și revizuire PIA'); await w(300); const mon=list();
     return {ec, pia, mon, ids:DB.formulareOrdin.map(t=>t.id)}; })()`);
-  check('Forms: only the Initial Evaluation forms (6 from DEV + refugee)', r.ids.join() === 'risc-vf,risc-vm,risc-de,risc-cd,risc-cdef,risc-ref,risc-vi', r);
+  check('Forms: Initial Evaluation forms (6 from DEV + refugee) and 5 Complex Evaluation forms', r.ids.join() === 'risc-vf,risc-vm,risc-de,risc-cd,risc-cdef,risc-ref,risc-vi,ec-cd,ec-csd,ec-de,ec-vf,ec-vm', r);
+  check('Complex Evaluation with low income shows only its form', r.ec.join() === 'ec-vm', r);
+  check('PIA and Monitoring show no forms', !r.pia.length && !r.mon.length, r);
 
-  check('Other steps (Complex Evaluation, PIA, Monitoring) show no forms', !r.ec.length && !r.pia.length && !r.mon.length, r);
+  // Complex Evaluation: one form per risk, sections from the MMPS documents, placeholder rows Test 1/Test 2
+  r = await evaluate(`(async()=>{${H}
+    const c=DB.caz('SCENPOST00001'); const out={};
+    location.hash='#/caz/SCENPOST00001'; await w(500);
+    for (const risc of ['Copil cu dizabilități','Copil în situație defavorizată','Copil în situație de risc','Dizabilitate și etate','Violență în familie','Venituri Mici','Refugiat']) {
+      c.evalComplexa={risks:[{den:risc,confirmed:true,interventionMeasures:[]}],emd:[]}; tab('Inițiere caz'); await w(150); tab('Evaluare complexă'); await w(250); out[risc]=list().join(); }
+    c.evalComplexa={risks:[{den:'Venituri Mici',confirmed:true,interventionMeasures:[]}],emd:[]}; tab('Inițiere caz'); await w(150); tab('Evaluare complexă'); await w(250);
+    document.querySelector('[data-formular="ec-vm"] .card__head').click(); await w(250);
+    const f=()=>document.querySelector('[data-formular="ec-vm"]');
+    const titluri=[...f().querySelectorAll('.fbr__sectionhead h3')].map(h=>h.textContent);
+    const prima=[...f().querySelector('.fbr__section').querySelectorAll('.fbr__q')].map(q=>q.querySelector('.fbr__label').textContent+':'+[...q.querySelectorAll('option')].map(o=>o.textContent).filter(Boolean).join('/'));
+    const checks0=f().querySelectorAll('.fbr__checks').length;
+    const da=[...f().querySelectorAll('select')].find(s=>s.getAttribute('aria-label').startsWith('Au fost identificate')); da.value='Da'; da.dispatchEvent(new Event('change')); await w(250);
+    const alte=[...f().querySelectorAll('.fbr__checks')].pop().innerText.split('\\n').filter(Boolean);
+    return {out, titluri, prima, checks0, checks1:f().querySelectorAll('.fbr__checks').length, alte}; })()`);
+  check('EC: each risk shows its form (CSD for disadvantaged/at-risk child), none for refugee',
+    r.out['Copil cu dizabilități']==='ec-cd' && r.out['Copil în situație defavorizată']==='ec-csd' && r.out['Copil în situație de risc']==='ec-csd'
+    && r.out['Dizabilitate și etate']==='ec-de' && r.out['Violență în familie']==='ec-vf' && r.out['Venituri Mici']==='ec-vm' && r.out['Refugiat']==='', r);
+  check('EC VM: 5 situation sections, each followed by needs, then PIA, other risks, conclusions',
+    r.titluri.length === 13 && r.titluri[0] === 'Situații de dificultate aferente veniturilor'
+    && r.titluri[1] === 'Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite'
+    && r.titluri.slice(10).join('|') === 'Recomandări de măsuri de intervenție propuse pentru PIA|Alte riscuri de vulnerabilitate|Concluziile managerului de caz și ale membrilor EMD', r);
+  check('EC: rows are placeholders Test 1/Test 2 with S-a stabilit / Nu-i aplicabil', r.prima.join('|') === 'Test 1:S-a stabilit/Nu-i aplicabil|Test 2:S-a stabilit/Nu-i aplicabil', r);
+  check('EC: other vulnerabilities list appears only after Da', r.checks1 === r.checks0 + 1 && r.alte.length === 7 && r.alte[1] === 'Victimă a infracțiunii', r);
 
   // Every form except VF (which has "X. Riscul evaluat") ends with the assessed risk level, single choice
   const rn = await evaluate(`(async()=>{${H}

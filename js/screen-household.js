@@ -588,7 +588,7 @@ var ScreenHousehold = (function () {
     ['nivelStudii', 'Studii'], ['cauzaDizabilitatii', 'Cauza dizabilității'],
     ['nrCertificatDiz', 'Numărul certificatului de dizabilitate'],
     ['dizDataDeLa', 'Data stabilirii gradului de dizabilitate'],
-    ['persoanaReadmisa', 'Persoana readmisă'], ['pesteHotare', 'Aflat peste hotare'], ['etnie', 'Etnia'],
+    ['persoanaReadmisa', 'Persoana readmisă'], ['pesteHotare', 'Plecat peste hotare'], ['etnie', 'Etnia'],
     ['raion', 'Raion/Municipiu'], ['localitate', 'Localitatea'], ['strada', 'Strada'],
     ['nrCasa', 'Nr.'], ['bloc', 'Bloc'], ['apartament', 'Apartament']
   ];
@@ -674,7 +674,7 @@ var ScreenHousehold = (function () {
           UI.field({ label: 'Studii', tip: 'select', value: d.nivelStudii,
             placeholder: 'Selectați', optiuni: DB.nom.nivelStudii,
             onchange: function (e) { d.nivelStudii = e.target.value; } }),
-          UI.field({ label: 'Aflat peste hotare', tip: 'select', value: d.pesteHotare,
+          UI.field({ label: 'Plecat peste hotare', tip: 'select', value: d.pesteHotare,
             placeholder: 'Selectați', optiuni: DB.nom.pesteHotare,
             onchange: function (e) { d.pesteHotare = e.target.value; } })
         ]),
