@@ -207,6 +207,14 @@ try {
   check('Forms: VI ends with the single-choice risk level', rn.out['risc-vi'] === asteptat, rn);
   check('Forms: VM, DE, CD, CDEF, Refugee have no risk level section', ['risc-vm','risc-de','risc-cd','risc-cdef','risc-ref'].every(id => !rn.out[id].startsWith('Riscul evaluat')), rn);
   check('Forms: VF keeps only its own "X. Riscul evaluat"', rn.vf.join() === 'X. Riscul evaluat', rn);
+  r = await evaluate(`(async()=>{${H}
+    const out={};
+    for(const id of ['ZNDA7TESTCAZ13','ZNDA7TESTCAZ14','ZNDA7TESTCAZ15']){ location.hash='#/caz/'+id; await w(400);
+      [...document.querySelectorAll('.tab')].find(b=>b.textContent.trim()==='Evaluare complexă').click(); await w(300);
+      out[id]=[...document.querySelector('main').innerText.matchAll(/Evaluare complexă pentru vulnerabilitatea [^\\n]*/g)].map(m=>m[0].slice(42)).join('|'); }
+    return out; })()`);
+  check('Seeded test cases show the VM, VF and CD complex evaluation forms',
+    r.ZNDA7TESTCAZ13 === 'venituri mici' && r.ZNDA7TESTCAZ14 === 'violență în familie' && r.ZNDA7TESTCAZ15 === 'copil cu dizabilitate', r);
 } catch (e) {
   check('run', false, String(e));
 } finally {
