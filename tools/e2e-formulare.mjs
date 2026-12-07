@@ -143,7 +143,7 @@ try {
     ev.risks=[]; delete DB.caz('SCENEVAL00001').formulare; return {inainte, tortura, trafic, subTrafic, cuActiuni, datele, butoane, toast}; })()`);
   check('IE: no TFU questions until trafficking is checked (torture shows none)', r.inainte.join('|') === 'Situații identificate' && r.tortura.join('|') === 'Situații identificate', r);
   check('IE: trafficking shows the TFU questions in the situations section, with their labels', r.trafic.length === 54 && r.trafic[1].startsWith('Persoana care a exercitat') && r.trafic.includes('Aprecierea siguranței') && r.trafic[53] === 'Data revizuirii planului', r);
-  check('IE: trafficking keeps its sub-situations under the checkbox', r.subTrafic.join() === 'Situație 1|Situație 2', r);
+  check('IE: trafficking keeps its sub-situations (Test 1, Test 2) under the checkbox', r.subTrafic.join() === 'Test 1|Test 2', r);
   check('IE: "Acțiuni întreprinse" appears only on immediate intervention', !r.trafic.includes('Acțiuni întreprinse') && r.cuActiuni.includes('Acțiuni întreprinse') && r.cuActiuni.length === 55, r);
   check('IE: TFU safety plan has its two dates, as on DEV', r.datele === 2, r);
   check('Forms: each form has one button, Salvează', r.butoane.join('|') === 'Salvează' && r.toast, r);
