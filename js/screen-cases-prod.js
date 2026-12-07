@@ -245,6 +245,50 @@ var ScreenCasesProd = (function () {
       ]
     });
 
+    /* 3b — evaluare complexă cu formularele VM, VF și CD */
+    t.push({
+      id: 'ZNDA7TESTCAZ13', idnp: '0971622667012', beneficiar: 'Slav Constantin',
+      manager: 'u3', localitateASC: 'STAS Strășeni', etapa: 'ComplexEvaluation', status: 'Activ',
+      dataCreare: '2026-08-03', interventieCriza: false,
+      initiere: { data: '2026-08-03', ora: '09:10', tip: 'Autosesizare', comentarii: '' },
+      evalInit: { data: '2026-08-05', risks: ['Venituri Mici'], emd: [] },
+      evalComplexa: { data: '2026-08-12', comentarii: '',
+        risks: [ { den: 'Venituri Mici', confirmed: true, interventionMeasures: [] } ], emd: [] },
+      activitate: [
+        activ('creare', 'u3', '2026-08-03 09:10', 'Creare', [ { den: 'Data inițierii', nou: '03.08.2026' } ]),
+        activ('modificare', 'u3', '2026-08-12 10:00', 'Modificare',
+          [ { den: 'Etapa', vechi: 'Evaluare inițială', nou: 'Evaluare complexă' } ])
+      ]
+    });
+    t.push({
+      id: 'ZNDA7TESTCAZ14', idnp: '2004112233445', beneficiar: 'Grama Zinaida',
+      manager: 'u1', localitateASC: 'STAS Ialoveni', etapa: 'ComplexEvaluation', status: 'Activ',
+      dataCreare: '2026-08-03', interventieCriza: false,
+      initiere: { data: '2026-08-03', ora: '11:30', tip: 'Autosesizare', comentarii: '' },
+      evalInit: { data: '2026-08-05', risks: ['Violență în familie'], emd: [] },
+      evalComplexa: { data: '2026-08-12', comentarii: '',
+        risks: [ { den: 'Violență în familie', confirmed: true, interventionMeasures: [] } ], emd: [] },
+      activitate: [
+        activ('creare', 'u1', '2026-08-03 11:30', 'Creare', [ { den: 'Data inițierii', nou: '03.08.2026' } ]),
+        activ('modificare', 'u1', '2026-08-12 10:00', 'Modificare',
+          [ { den: 'Etapa', vechi: 'Evaluare inițială', nou: 'Evaluare complexă' } ])
+      ]
+    });
+    t.push({
+      id: 'ZNDA7TESTCAZ15', idnp: '2012558877665', beneficiar: 'Postolachi Daniela',
+      manager: 'u3', localitateASC: 'ASC Râșcani', etapa: 'ComplexEvaluation', status: 'Activ',
+      dataCreare: '2026-08-03', interventieCriza: false,
+      initiere: { data: '2026-08-03', ora: '14:45', tip: 'Autosesizare', comentarii: '' },
+      evalInit: { data: '2026-08-05', risks: ['Copil cu dizabilități'], emd: [] },
+      evalComplexa: { data: '2026-08-12', comentarii: '',
+        risks: [ { den: 'Copil cu dizabilități', confirmed: true, interventionMeasures: [] } ], emd: [] },
+      activitate: [
+        activ('creare', 'u3', '2026-08-03 14:45', 'Creare', [ { den: 'Data inițierii', nou: '03.08.2026' } ]),
+        activ('modificare', 'u3', '2026-08-12 10:00', 'Modificare',
+          [ { den: 'Etapa', vechi: 'Evaluare inițială', nou: 'Evaluare complexă' } ])
+      ]
+    });
+
     /* 4 — elaborare PIA, măsuri de tipuri diferite */
     t.push({
       id: 'ZNDA7TESTCAZ4', idnp: '2012558877665', beneficiar: 'Postolachi Daniela',
