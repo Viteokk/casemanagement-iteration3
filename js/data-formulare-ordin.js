@@ -2922,12 +2922,12 @@ DB.formulareOrdin = [
       "options": [
        {
         "id": "q2_o1",
-        "text": "Situație 1",
+        "text": "Test 1",
         "score": 0
        },
        {
         "id": "q2_o2",
-        "text": "Situație 2",
+        "text": "Test 2",
         "score": 0
        }
       ],

@@ -107,7 +107,7 @@ try {
     const subDupa=vi().querySelectorAll('.fbr__sub').length;
     ev.risks=[]; return {out, opt, titlu, sectiuni, sub0, subViol, subSub, subDupa}; })()`);
   check('IE: crime victim sub-situations are hidden until their situation is checked', r.sub0 === 0, r);
-  check('IE: checking "Victima violului" shows its 2 sub-situations under it', r.subViol.length === 1 && r.subViol[0] === 'Situație 1|Situație 2' && r.subSub === 'Victima violului', r);
+  check('IE: checking "Victima violului" shows its 2 sub-situations (Test 1, Test 2) under it', r.subViol.length === 1 && r.subViol[0] === 'Test 1|Test 2' && r.subSub === 'Victima violului', r);
   check('IE: unchecking it hides the sub-situations again', r.subDupa === 0, r);
   check('IE: low income, disability, child with disability, disadvantaged child each show their situations',
     r.out['Venituri Mici'] === 'risc-vm' && r.out['Dizabilitate și etate'] === 'risc-de' &&
