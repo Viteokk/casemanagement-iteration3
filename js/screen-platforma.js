@@ -5,7 +5,7 @@ var ScreenPlatforma = (function () {
 
   var stLista = { q: '', roluri: [], stari: [], selectate: [], ascunse: [],
                   pagina: 1, marimePagina: 10, meniu: null };
-  var stDet = { tab: 'detalii', filtruModul: '', deLa: '', panaLa: '' };
+  var stDet = { tab: 'detalii', jurnal: 'actiuni', filtruModul: '', deLa: '', panaLa: '' };
 
   /* ------------------------------------------------------------------ listă
      Reproduce user-list din platformă: căutarea și filtrele „⊕ Roluri" /
@@ -22,11 +22,14 @@ var ScreenPlatforma = (function () {
     return el('span.es-status', [ el('i.es-status__dot.es-status__dot--' + (statut === 'Activ' ? 'on' : 'off')), statut ]);
   }
 
+  /* the platform administrator who acts on the user cards */
+  var ADMIN = 'p5';
+
   function comutaStatut(u) {
     var vechi = u.statut;
     u.statut = vechi === 'Activ' ? 'Blocat' : 'Activ';
     DBPlatforma.activitate.push({
-      id: 'a' + (DBPlatforma.activitate.length + 1), user: u.id, tip: 'modificare',
+      id: 'a' + (DBPlatforma.activitate.length + 1), user: ADMIN, tip: 'modificare',
       data: UI.acum(), modul: 'SYS', obiect: 'Utilizator ' + u.nume,
       descriere: u.statut === 'Blocat' ? 'A blocat contul' : vechi === 'Inactiv' ? 'A activat contul' : 'A deblocat contul',
       camp: 'Statut', vechi: vechi, nou: u.statut,
@@ -354,7 +357,7 @@ var ScreenPlatforma = (function () {
           onclick: function () {
             u.roluri.push({ modul: d.modul, rol: d.rol });
             DBPlatforma.activitate.push({
-              id: 'a' + (DBPlatforma.activitate.length + 1), user: u.id, tip: 'modificare',
+              id: 'a' + (DBPlatforma.activitate.length + 1), user: ADMIN, tip: 'modificare',
               data: UI.acum(), modul: 'SYS', obiect: 'Utilizator ' + u.nume,
               descriere: 'A atribuit rolul ' + d.rol + ' pe modulul ' + DBPlatforma.modul(d.modul).den,
               camp: 'Roluri', vechi: '—', nou: DBPlatforma.modul(d.modul).den + ': ' + d.rol,
@@ -419,7 +422,8 @@ var ScreenPlatforma = (function () {
   };
 
   function panouActivitate(u, rr) {
-    var toate = DBPlatforma.activitateaLui(u.id);
+    var asupra = stDet.jurnal === 'cont';
+    var toate = asupra ? DBPlatforma.modificariAsupra(u.id) : DBPlatforma.activitateaLui(u.id);
     var perioadaInvalida = stDet.deLa && stDet.panaLa && stDet.deLa > stDet.panaLa;
     var randuri = toate.filter(function (a) {
       var zi = String(a.data).slice(0, 10);
@@ -446,11 +450,21 @@ var ScreenPlatforma = (function () {
         : el('p.t-mute.t-sm.mt-0', toate.length
             ? 'Nicio acțiune pentru filtrele selectate.' : 'Nicio acțiune înregistrată.');
 
-    return el('div.card', el('div.card__body', [ filtre, lista ]));
+    function jurnalBtn(id, den) {
+      return el('button.tab' + (stDet.jurnal === id ? '.is-active' : ''),
+        { onclick: function () { stDet.jurnal = id; rr(); } }, den);
+    }
+    var comutator = el('div.tabs.tabs--sub', [
+      jurnalBtn('actiuni', 'Acțiunile utilizatorului'),
+      jurnalBtn('cont', 'Modificări asupra contului')
+    ]);
+
+    return el('div.card', el('div.card__body', [ comutator, filtre, lista ]));
   }
 
   function intrare(u, a) {
     var t = TIPURI[a.tip] || { den: a.tip };
+    var autor = a.user === u.id ? u : (DBPlatforma.user(a.user) || u);
 
     /* la modificări se arată perechea vechi → nou; la restul, contextul acțiunii */
     var campuri = a.camp
@@ -459,7 +473,7 @@ var ScreenPlatforma = (function () {
 
     return el('div.actitem', [
       el('div.actitem__head', [
-        el('b', u.nume),
+        el('b', autor.nume),
         el('span', ' ' + (a.esuat ? t.den + ' eșuată' : t.den))
       ]),
       el('div.actitem__time', UI.dataOra(a.data)),

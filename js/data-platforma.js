@@ -207,6 +207,12 @@ var DBPlatforma = (function () {
     return activitate.filter(function (a) { return a.user === id; })
       .sort(function (x, y) { return x.data < y.data ? 1 : -1; });
   }
+  /* changes made on the user's account by other users (the entry's object is the account) */
+  function modificariAsupra(id) {
+    var u = user(id);
+    return activitate.filter(function (a) { return u && a.obiect === 'Utilizator ' + u.nume; })
+      .sort(function (x, y) { return x.data < y.data ? 1 : -1; });
+  }
   function modul(cod) {
     for (var i = 0; i < module.length; i++) if (module[i].cod === cod) return module[i];
     return { cod: cod, den: cod, roluri: [] };
@@ -215,6 +221,6 @@ var DBPlatforma = (function () {
   return {
     module: module, permisiuniRol: permisiuniRol, organizatii: organizatii,
     utilizatori: utilizatori, activitate: activitate,
-    user: user, activitateaLui: activitateaLui, modul: modul
+    user: user, activitateaLui: activitateaLui, modificariAsupra: modificariAsupra, modul: modul
   };
 })();
