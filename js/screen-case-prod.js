@@ -608,15 +608,13 @@ var ScreenCaseProd = (function () {
      cazului — el devine primul membru — iar statutul ei se derivă din numărul
      de membri.
      ====================================================================== */
-  /* opt.registru: secțiunea doar arată membrii și, în antet, butonul care
-     deschide gospodăria în registru (la monitorizare). */
+  /* opt.registru: secțiunea doar arată membrii (la monitorizare). */
   function membriiGospodariei(c, rr, opt) {
     opt = opt || {};
     var ev = c.evalInit || (c.evalInit = { risks: [] });
     /* opt.editabil: la monitorizare, secțiunea se editează în formularul unei
        monitorizări noi, cu aceeași funcționalitate ca la evaluarea inițială. */
     var editabil = !!opt.editabil || (!opt.registru && DB.etapaKey(c) === 'InitialEvaluation');
-    var poateEditaRegistru = Household.poateModifica();
 
     function rrLoc() {
       var y = window.scrollY;
@@ -1241,14 +1239,6 @@ var ScreenCaseProd = (function () {
                 return [ { ico: 'pencil', text: 'Editare',
                   onclick: function () { ScreenHousehold.editeazaGospodaria(gLegata, rrLoc); } } ];
               })
-            : null,
-          /* Din caz nu se editează pe loc: editarea duce în registru, de
-             unde „Înapoi la caz" readuce utilizatorul aici. Rolul fără
-             drept în registru o poate doar consulta acolo. */
-          opt.registru
-            ? el('a.btn.btn--sm' + (poateEditaRegistru ? '.btn--primary' : ''),
-                { href: '#/gospodarie/' + gLegata.id + '?ret=' + c.id },
-                poateEditaRegistru ? [ Icons.el('pencil'), 'Editează în registru' ] : 'Vezi în registru')
             : null
         ])
       : null;
