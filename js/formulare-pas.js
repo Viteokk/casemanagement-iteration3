@@ -11,7 +11,8 @@
    c.formulare[idȘablon], și rămân acolo și când regula nu mai e îndeplinită.
 
    Un risc nou adăugat la Monitorizare (r.nou) aduce în pas formularul de Evaluare
-   complexă al riscului, cu răspunsurile lui proprii (c.formulare[idȘablon@pas]). */
+   complexă al riscului, cu răspunsurile lui proprii (c.formulare[idȘablon@pas]), și
+   scoate din pas formularul „Monitorizare și revizuire PIA” (Anexa 15). */
 
 var FormularePas = (function () {
   var el = UI.el;
@@ -64,6 +65,9 @@ var FormularePas = (function () {
     var riscNou = toate.filter(function (t) {
       return t.display.stage === 'ComplexEvaluation' && t.display.rule.type === 'risk' && regulaIndeplinita(c, t, pas);
     }).map(function (t) { return Object.assign({}, t, { pas: pas, cheieRasp: t.id + '@' + pas }); });
+    /* Cu un risc nou adăugat, rămân doar formularele riscurilor noi: formularul
+       „Monitorizare și revizuire PIA” (Anexa 15) nu mai apare. */
+    if (riscNou.length) return riscNou;
     return proprii.concat(riscNou);
   }
 

@@ -1,4 +1,4 @@
-// Headless e2e: a risk added in Complex Evaluation or Monitoring brings up its form; Annex 15 at Monitoring; none in PIA.
+// Headless e2e: a risk added in Complex Evaluation or Monitoring brings up its form; Annex 15 at Monitoring until a new risk is added; none in PIA.
 // Usage: node tools/e2e-risc-nou.mjs [baseUrl]   (server must be running)
 import { spawn } from 'node:child_process';
 import { mkdtempSync } from 'node:fs';
@@ -87,7 +87,7 @@ try {
   check('Annex 15: sections from the form document', r.titluri.join('|') === 'Monitorizare și revizuire PIA|Evaluarea progresului de implementare a măsurilor de intervenție planificate în PIA la data monitorizării|Vulnerabilități și măsuri de intervenție noi, stabilite în rezultatul monitorizării', r);
   check('Annex 15: questions (type, modality, conclusion, comment, crisis, next date)', r.faraSol.join('|') === 'Tipul de monitorizare|Modalitatea de monitorizare|Concluzie generală|Comentariu|Menționați dacă au fost sau nu intervenții de criză|Data propusă a următoarei monitorizări', r);
   check('Annex 15: "La solicitarea" text appears only when ticked', r.cuSol.length === r.faraSol.length + 1 && r.cuSol[1] === 'La solicitarea', r);
-  check('New monitoring: a new risk brings up its Complex Evaluation form', r.cuRisc.join() === 'anexa-15,ec-vm', r);
+  check('New monitoring: a new risk brings up its Complex Evaluation form and removes Annex 15', r.cuRisc.join() === 'ec-vm', r);
   check('New monitoring: Anulare drops the risks added in it', !r.riscAnulat && r.dupaAnulare.length === 0, r);
   check('New monitoring: each monitoring starts with an empty Annex 15', r.curat, r);
   check('New monitoring: Adaugă keeps the new risk', r.pastrat.join() === 'false' && r.dupaSalvare.length === 0, r);
