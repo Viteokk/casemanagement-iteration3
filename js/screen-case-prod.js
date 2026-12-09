@@ -1462,8 +1462,8 @@ var ScreenCaseProd = (function () {
     });
 
     if (st.monitorizareNoua) {
-      /* Formularele apar când se face monitorizarea: „Monitorizare și revizuire PIA” și,
-         pentru un risc nou, formularul lui de evaluare complexă. */
+      /* Formularele apar când se face monitorizarea: „Monitorizare și revizuire PIA” sau,
+         după adăugarea unui risc nou, doar formularul lui de evaluare complexă. */
       box.appendChild(el('button.btn.mt-12.mb-16', { onclick: function () { adaugaVulnerabilitate(mon, rr, 'PiaExecution'); } },
         '⊕ Adaugă vulnerabilitate'));
       var formulareMon = FormularePas.sectiune(c, 'PiaExecution', rr);
