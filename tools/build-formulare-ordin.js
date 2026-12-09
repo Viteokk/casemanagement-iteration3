@@ -33,7 +33,9 @@ const RISC_NOM = {
   'Violență în familie': 'Violență în familie', 'Copil cu dizabilități': 'Copil cu dizabilități',
   'Copil în situație de risc': 'Copil în situație de risc', 'Venituri mici': 'Venituri Mici',
   'Refugiați': 'Refugiat', 'Dizabilitate și etate': 'Dizabilitate și etate',
-  'Dizabilitate și/sau etate': 'Dizabilitate și etate', 'Copii în situație de risc': 'Copil în situație de risc'
+  'Dizabilitate și/sau etate': 'Dizabilitate și etate', 'Copii în situație de risc': 'Copil în situație de risc',
+  'Refugiat': 'Refugiat', 'Copil în situație defavorizată': 'Copil în situație defavorizată',
+  'Victimă a infracțiunii': 'Victima infracțiunilor'
 };
 
 function complexForm(anexa, risc, from, to) {
@@ -587,13 +589,48 @@ function ecForm(d) {
   q(sec('Recomandări de măsuri de intervenție propuse pentru PIA'), 'Alegere multipla', 'Se propune', EC_ROWS);
   const alte = sec('Alte riscuri de vulnerabilitate');
   const da = q(alte, 'Da/Nu', 'Au fost identificate și alte riscuri de vulnerabilități (persoane în situație) de vulnerabilitate în cadrul evaluării complexe?', DA_NU);
-  q(alte, 'Alegere multipla', 'Bifați vulnerabilitatea corespunzătoare', d.alte, { conditional: true, dependsOn: da.id, dependsValue: 'Da' });
+  /* Ticking a vulnerability adds it to the risks of the step the form is filled in, so its form appears
+     (effect addRisk). "Copil în dificultate" has no matching risk in the nomenclature, so it adds nothing. */
+  const bif = q(alte, 'Alegere multipla', 'Bifați vulnerabilitatea corespunzătoare', d.alte,
+    { conditional: true, dependsOn: da.id, dependsValue: 'Da', effect: 'addRisk' });
+  bif.options.forEach(o => { o.risc = RISC_NOM[o.text] || null; });
   const c = sec('Concluziile managerului de caz și ale membrilor EMD');
   q(c, 'Alegere unica', 'Managementul de caz a fost inițiat pentru vulnerabilitatea ”' + d.vuln + '” care s-a:', ['Confirmat', 'Infirmat']);
   q(c, 'Text deschis', 'Comentarii');
   q(c, 'Text deschis', d.opinion);
   return { id: d.id, name: d.name, domain: '', status: 'Activ',
     display: { stage: 'ComplexEvaluation', rule: { type: 'risk', any: d.risc } }, document: 'EC', sections };
+}
+
+/* ---------------- Annex 15: Monitoring and revision of the PIA ----------------
+   "Formular 15 Monitorizare și reviz (MODIFICAT).docx". Filled in when a monitoring is done
+   (Acțiuni → Monitorizare și revizuire). Not in the form: the header (no., date, beneficiary: from
+   the case), the progress table of the PIA measures (the measure cards of the step: status, dates,
+   executor, comments), the new vulnerabilities and measures (added on the step: "Adaugă
+   vulnerabilitate" brings up the Complex Evaluation form of the risk), the signatures and the EMD. */
+function anexa15() {
+  let nq = 0, ns = 0;
+  const sections = [];
+  const sec = title => { const s = { id: 's' + (++ns), title, questions: [] }; sections.push(s); return s; };
+  const q = (s, type, text, options, extra) => {
+    const id = 'q' + (++nq);
+    const n = Object.assign({ id, text, type, required: false, options: optiuni(options || [], id),
+      conditional: false, dependsOn: null, dependsValue: null, tooltip: '' }, extra || {});
+    s.questions.push(n); return n;
+  };
+  const d = sec('Monitorizare și revizuire PIA');
+  const tip = q(d, 'Alegere multipla', 'Tipul de monitorizare', ['Planificată', 'Neplanificată', 'Anunțată', 'Inopinată', 'La solicitarea']);
+  q(d, 'Text deschis', 'La solicitarea', [], { conditional: true, dependsOn: tip.id, dependsValue: 'La solicitarea' });
+  q(d, 'Alegere multipla', 'Modalitatea de monitorizare', ['La domiciliu', 'În persoană (nu la domiciliu)',
+    'Prin mijloace de comunicare', 'Comunicare cu profesioniști / autorități']);
+  q(sec('Evaluarea progresului de implementare a măsurilor de intervenție planificate în PIA la data monitorizării'),
+    'Text deschis', 'Concluzie generală');
+  const f = sec('Vulnerabilități și măsuri de intervenție noi, stabilite în rezultatul monitorizării');
+  q(f, 'Text deschis', 'Comentariu');
+  q(f, 'Text deschis', 'Menționați dacă au fost sau nu intervenții de criză');
+  q(f, 'Data', 'Data propusă a următoarei monitorizări');
+  return { id: 'anexa-15', anexa: 15, name: 'Monitorizare și revizuire PIA', domain: '', status: 'Activ',
+    display: { stage: 'PiaExecution', rule: { type: 'always' } }, document: null, sections };
 }
 
 /* Only the Initial Evaluation forms built in the DEV form builder (one per risk); the forms of
@@ -605,7 +642,7 @@ const all = [formVF, formVM, formDE, formCD, formCDef, formRef, formVI].map(t =>
   const src = t.content.sections.flatMap(x => x.questions).filter(q => q.tooltip);
   src.forEach(q => { const n = fb.sections.flatMap(x => x.questions).find(m => m.text === q.text.ro); if (n) n.tooltip = q.tooltip; });
   return fb;
-}).concat(EC_DOCS.map(ecForm));
+}).concat(EC_DOCS.map(ecForm), [anexa15()]);
 const header = `/* Formularele din Ordinul MC & MCS (ver. 15, pilot), ca șabloane esocial-formbuilder
    (name / sections / questions cu tipurile constructorului). Generat din textul Ordinului
    de tools/build-formulare-ordin.js — nu edita manual. La Evaluarea inițială e câte un

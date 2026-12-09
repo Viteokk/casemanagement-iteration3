@@ -8,7 +8,10 @@
    Fiecare șablon spune în ce pas apare (display.stage) și când (display.rule): un risc
    de vulnerabilitate selectat, o măsură din PIA sau mereu. Secțiunea apare doar dacă
    pasul are cel puțin un formular aplicabil. Răspunsurile stau pe caz, în
-   c.formulare[idȘablon], și rămân acolo și când regula nu mai e îndeplinită. */
+   c.formulare[idȘablon], și rămân acolo și când regula nu mai e îndeplinită.
+
+   Un risc nou adăugat la Monitorizare (r.nou) aduce în pas formularul de Evaluare
+   complexă al riscului, cu răspunsurile lui proprii (c.formulare[idȘablon@pas]). */
 
 var FormularePas = (function () {
   var el = UI.el;
@@ -22,8 +25,12 @@ var FormularePas = (function () {
         .filter(function (r) { return r.confirmed !== false; })
         .map(function (r) { return r.den; });
     }
-    return [];
+    var o = pas === 'PiaExecution' ? c.monitorizare : null;
+    return ((o || {}).risks || []).filter(function (r) { return r.nou; })
+      .map(function (r) { return r.den; });
   }
+
+  var PASI_RISC_NOU = ['PiaExecution'];
 
   function masuriCaz(c) {
     var lista = [];
@@ -35,11 +42,11 @@ var FormularePas = (function () {
     return lista;
   }
 
-  function regulaIndeplinita(c, t) {
+  function regulaIndeplinita(c, t, pas) {
     var r = t.display.rule;
     if (r.type === 'always') return true;
     if (r.type === 'risk') {
-      var riscuri = riscuriPas(c, t.display.stage);
+      var riscuri = riscuriPas(c, pas || t.display.stage);
       return r.any.some(function (x) { return riscuri.indexOf(x) !== -1; });
     }
     if (r.type === 'measure') {
@@ -49,23 +56,30 @@ var FormularePas = (function () {
   }
 
   function aplicabile(c, pas) {
-    return (DB.formulareOrdin || []).filter(function (t) {
+    var toate = DB.formulareOrdin || [];
+    var proprii = toate.filter(function (t) {
       return t.display.stage === pas && regulaIndeplinita(c, t);
     });
+    if (PASI_RISC_NOU.indexOf(pas) === -1) return proprii;
+    var riscNou = toate.filter(function (t) {
+      return t.display.stage === 'ComplexEvaluation' && t.display.rule.type === 'risk' && regulaIndeplinita(c, t, pas);
+    }).map(function (t) { return Object.assign({}, t, { pas: pas, cheieRasp: t.id + '@' + pas }); });
+    return proprii.concat(riscNou);
   }
 
   /* Cheia folosită de pași ca să știe dacă o schimbare (ex. riscurile) modifică lista. */
-  function cheie(c, pas) { return aplicabile(c, pas).map(function (t) { return t.id; }).join('|'); }
+  function cheie(c, pas) { return aplicabile(c, pas).map(cheieRasp).join('|'); }
+  function cheieRasp(t) { return t.cheieRasp || t.id; }
 
   /* ------------------------------------------------------------ răspunsuri */
   function raspunsuri(c, t) {
     c.formulare = c.formulare || {};
-    var d = c.formulare[t.id] || (c.formulare[t.id] = { raspunsuri: {} });
+    var d = c.formulare[cheieRasp(t)] || (c.formulare[cheieRasp(t)] = { raspunsuri: {} });
     return d.raspunsuri;
   }
 
   function areRaspunsuri(c, t) {
-    var R = ((c.formulare || {})[t.id] || {}).raspunsuri || {};
+    var R = ((c.formulare || {})[cheieRasp(t)] || {}).raspunsuri || {};
     return Object.keys(R).some(function (k) {
       return Array.isArray(R[k]) ? R[k].length > 0 : R[k] !== undefined && R[k] !== '';
     });
@@ -114,7 +128,7 @@ var FormularePas = (function () {
   }
 
   function rand(c, t, rr) {
-    var id = c.id + ':' + t.id;
+    var id = c.id + ':' + cheieRasp(t);
     var esteDeschis = !!deschis[id];
     var are = areRaspunsuri(c, t);
     var R = raspunsuri(c, t);
@@ -199,7 +213,7 @@ var FormularePas = (function () {
           el('input', { type: 'checkbox', checked: alese.indexOf(o.text) !== -1, onchange: function () {
             var i = alese.indexOf(o.text);
             if (i === -1) alese.push(o.text); else alese.splice(i, 1);
-            if (q.effect === 'addRisk' && i === -1 && o.risc) adaugaRisc(c, o.risc);
+            if (q.effect === 'addRisk' && i === -1 && o.risc) adaugaRisc(c, o.risc, t.pas || t.display.stage);
             rr();
           } }),
           el('span', o.text)
@@ -220,15 +234,26 @@ var FormularePas = (function () {
       value: R[q.id] || '', oninput: function (e) { R[q.id] = e.target.value; } });
   }
 
-  /* Un risc bifat ca „identificat” într-o evaluare complexă intră în lista
-     vulnerabilităților evaluării complexe, deci îi apare formularul. */
-  function adaugaRisc(c, den) {
-    var ev = c.evalComplexa || (c.evalComplexa = { risks: [], emd: [] });
-    ev.risks = ev.risks || [];
-    if (ev.risks.some(function (r) { return r.den === den; })) return;
-    ev.risks.push({ den: den, confirmed: true, interventionMeasures: [] });
+  /* Un risc bifat ca „identificat” intră în vulnerabilitățile pasului în care se
+     completează formularul (evaluare complexă sau monitorizare), deci îi apare formularul. */
+  function adaugaRisc(c, den, pas) {
+    var o = pas === 'PiaExecution' ? (c.monitorizare || (c.monitorizare = { versiuni: [], risks: [] }))
+      : (c.evalComplexa || (c.evalComplexa = { risks: [], emd: [] }));
+    o.risks = o.risks || [];
+    if (o.risks.some(function (r) { return r.den === den; })) return;
+    o.risks.push(riscNou(den, pas));
     UI.toast('Vulnerabilitate adăugată', den, 'ok');
   }
 
-  return { sectiune: sectiune, cheie: cheie, aplicabile: aplicabile };
+  /* Riscul adăugat într-un pas. La monitorizare e „nou” (îi aduce formularul de evaluare
+     complexă) și rămâne „în lucru” până se adaugă monitorizarea. */
+  function riscNou(den, pas) {
+    var r = { den: den, interventionMeasures: [] };
+    if (pas === 'ComplexEvaluation') r.confirmed = true;
+    if (PASI_RISC_NOU.indexOf(pas) !== -1) r.nou = true;
+    if (pas === 'PiaExecution') r.inLucru = true;
+    return r;
+  }
+
+  return { sectiune: sectiune, cheie: cheie, aplicabile: aplicabile, riscNou: riscNou };
 })();

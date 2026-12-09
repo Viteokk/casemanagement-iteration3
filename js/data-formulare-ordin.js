@@ -4620,38 +4620,45 @@ DB.formulareOrdin = [
        {
         "id": "q27_o1",
         "text": "Dizabilitate și/sau etate",
-        "score": 0
+        "score": 0,
+        "risc": "Dizabilitate și etate"
        },
        {
         "id": "q27_o2",
         "text": "Violență în familie",
-        "score": 0
+        "score": 0,
+        "risc": "Violență în familie"
        },
        {
         "id": "q27_o3",
         "text": "Copil în dificultate",
-        "score": 0
+        "score": 0,
+        "risc": null
        },
        {
         "id": "q27_o4",
         "text": "Copil în situație de risc",
-        "score": 0
+        "score": 0,
+        "risc": "Copil în situație de risc"
        },
        {
         "id": "q27_o5",
         "text": "Venituri mici",
-        "score": 0
+        "score": 0,
+        "risc": "Venituri Mici"
        },
        {
         "id": "q27_o6",
         "text": "Refugiați",
-        "score": 0
+        "score": 0,
+        "risc": "Refugiat"
        }
       ],
       "conditional": true,
       "dependsOn": "q26",
       "dependsValue": "Da",
-      "tooltip": ""
+      "tooltip": "",
+      "effect": "addRisk"
      }
     ]
    },
@@ -5614,43 +5621,51 @@ DB.formulareOrdin = [
        {
         "id": "q36_o1",
         "text": "Venituri mici",
-        "score": 0
+        "score": 0,
+        "risc": "Venituri Mici"
        },
        {
         "id": "q36_o2",
         "text": "Violență în familie",
-        "score": 0
+        "score": 0,
+        "risc": "Violență în familie"
        },
        {
         "id": "q36_o3",
         "text": "Copii în situație de risc",
-        "score": 0
+        "score": 0,
+        "risc": "Copil în situație de risc"
        },
        {
         "id": "q36_o4",
         "text": "Copil cu dizabilități",
-        "score": 0
+        "score": 0,
+        "risc": "Copil cu dizabilități"
        },
        {
         "id": "q36_o5",
         "text": "Copil în situație defavorizată",
-        "score": 0
+        "score": 0,
+        "risc": "Copil în situație defavorizată"
        },
        {
         "id": "q36_o6",
         "text": "Dizabilitate și/sau etate",
-        "score": 0
+        "score": 0,
+        "risc": "Dizabilitate și etate"
        },
        {
         "id": "q36_o7",
         "text": "Refugiat",
-        "score": 0
+        "score": 0,
+        "risc": "Refugiat"
        }
       ],
       "conditional": true,
       "dependsOn": "q35",
       "dependsValue": "Da",
-      "tooltip": ""
+      "tooltip": "",
+      "effect": "addRisk"
      }
     ]
    },
@@ -6703,38 +6718,45 @@ DB.formulareOrdin = [
        {
         "id": "q39_o1",
         "text": "Violență în familie",
-        "score": 0
+        "score": 0,
+        "risc": "Violență în familie"
        },
        {
         "id": "q39_o2",
         "text": "Copil cu dizabilități",
-        "score": 0
+        "score": 0,
+        "risc": "Copil cu dizabilități"
        },
        {
         "id": "q39_o3",
         "text": "Copil în dificultate",
-        "score": 0
+        "score": 0,
+        "risc": null
        },
        {
         "id": "q39_o4",
         "text": "Copil în situație de risc",
-        "score": 0
+        "score": 0,
+        "risc": "Copil în situație de risc"
        },
        {
         "id": "q39_o5",
         "text": "Venituri mici",
-        "score": 0
+        "score": 0,
+        "risc": "Venituri Mici"
        },
        {
         "id": "q39_o6",
         "text": "Refugiați",
-        "score": 0
+        "score": 0,
+        "risc": "Refugiat"
        }
       ],
       "conditional": true,
       "dependsOn": "q38",
       "dependsValue": "Da",
-      "tooltip": ""
+      "tooltip": "",
+      "effect": "addRisk"
      }
     ]
    },
@@ -7787,38 +7809,45 @@ DB.formulareOrdin = [
        {
         "id": "q39_o1",
         "text": "Dizabilitate și/sau etate",
-        "score": 0
+        "score": 0,
+        "risc": "Dizabilitate și etate"
        },
        {
         "id": "q39_o2",
         "text": "Copil cu dizabilități",
-        "score": 0
+        "score": 0,
+        "risc": "Copil cu dizabilități"
        },
        {
         "id": "q39_o3",
         "text": "Copil în dificultate",
-        "score": 0
+        "score": 0,
+        "risc": null
        },
        {
         "id": "q39_o4",
         "text": "Copil în situație de risc",
-        "score": 0
+        "score": 0,
+        "risc": "Copil în situație de risc"
        },
        {
         "id": "q39_o5",
         "text": "Venituri mici",
-        "score": 0
+        "score": 0,
+        "risc": "Venituri Mici"
        },
        {
         "id": "q39_o6",
         "text": "Refugiați",
-        "score": 0
+        "score": 0,
+        "risc": "Refugiat"
        }
       ],
       "conditional": true,
       "dependsOn": "q38",
       "dependsValue": "Da",
-      "tooltip": ""
+      "tooltip": "",
+      "effect": "addRisk"
      }
     ]
    },
@@ -8463,43 +8492,51 @@ DB.formulareOrdin = [
        {
         "id": "q23_o1",
         "text": "Violență în familie",
-        "score": 0
+        "score": 0,
+        "risc": "Violență în familie"
        },
        {
         "id": "q23_o2",
         "text": "Victimă a infracțiunii",
-        "score": 0
+        "score": 0,
+        "risc": "Victima infracțiunilor"
        },
        {
         "id": "q23_o3",
         "text": "Copil cu dizabilități",
-        "score": 0
+        "score": 0,
+        "risc": "Copil cu dizabilități"
        },
        {
         "id": "q23_o4",
         "text": "Copil în dificultate",
-        "score": 0
+        "score": 0,
+        "risc": null
        },
        {
         "id": "q23_o5",
         "text": "Copil în situație de risc",
-        "score": 0
+        "score": 0,
+        "risc": "Copil în situație de risc"
        },
        {
         "id": "q23_o6",
         "text": "Dizabilitate și etate",
-        "score": 0
+        "score": 0,
+        "risc": "Dizabilitate și etate"
        },
        {
         "id": "q23_o7",
         "text": "Refugiați",
-        "score": 0
+        "score": 0,
+        "risc": "Refugiat"
        }
       ],
       "conditional": true,
       "dependsOn": "q22",
       "dependsValue": "Da",
-      "tooltip": ""
+      "tooltip": "",
+      "effect": "addRisk"
      }
     ]
    },
@@ -8544,6 +8581,164 @@ DB.formulareOrdin = [
       "id": "q26",
       "text": "Opinia beneficiarului/ reprezentantului/ responsabilului legal",
       "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "anexa-15",
+  "anexa": 15,
+  "name": "Monitorizare și revizuire PIA",
+  "domain": "",
+  "status": "Activ",
+  "display": {
+   "stage": "PiaExecution",
+   "rule": {
+    "type": "always"
+   }
+  },
+  "document": null,
+  "sections": [
+   {
+    "id": "s1",
+    "title": "Monitorizare și revizuire PIA",
+    "questions": [
+     {
+      "id": "q1",
+      "text": "Tipul de monitorizare",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q1_o1",
+        "text": "Planificată",
+        "score": 0
+       },
+       {
+        "id": "q1_o2",
+        "text": "Neplanificată",
+        "score": 0
+       },
+       {
+        "id": "q1_o3",
+        "text": "Anunțată",
+        "score": 0
+       },
+       {
+        "id": "q1_o4",
+        "text": "Inopinată",
+        "score": 0
+       },
+       {
+        "id": "q1_o5",
+        "text": "La solicitarea",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q2",
+      "text": "La solicitarea",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": true,
+      "dependsOn": "q1",
+      "dependsValue": "La solicitarea",
+      "tooltip": ""
+     },
+     {
+      "id": "q3",
+      "text": "Modalitatea de monitorizare",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q3_o1",
+        "text": "La domiciliu",
+        "score": 0
+       },
+       {
+        "id": "q3_o2",
+        "text": "În persoană (nu la domiciliu)",
+        "score": 0
+       },
+       {
+        "id": "q3_o3",
+        "text": "Prin mijloace de comunicare",
+        "score": 0
+       },
+       {
+        "id": "q3_o4",
+        "text": "Comunicare cu profesioniști / autorități",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "Evaluarea progresului de implementare a măsurilor de intervenție planificate în PIA la data monitorizării",
+    "questions": [
+     {
+      "id": "q4",
+      "text": "Concluzie generală",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "title": "Vulnerabilități și măsuri de intervenție noi, stabilite în rezultatul monitorizării",
+    "questions": [
+     {
+      "id": "q5",
+      "text": "Comentariu",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q6",
+      "text": "Menționați dacă au fost sau nu intervenții de criză",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q7",
+      "text": "Data propusă a următoarei monitorizări",
+      "type": "Data",
       "required": false,
       "options": [],
       "conditional": false,

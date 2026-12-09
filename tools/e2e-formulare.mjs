@@ -157,9 +157,9 @@ try {
     DB.caz('7HQ2M4XKPVDNL').pia.risks[0].interventionMeasures.push({type:'Referire la alte servicii',locationName:'ANOFM',statut:'Nou'});
     tab('Monitorizare și revizuire PIA'); await w(300); const mon=list();
     return {ec, pia, mon, ids:DB.formulareOrdin.map(t=>t.id)}; })()`);
-  check('Forms: Initial Evaluation forms (6 from DEV + refugee) and 5 Complex Evaluation forms', r.ids.join() === 'risc-vf,risc-vm,risc-de,risc-cd,risc-cdef,risc-ref,risc-vi,ec-cd,ec-csd,ec-de,ec-vf,ec-vm', r);
+  check('Forms: Initial Evaluation forms (6 from DEV + refugee), 5 Complex Evaluation forms and Annex 15', r.ids.join() === 'risc-vf,risc-vm,risc-de,risc-cd,risc-cdef,risc-ref,risc-vi,ec-cd,ec-csd,ec-de,ec-vf,ec-vm,anexa-15', r);
   check('Complex Evaluation with low income shows only its form', r.ec.join() === 'ec-vm', r);
-  check('PIA and Monitoring show no forms', !r.pia.length && !r.mon.length, r);
+  check('PIA without a new risk and the Monitoring view show no forms', !r.pia.length && !r.mon.length, r);
 
   // Complex Evaluation: one form per risk, sections from the MMPS documents, placeholder rows Test 1/Test 2
   r = await evaluate(`(async()=>{${H}

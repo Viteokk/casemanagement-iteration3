@@ -1345,7 +1345,7 @@ var ScreenCaseProd = (function () {
       el('div.card__head', el('h2', 'Vulnerabilități')),
       el('div.card__body', [
         el('div', (ev.risks || []).map(function (r) { return cardVulnerabilitate(r, c, rr, false); })),
-        el('button.btn.mt-12', { onclick: function () { adaugaVulnerabilitate(ev, rr); } },
+        el('button.btn.mt-12', { onclick: function () { adaugaVulnerabilitate(ev, rr, 'ComplexEvaluation'); } },
           '⊕ Adaugă vulnerabilitate')
       ])
     ]));
@@ -1462,15 +1462,24 @@ var ScreenCaseProd = (function () {
     });
 
     if (st.monitorizareNoua) {
+      /* Formularele apar când se face monitorizarea: „Monitorizare și revizuire PIA” și,
+         pentru un risc nou, formularul lui de evaluare complexă. */
+      box.appendChild(el('button.btn.mt-12.mb-16', { onclick: function () { adaugaVulnerabilitate(mon, rr, 'PiaExecution'); } },
+        '⊕ Adaugă vulnerabilitate'));
+      var formulareMon = FormularePas.sectiune(c, 'PiaExecution', rr);
+      if (formulareMon) box.appendChild(formulareMon);
       box.appendChild(el('div.formactions', [
         el('button.btn', { onclick: function () {
-          /* renunțarea anulează și ce s-a schimbat în gospodărie în acest formular */
+          /* renunțarea anulează și ce s-a schimbat în gospodărie în acest formular,
+             inclusiv vulnerabilitățile adăugate în el */
           restaureazaGospodaria(c);
+          mon.risks = (mon.risks || []).filter(function (r) { return !r.inLucru; });
           st.monitorizareNoua = false; rr();
         } }, 'Anulare'),
         el('button.btn.btn--primary', { onclick: function () {
           if (!cereGospodaria(c, rr)) return;
           mon.versiuni = mon.versiuni || [];
+          (mon.risks || []).forEach(function (r) { delete r.inLucru; });
           var gMon = gospodariaCazului(c);
           mon.versiuni.push({ versiune: mon.versiuni.length, data: '2026-08-20', canal: 'Vizită la domiciliu',
             gospodarie: gMon ? { id: gMon.id, membri: (gMon.membri || []).length } : null });
@@ -1483,8 +1492,6 @@ var ScreenCaseProd = (function () {
         } }, 'Adaugă')
       ]));
     } else {
-      var formulareMon = FormularePas.sectiune(c, 'PiaExecution', rr);
-      if (formulareMon) box.appendChild(formulareMon);
       box.appendChild(subsolCriza(c, mon, rr));
       box.appendChild(subsolAcord(c));
       box.appendChild(el('div.formactions', [
@@ -1670,7 +1677,7 @@ var ScreenCaseProd = (function () {
 
   function adaugaMasura(r, rr) { alegeTipMasura(r, rr); }
 
-  function adaugaVulnerabilitate(ev, rr) {
+  function adaugaVulnerabilitate(ev, rr, pas) {
     var aleasa = '';
     var m = UI.modal({
       titlu: 'Adaugă vulnerabilitate',
@@ -1684,7 +1691,7 @@ var ScreenCaseProd = (function () {
         { text: 'Adaugă', tip: 'primary', onclick: function () {
             if (!aleasa) return;
             ev.risks = ev.risks || [];
-            ev.risks.push({ den: aleasa, confirmed: true, interventionMeasures: [] });
+            if (!ev.risks.some(function (r) { return r.den === aleasa; })) ev.risks.push(FormularePas.riscNou(aleasa, pas));
             m.close(); rr();
           } }
       ]
@@ -1974,6 +1981,8 @@ var ScreenCaseProd = (function () {
     if (key === 'reactiveaza') { reactiveazaCazul(c, rr); return; }
     if (key === 'monitorizare') {
       memoreazaGospodaria(c);
+      /* fiecare monitorizare are formularul ei „Monitorizare și revizuire PIA” */
+      if (c.formulare) delete c.formulare['anexa-15'];
       st.tab = 'PiaExecution'; st.monitorizareNoua = true; rr(); return;
     }
     if (key === 'inchide') { st.tab = 'Execution'; rr(); return; }
