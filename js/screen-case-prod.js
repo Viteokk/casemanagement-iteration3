@@ -1400,10 +1400,6 @@ var ScreenCaseProd = (function () {
       ]));
     });
 
-    /* Un risc nou la elaborarea PIA aduce formularul lui de evaluare complexă. */
-    box.appendChild(el('button.btn.mt-12.mb-16', { onclick: function () { adaugaVulnerabilitate(pia, rr, 'PiaPreparation'); } },
-      '⊕ Adaugă vulnerabilitate'));
-
     var formularePia = FormularePas.sectiune(c, 'PiaPreparation', rr);
     if (formularePia) box.appendChild(formularePia);
 

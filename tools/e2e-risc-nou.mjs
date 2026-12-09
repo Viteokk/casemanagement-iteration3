@@ -1,4 +1,4 @@
-// Headless e2e: a risk added in Complex Evaluation, PIA or Monitoring brings up its form; Annex 15 at Monitoring.
+// Headless e2e: a risk added in Complex Evaluation or Monitoring brings up its form; Annex 15 at Monitoring; none in PIA.
 // Usage: node tools/e2e-risc-nou.mjs [baseUrl]   (server must be running)
 import { spawn } from 'node:child_process';
 import { mkdtempSync } from 'node:fs';
@@ -59,17 +59,11 @@ try {
   check('EC: adding a risk on the step shows its form', r.inainte.join() === 'ec-vm' && r.dupaAdauga.join() === 'ec-cd,ec-vm', r);
   check('EC: ticking a vulnerability in a form adds the risk and shows its form', r.dupaBifa.join() === 'ec-cd,ec-vf,ec-vm' && r.riscuri.join() === 'Venituri Mici,Copil cu dizabilități,Violență în familie', r);
 
-  // PIA: a new risk brings up its Complex Evaluation form, with its own answers
+  // PIA: risks cannot be added there, so no forms
   r = await evaluate(`(async()=>{${H}
-    const c=DB.caz('7HQ2M4XKPVDNL'); location.hash='#/caz/7HQ2M4XKPVDNL'; await w(500); tab('Elaborare PIA'); await w(300);
-    const inainte=list(); await addRisk('Violență în familie'); const dupa=list();
-    const card=[...document.querySelectorAll('main h2')].some(h=>h.textContent==='Violență în familie');
-    await tickOther('ec-vf','Venituri mici'); const dupaBifa=list();
-    return {inainte, dupa, card, dupaBifa, chei:Object.keys(c.formulare||{}), pia:c.pia.risks.map(x=>x.den+(x.nou?'*':''))}; })()`);
-  check('PIA: no forms until a new risk is added', r.inainte.length === 0, r);
-  check('PIA: a new risk gets its card and its Complex Evaluation form', r.card && r.dupa.join() === 'ec-vf', r);
-  check('PIA: ticking a vulnerability in that form adds it to the PIA and shows its form', r.dupaBifa.join() === 'ec-vf,ec-vm' && r.pia.includes('Venituri Mici*'), r);
-  check('PIA: answers are kept apart from the Complex Evaluation step', r.chei.includes('ec-vf@PiaPreparation') && !r.chei.includes('ec-vf'), r);
+    location.hash='#/caz/7HQ2M4XKPVDNL'; await w(500); tab('Elaborare PIA'); await w(300);
+    return {forms:list(), buton:!!btn('Adaugă vulnerabilitate')}; })()`);
+  check('PIA: no "Adaugă vulnerabilitate" and no forms', !r.buton && r.forms.length === 0, r);
 
   // Monitoring: forms appear only when the monitoring is done (Acțiuni → Monitorizare și Revizuire)
   r = await evaluate(`(async()=>{${H}

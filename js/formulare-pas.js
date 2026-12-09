@@ -10,9 +10,8 @@
    pasul are cel puțin un formular aplicabil. Răspunsurile stau pe caz, în
    c.formulare[idȘablon], și rămân acolo și când regula nu mai e îndeplinită.
 
-   Un risc nou adăugat la Elaborare PIA sau la Monitorizare (r.nou) aduce în pasul
-   respectiv formularul de Evaluare complexă al riscului, cu răspunsurile lui proprii
-   (c.formulare[idȘablon@pas]). */
+   Un risc nou adăugat la Monitorizare (r.nou) aduce în pas formularul de Evaluare
+   complexă al riscului, cu răspunsurile lui proprii (c.formulare[idȘablon@pas]). */
 
 var FormularePas = (function () {
   var el = UI.el;
@@ -26,12 +25,12 @@ var FormularePas = (function () {
         .filter(function (r) { return r.confirmed !== false; })
         .map(function (r) { return r.den; });
     }
-    var o = pas === 'PiaPreparation' ? c.pia : pas === 'PiaExecution' ? c.monitorizare : null;
+    var o = pas === 'PiaExecution' ? c.monitorizare : null;
     return ((o || {}).risks || []).filter(function (r) { return r.nou; })
       .map(function (r) { return r.den; });
   }
 
-  var PASI_RISC_NOU = ['PiaPreparation', 'PiaExecution'];
+  var PASI_RISC_NOU = ['PiaExecution'];
 
   function masuriCaz(c) {
     var lista = [];
@@ -236,10 +235,9 @@ var FormularePas = (function () {
   }
 
   /* Un risc bifat ca „identificat” intră în vulnerabilitățile pasului în care se
-     completează formularul (evaluare complexă, PIA sau monitorizare), deci îi apare formularul. */
+     completează formularul (evaluare complexă sau monitorizare), deci îi apare formularul. */
   function adaugaRisc(c, den, pas) {
-    var o = pas === 'PiaPreparation' ? (c.pia || (c.pia = { risks: [] }))
-      : pas === 'PiaExecution' ? (c.monitorizare || (c.monitorizare = { versiuni: [], risks: [] }))
+    var o = pas === 'PiaExecution' ? (c.monitorizare || (c.monitorizare = { versiuni: [], risks: [] }))
       : (c.evalComplexa || (c.evalComplexa = { risks: [], emd: [] }));
     o.risks = o.risks || [];
     if (o.risks.some(function (r) { return r.den === den; })) return;
@@ -247,8 +245,8 @@ var FormularePas = (function () {
     UI.toast('Vulnerabilitate adăugată', den, 'ok');
   }
 
-  /* Riscul adăugat într-un pas. După evaluarea complexă e „nou”: îi aduce formularul de
-     evaluare complexă; la monitorizare rămâne „în lucru” până se adaugă monitorizarea. */
+  /* Riscul adăugat într-un pas. La monitorizare e „nou” (îi aduce formularul de evaluare
+     complexă) și rămâne „în lucru” până se adaugă monitorizarea. */
   function riscNou(den, pas) {
     var r = { den: den, interventionMeasures: [] };
     if (pas === 'ComplexEvaluation') r.confirmed = true;
