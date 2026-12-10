@@ -1981,8 +1981,11 @@ var ScreenCaseProd = (function () {
     if (key === 'reactiveaza') { reactiveazaCazul(c, rr); return; }
     if (key === 'monitorizare') {
       memoreazaGospodaria(c);
-      /* fiecare monitorizare are formularul ei „Monitorizare și revizuire PIA” */
-      if (c.formulare) delete c.formulare['anexa-15'];
+      /* fiecare monitorizare are formularele ei: „Monitorizare și revizuire PIA” și
+         evaluarea riscului */
+      if (c.formulare) (DB.formulareOrdin || []).forEach(function (t) {
+        if (t.display.stage === 'PiaExecution') delete c.formulare[t.id];
+      });
       st.tab = 'PiaExecution'; st.monitorizareNoua = true; rr(); return;
     }
     if (key === 'inchide') { st.tab = 'Execution'; rr(); return; }

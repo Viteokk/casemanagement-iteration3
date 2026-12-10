@@ -12,14 +12,19 @@
 
    Un risc nou adăugat la Monitorizare (r.nou) aduce în pas formularul de Evaluare
    complexă al riscului, cu răspunsurile lui proprii (c.formulare[idȘablon@pas]), și
-   scoate din pas formularul „Monitorizare și revizuire PIA” (Anexa 15). */
+   scoate din pas formularul „Monitorizare și revizuire PIA” (Anexa 15).
+
+   La fiecare monitorizare, dacă printre vulnerabilitățile cazului e „Violență în familie”
+   sau „Victima infracțiunilor”, apare și formularul de evaluare a riscului. */
 
 var FormularePas = (function () {
   var el = UI.el;
   var deschis = {};
 
   /* ------------------------------------------------------------ reguli de afișare */
-  function riscuriPas(c, pas) {
+  /* doarNoi: la monitorizare, doar riscurile adăugate în ea (pentru formularele de
+     evaluare complexă); altfel toate vulnerabilitățile monitorizării. */
+  function riscuriPas(c, pas, doarNoi) {
     if (pas === 'InitialEvaluation') return ((c.evalInit || {}).risks || []).slice();
     if (pas === 'ComplexEvaluation') {
       return ((c.evalComplexa || {}).risks || [])
@@ -27,7 +32,7 @@ var FormularePas = (function () {
         .map(function (r) { return r.den; });
     }
     var o = pas === 'PiaExecution' ? c.monitorizare : null;
-    return ((o || {}).risks || []).filter(function (r) { return r.nou; })
+    return ((o || {}).risks || []).filter(function (r) { return !doarNoi || r.nou; })
       .map(function (r) { return r.den; });
   }
 
@@ -47,7 +52,7 @@ var FormularePas = (function () {
     var r = t.display.rule;
     if (r.type === 'always') return true;
     if (r.type === 'risk') {
-      var riscuri = riscuriPas(c, pas || t.display.stage);
+      var riscuri = pas ? riscuriPas(c, pas, true) : riscuriPas(c, t.display.stage);
       return r.any.some(function (x) { return riscuri.indexOf(x) !== -1; });
     }
     if (r.type === 'measure') {
@@ -65,9 +70,9 @@ var FormularePas = (function () {
     var riscNou = toate.filter(function (t) {
       return t.display.stage === 'ComplexEvaluation' && t.display.rule.type === 'risk' && regulaIndeplinita(c, t, pas);
     }).map(function (t) { return Object.assign({}, t, { pas: pas, cheieRasp: t.id + '@' + pas }); });
-    /* Cu un risc nou adăugat, rămân doar formularele riscurilor noi: formularul
-       „Monitorizare și revizuire PIA” (Anexa 15) nu mai apare. */
-    if (riscNou.length) return riscNou;
+    /* Cu un risc nou adăugat, formularul „Monitorizare și revizuire PIA” (Anexa 15) nu mai
+       apare; evaluarea riscului (VF, victima infracțiunii) rămâne la fiecare monitorizare. */
+    if (riscNou.length) proprii = proprii.filter(function (t) { return t.display.rule.type === 'risk'; });
     return proprii.concat(riscNou);
   }
 

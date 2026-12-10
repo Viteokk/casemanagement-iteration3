@@ -8749,5 +8749,2618 @@ DB.formulareOrdin = [
     ]
    }
   ]
+ },
+ {
+  "id": "mon-risc-vf",
+  "anexa": null,
+  "name": "Evaluarea riscului pentru cazurile de violență în familie",
+  "domain": "",
+  "status": "Activ",
+  "display": {
+   "stage": "PiaExecution",
+   "rule": {
+    "type": "risk",
+    "any": [
+     "Violență în familie"
+    ]
+   }
+  },
+  "document": null,
+  "sections": [
+   {
+    "id": "s2",
+    "title": "I. Date administrative",
+    "questions": [
+     {
+      "id": "q2",
+      "text": "Ora",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q3",
+      "text": "Locul evaluării",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q4",
+      "text": "Evaluarea este sigură pentru victimă?",
+      "type": "Da/Nu",
+      "required": false,
+      "options": [
+       {
+        "id": "q4_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q4_o2",
+        "text": "Nu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q5",
+      "text": "Canal sigur de contact",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q6",
+      "text": "Poate fi lăsat mesaj?",
+      "type": "Da/Nu",
+      "required": false,
+      "options": [
+       {
+        "id": "q6_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q6_o2",
+        "text": "Nu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "title": "II. Date despre beneficiar(ă)/victimă",
+    "questions": [
+     {
+      "id": "q7",
+      "text": "Locuință sigură acum?",
+      "type": "Da/Nu",
+      "required": false,
+      "options": [
+       {
+        "id": "q7_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q7_o2",
+        "text": "Nu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q8",
+      "text": "Limba de comunicare",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q9",
+      "text": "Are nevoie de interpret / suport accesibil?",
+      "type": "Da/Nu",
+      "required": false,
+      "options": [
+       {
+        "id": "q9_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q9_o2",
+        "text": "Nu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s4",
+    "title": "III. Date despre agresor",
+    "questions": [
+     {
+      "id": "q10",
+      "text": "Agresor: nume, prenume",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q11",
+      "text": "Relația cu victima",
+      "type": "Alegere unica",
+      "required": true,
+      "options": [
+       {
+        "id": "q11_o1",
+        "text": "În condiția de conlocuire",
+        "score": 0
+       },
+       {
+        "id": "q11_o2",
+        "text": "În condiția de locuire separată",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q12",
+      "text": "Date cunoscute despre agresor (vârstă, ocupație, domiciliu, antecedente, consum alcool/droguri, acces la arme, probleme de sănătate mintală, alte informații relevante)",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q13",
+      "text": "Locuiește cu victima?",
+      "type": "Da/Nu",
+      "required": false,
+      "options": [
+       {
+        "id": "q13_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q13_o2",
+        "text": "Nu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q14",
+      "text": "Are acces la victimă/copii?",
+      "type": "Da/Nu",
+      "required": false,
+      "options": [
+       {
+        "id": "q14_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q14_o2",
+        "text": "Nu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s5",
+    "title": "IV. Tipurile de violență în familie identificate",
+    "questions": [
+     {
+      "id": "q15",
+      "text": "Tipurile de violență prezente",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q15_o1",
+        "text": "Fizică",
+        "score": 0
+       },
+       {
+        "id": "q15_o2",
+        "text": "Psihologică",
+        "score": 0
+       },
+       {
+        "id": "q15_o3",
+        "text": "Sexuală",
+        "score": 0
+       },
+       {
+        "id": "q15_o4",
+        "text": "Economică",
+        "score": 0
+       },
+       {
+        "id": "q15_o5",
+        "text": "Spirituală",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q16",
+      "text": "Mediul în care s-a produs violența",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q16_o1",
+        "text": "Mediu fizic",
+        "score": 0
+       },
+       {
+        "id": "q16_o2",
+        "text": "Mediu digital",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q17",
+      "text": "Descriere scurtă / sursă",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s6",
+    "title": "V.A. Întrebări care califică automat RISC ÎNALT",
+    "questions": [
+     {
+      "id": "q18",
+      "text": "Victima declară că se teme pentru viața sa sau pentru viața copiilor/persoanelor dependente.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q18_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q18_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q18_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q19",
+      "text": "Agresorul a amenințat victima, copiii sau alte persoane cu moartea ori cu vătămări grave.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q19_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q19_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q19_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q20",
+      "text": "Agresorul are acces la arme/ la obiecte care pot fi folosite pentru vătămare gravă.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q20_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q20_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q20_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q21",
+      "text": "A existat strangulare, sufocare sau blocarea respirației victimei.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q21_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q21_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q21_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q22",
+      "text": "Există violență sexuală, constrângere sexuală sau amenințare cu violență sexuală.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q22_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q22_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q22_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q23",
+      "text": "Violența a devenit mai frecventă, mai gravă sau mai imprevizibilă.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q23_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q23_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q23_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q24",
+      "text": "Agresorul urmărește, hărțuiește sau contactează insistent victima, prin telefon, mesaje, aplicații sau rețele sociale.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q24_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q24_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q24_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q25",
+      "text": "Agresorul a încălcat ordinul de restricție, ordonanța de protecție sau alte măsuri impuse.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q25_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q25_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q25_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q26",
+      "text": "Victima s-a separat recent, încearcă să se separe sau agresorul amenință cu consecințe dacă pleacă.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q26_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q26_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q26_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q27",
+      "text": "Agresorul locuiește cu victima și victima nu are posibilitatea reală de a sta în siguranță.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q27_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q27_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q27_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q28",
+      "text": "Agresorul are acces direct și necontrolat la victimă sau copii, iar victima nu poate evita contactul.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q28_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q28_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q28_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q29",
+      "text": "Există abuz asupra copilului sau risc imediat pentru copil/persoană dependentă.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q29_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q29_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q29_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q30",
+      "text": "Agresorul controlează sever deplasările, telefonul, actele, banii, munca, studiile sau contactele victimei, astfel încât victima nu poate cere ajutor în siguranță.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q30_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q30_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q30_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q31",
+      "text": "Există risc ca agresorul să localizeze victima prin telefon, aplicații, GPS, conturi online, rude sau alte persoane.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q31_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q31_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q31_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q32",
+      "text": "Agresorul amenință că va publica imagini, conversații, date personale sau alte informații intime/private pentru a controla sau forța victima.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q32_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q32_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q32_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q33",
+      "text": "Managerul de caz apreciază, pe baza informațiilor disponibile, că siguranța victimei sau a copiilor/persoanelor dependente este grav afectată.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q33_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q33_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q33_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s7",
+    "title": "V.B. Indicatori pentru RISC MEDIU",
+    "questions": [
+     {
+      "id": "q34",
+      "text": "1. Indicator / întrebare de evaluare",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q34_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q34_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q34_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q35",
+      "text": "Au existat episoade repetate de violență fizică, verbală, psihologică, economică sau sexuală, fără vătămări grave?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q35_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q35_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q35_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q36",
+      "text": "Violența s-a repetat în ultimele luni, dar fără amenințări cu moartea/vătămări grave?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q36_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q36_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q36_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q37",
+      "text": "Victima declară că îi este frică de agresor, dar nu spune că se teme că va fi omorâtă/rănită grav?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q37_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q37_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q37_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q38",
+      "text": "Agresorul controlează deplasările victimei, comunicarea, banii, actele, telefonul sau deciziile personale?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q38_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q38_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q38_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q39",
+      "text": "Agresorul verifică telefonul, mesajele, rețelele sociale sau contactează insistent victima, fără pericol imediat identificat?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q39_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q39_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q39_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q40",
+      "text": "Agresorul izolează victima de familie, prieteni, vecini sau servicii de suport?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q40_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q40_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q40_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q41",
+      "text": "Agresorul manifestă gelozie excesivă, posesivitate sau suspiciuni repetate?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q41_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q41_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q41_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q42",
+      "text": "Au existat conflicte care au degenerat în împingere, lovire, intimidare sau distrugere de bunuri, fără vătămări grave?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q42_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q42_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q42_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q43",
+      "text": "Agresorul a distrus obiecte, acte, telefon, haine, mobilier sau alte bunuri ale victimei?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q43_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q43_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q43_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q44",
+      "text": "Agresorul amenință victima cu evacuarea din locuință, retragerea banilor, luarea copiilor sau alte forme de presiune, fără amenințări directe de vătămare gravă?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q44_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q44_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q44_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q45",
+      "text": "Agresorul folosește copiii pentru presiune, șantaj, control/transmiterea mesajelor către victimă?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q45_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q45_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q45_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q46",
+      "text": "Copiii au fost martori la violență, certuri grave, intimidare sau control?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q46_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q46_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q46_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q47",
+      "text": "Victima depinde de agresor financiar, locativ, administrativ sau în îngrijirea copiilor?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q47_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q47_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q47_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q48",
+      "text": "Victima are sprijin limitat din partea familiei, prietenilor sau comunității?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q48_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q48_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q48_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q49",
+      "text": "Victima a mai cerut ajutor pentru conflicte similare, dar fără episoade anterioare grave de tip amenințări cu moartea, arme, strangulare/sufocare sau vătămări grave?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q49_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q49_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q49_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q50",
+      "text": "Agresorul consumă alcool sau alte substanțe, iar consumul este asociat cu certuri, intimidare sau agresivitate?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q50_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q50_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q50_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q51",
+      "text": "Agresorul are comportament impulsiv, posesiv sau imprevizibil, dar nu au fost identificate acțiuni de pericol grav imediat?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q51_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q51_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q51_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q52",
+      "text": "Victima consideră că situația se poate agrava dacă cere ajutor, depune plângere sau se separă?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q52_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q52_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q52_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q53",
+      "text": "Au fost încălcate promisiuni, înțelegeri sau recomandări anterioare de a opri comportamentul violent?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q53_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q53_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q53_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q54",
+      "text": "Victima are nevoie de plan de siguranță, consiliere, sprijin juridic, psihologic, locativ sau economic pentru a preveni agravarea cazului?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q54_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q54_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q54_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q55",
+      "text": "Managerul de caz apreciază că situația poate escalada dacă nu se intervine.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q55_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q55_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q55_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s8",
+    "title": "V.C. Condiții pentru RISC SCĂZUT",
+    "questions": [
+     {
+      "id": "q56",
+      "text": "Incidentul relatat este izolat și nu au fost raportate episoade repetate de violență?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q56_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q56_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q56_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q57",
+      "text": "Au existat amenințări cu moartea, cu vătămări grave sau cu răzbunarea?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q57_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q57_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q57_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q58",
+      "text": "Au existat loviri, strangulare/sufocare, folosirea armelor sau a obiectelor periculoase?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q58_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q58_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q58_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q59",
+      "text": "Victima nu a avut nevoie de îngrijiri medicale din cauza incidentului",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q59_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q59_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q59_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q60",
+      "text": "Victima nu declară că se teme pentru viața sau integritatea sa fizică?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q60_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q60_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q60_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q61",
+      "text": "Victima spune că se simte în general în siguranță acasă sau în locul în care se află?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q61_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q61_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q61_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q62",
+      "text": "Agresorul nu controlează deplasările, telefonul, banii, actele, relațiile/deciziile victimei?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q62_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q62_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q62_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q63",
+      "text": "Există urmărire, supraveghere, hărțuire sau contactare insistentă împotriva voinței victimei?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q63_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q63_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q63_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q64",
+      "text": "Există izolare a victimei de familie, prieteni, vecini sau servicii de suport?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q64_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q64_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q64_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q65",
+      "text": "Există presiuni asupra victimei prin copii, bani, locuință, acte sau statut juridic?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q65_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q65_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q65_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q66",
+      "text": "Copiii au fost implicați direct și nu au fost expuși unui pericol imediat?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q66_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q66_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q66_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q67",
+      "text": "Au existat intervenții repetate ale poliției, asistenței sociale, medicului, rudelor sau vecinilor pentru situații similare?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q67_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q67_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q67_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q68",
+      "text": "Există ordonanță de protecție încălcată sau alte măsuri de protecție nerespectate?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q68_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q68_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q68_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q69",
+      "text": "Există semne că situația s-a agravat recent ca frecvență, intensitate sau severitate?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q69_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q69_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q69_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q70",
+      "text": "Agresorul are comportament imprevizibil, amenințător, posesiv/extrem de gelos?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q70_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q70_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q70_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q71",
+      "text": "Consumul de alcool/alte substanțe este asociat cu agresivitate, amenințări/violență?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q71_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q71_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q71_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q72",
+      "text": "Victima are acces la telefon, acte, bani, locuință și persoane de sprijin?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q72_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q72_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q72_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q73",
+      "text": "Victima poate cere ajutor fără teamă că situația se va agrava imediat?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q73_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q73_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q73_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q74",
+      "text": "Victima are o rețea minimă de sprijin: rude, prieteni, vecini, colegi/servicii sociale?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q74_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q74_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q74_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q75",
+      "text": "Managerul de caz identifică semne de risc mediu sau înalt după discuția cu victima și verificarea informațiilor disponibile?",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q75_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q75_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q75_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s9",
+    "title": "VI. Factori care pot crește prioritatea intervenției",
+    "questions": [
+     {
+      "id": "q76",
+      "text": "Victima este însărcinată sau a născut recent",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q76_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q76_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q76_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q77",
+      "text": "Victima are copii mici sau persoane dependente în îngrijire.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q77_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q77_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q77_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q78",
+      "text": "Victima este în etate și se confruntă cu anumite dificultăți din cauza vîrstei",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q78_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q78_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q78_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q79",
+      "text": "Victima are dizabilitate fizică, intelectuală, psihosocială sau senzorială.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q79_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q79_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q79_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q80",
+      "text": "Victima are probleme serioase de sănătate fizică/mintală care necesită sprijin.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q80_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q80_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q80_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q81",
+      "text": "Victima este refugiată, migrantă, fără acte, fără locuință sau dependentă de agresor pentru statut/resurse.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q81_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q81_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q81_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q82",
+      "text": "Victima se confruntă cu discriminare, bariere culturale, lingvistice, etnice, sociale sau administrative.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q82_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q82_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q82_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q83",
+      "text": "Victima este izolată social sau economic și nu are acces la resurse proprii.",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q83_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q83_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q83_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q84",
+      "text": "Starea psihoemoțională instabilă",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q84_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q84_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q84_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q85",
+      "text": "Există gînduri suicidale",
+      "required": false,
+      "type": "Alegere unica",
+      "options": [
+       {
+        "id": "q85_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q85_o2",
+        "text": "Nu",
+        "score": 0
+       },
+       {
+        "id": "q85_o3",
+        "text": "Nu știu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s10",
+    "title": "VII. Măsuri imediate și sprijin recomandat",
+    "questions": [
+     {
+      "id": "q86",
+      "text": "Măsuri recomandate",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q86_o1",
+        "text": "Apel 112 / sesizarea poliției",
+        "score": 0
+       },
+       {
+        "id": "q86_o2",
+        "text": "Solicitarea ordinului de restricție de urgență",
+        "score": 0
+       },
+       {
+        "id": "q86_o3",
+        "text": "Solicitarea ordonanței de protecție",
+        "score": 0
+       },
+       {
+        "id": "q86_o4",
+        "text": "Plasament de urgență / adăpost",
+        "score": 0
+       },
+       {
+        "id": "q86_o5",
+        "text": "Îngrijiri medicale urgente",
+        "score": 0
+       },
+       {
+        "id": "q86_o6",
+        "text": "Examinare medico-legală",
+        "score": 0
+       },
+       {
+        "id": "q86_o7",
+        "text": "Sesizarea autorității tutelare pentru copil/persoană dependentă",
+        "score": 0
+       },
+       {
+        "id": "q86_o8",
+        "text": "Consiliere informațională privind drepturile și serviciile",
+        "score": 0
+       },
+       {
+        "id": "q86_o9",
+        "text": "Plan de siguranță",
+        "score": 0
+       },
+       {
+        "id": "q86_o10",
+        "text": "Alte măsuri",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q87",
+      "text": "Măsuri realizate în timpul evaluării",
+      "type": "Alegere multipla",
+      "required": false,
+      "options": [
+       {
+        "id": "q87_o1",
+        "text": "Apel 112 / sesizarea poliției",
+        "score": 0
+       },
+       {
+        "id": "q87_o2",
+        "text": "Solicitarea ordinului de restricție de urgență",
+        "score": 0
+       },
+       {
+        "id": "q87_o3",
+        "text": "Solicitarea ordonanței de protecție",
+        "score": 0
+       },
+       {
+        "id": "q87_o4",
+        "text": "Plasament de urgență / adăpost",
+        "score": 0
+       },
+       {
+        "id": "q87_o5",
+        "text": "Îngrijiri medicale urgente",
+        "score": 0
+       },
+       {
+        "id": "q87_o6",
+        "text": "Examinare medico-legală",
+        "score": 0
+       },
+       {
+        "id": "q87_o7",
+        "text": "Sesizarea autorității tutelare pentru copil/persoană dependentă",
+        "score": 0
+       },
+       {
+        "id": "q87_o8",
+        "text": "Consiliere informațională privind drepturile și serviciile",
+        "score": 0
+       },
+       {
+        "id": "q87_o9",
+        "text": "Plan de siguranță",
+        "score": 0
+       },
+       {
+        "id": "q87_o10",
+        "text": "Alte măsuri",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q88",
+      "text": "Instituție/responsabil, observații",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s11",
+    "title": "VIII. Întocmirea Planului de siguranță",
+    "questions": [
+     {
+      "id": "q89",
+      "text": "Loc sigur pentru următoarele 24-72 ore — decizie / acțiune, responsabil, termen",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": "Se stabilește locul unde victima poate merge în siguranță: la o persoană de încredere, într-un serviciu de plasament/adăpost sau într-un alt spațiu sigur. Se verifică dacă agresorul cunoaște adresa și dacă poate ajunge acolo."
+     },
+     {
+      "id": "q90",
+      "text": "Persoană de sprijin contactată în siguranță — decizie / acțiune, responsabil, termen",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": "Se identifică o persoană de încredere care poate fi contactată fără a crește riscul. Se stabilește modalitatea sigură de contact și, după caz, un mesaj scurt/cod convenit cu victima pentru situații urgente."
+     },
+     {
+      "id": "q91",
+      "text": "Documente, bani, medicamente, acte copii — decizie / acțiune, responsabil, termen",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": "Se stabilește ce documente și bunuri necesare trebuie pregătite sau recuperate în siguranță: acte de identitate, acte ale copiilor, carduri, bani, medicamente, rețete, telefon, încărcător, chei, haine de schimb. Dacă nu este sigur să fie luate imediat, se identifică o soluție alternativă."
+     },
+     {
+      "id": "q92",
+      "text": "Transport și comunicare sigură — decizie / acțiune, responsabil, termen",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": "Se stabilește cum poate ajunge victima într-un loc sigur: transport propriu, persoană de sprijin, serviciu social, poliție, ambulanță sau altă soluție sigură. Se stabilește numărul de telefon care poate fi folosit fără risc și dacă pot fi lăsate mesaje."
+     },
+     {
+      "id": "q93",
+      "text": "Schimbare parole / verificare localizare / securizare telefon — decizie / acțiune, responsabil, termen",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": "Se verifică dacă agresorul are acces la telefon, parole, conturi, aplicații de localizare sau rețele sociale. Se stabilește dacă este sigură schimbarea parolelor, dezactivarea localizării, deconectarea conturilor de pe alte dispozitive sau folosirea unui alt telefon. Acțiunile se fac numai dacă nu cresc riscul."
+     },
+     {
+      "id": "q94",
+      "text": "Măsuri pentru copii/persoane dependente — decizie / acțiune, responsabil, termen",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": "Se stabilește unde se află copiii sau persoanele dependente, dacă sunt în siguranță și cine îi poate prelua sau însoți. Dacă există risc pentru copil sau persoană dependentă, se sesizează autoritatea tutelară/autoritatea competentă și se stabilesc măsuri urgente."
+     },
+     {
+      "id": "q95",
+      "text": "Informare despre drepturi — decizie / acțiune, responsabil, termen",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": "Se stabilesc instituțiile sau serviciile care trebuie contactate: poliția/112, serviciul de asistență socială, serviciul specializat pentru victimele violenței în familie, serviciul medical, autoritatea tutelară, asistență juridică, consiliere psihologică. Victima este informată despre măsurile de protecție disponibile, inclusiv ordin de restricție de urgență, ordonanță de protecție, plasament de urgență, asistență medicală, examinare medico-legală, consiliere și alte servicii relevante. Se stabilește ce măsură poate fi solicitată imediat."
+     },
+     {
+      "id": "q96",
+      "text": "Data revizuirii evaluării — decizie / acțiune, responsabil, termen",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": "Se stabilește data și modalitatea sigură de contact pentru revizuirea planului de siguranță și a nivelului de risc. Revizuirea se face mai devreme dacă are loc un incident nou, dacă agresorul află despre măsuri sau dacă situația se agravează."
+     },
+     {
+      "id": "q97",
+      "text": "Observații ale managerului de caz",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q98",
+      "text": "Planul a fost discutat cu victima",
+      "type": "Da/Nu",
+      "required": false,
+      "options": [
+       {
+        "id": "q98_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q98_o2",
+        "text": "Nu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     },
+     {
+      "id": "q99",
+      "text": "Motivul",
+      "type": "Text deschis",
+      "required": false,
+      "options": [],
+      "dependsOn": "q98",
+      "dependsValue": "Nu",
+      "conditional": true,
+      "tooltip": ""
+     },
+     {
+      "id": "q100",
+      "text": "Victima poate păstra în siguranță o copie a planului",
+      "type": "Da/Nu",
+      "required": false,
+      "options": [
+       {
+        "id": "q100_o1",
+        "text": "Da",
+        "score": 0
+       },
+       {
+        "id": "q100_o2",
+        "text": "Nu",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s12",
+    "title": "IX. Statutul cazului",
+    "questions": [
+     {
+      "id": "q101",
+      "text": "Caz de violență în familie",
+      "type": "Alegere unica",
+      "required": true,
+      "options": [
+       {
+        "id": "q101_o1",
+        "text": "Confirmat",
+        "score": 0
+       },
+       {
+        "id": "q101_o2",
+        "text": "Necesită verificare suplimentară",
+        "score": 0
+       },
+       {
+        "id": "q101_o3",
+        "text": "Infirmat",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   },
+   {
+    "id": "s13",
+    "title": "X. Riscul evaluat",
+    "questions": [
+     {
+      "id": "q102",
+      "text": "Riscul evaluat",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q102_o1",
+        "text": "Risc înalt",
+        "score": 0
+       },
+       {
+        "id": "q102_o2",
+        "text": "Risc mediu",
+        "score": 0
+       },
+       {
+        "id": "q102_o3",
+        "text": "Risc scăzut",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   }
+  ],
+  "statusQuestion": "q101"
+ },
+ {
+  "id": "mon-risc-vi",
+  "anexa": null,
+  "name": "Evaluarea riscului: Victima infracțiunii",
+  "domain": "",
+  "status": "Activ",
+  "display": {
+   "stage": "PiaExecution",
+   "rule": {
+    "type": "risk",
+    "any": [
+     "Victima infracțiunilor"
+    ]
+   }
+  },
+  "document": null,
+  "sections": [
+   {
+    "id": "s3",
+    "title": "Riscul evaluat",
+    "questions": [
+     {
+      "id": "q60",
+      "text": "Care este nivelul riscului evaluat?",
+      "type": "Alegere unica",
+      "required": false,
+      "options": [
+       {
+        "id": "q60_o1",
+        "text": "Risc înalt",
+        "score": 0
+       },
+       {
+        "id": "q60_o2",
+        "text": "Risc mediu",
+        "score": 0
+       },
+       {
+        "id": "q60_o3",
+        "text": "Risc scăzut",
+        "score": 0
+       }
+      ],
+      "conditional": false,
+      "dependsOn": null,
+      "dependsValue": null,
+      "tooltip": ""
+     }
+    ]
+   }
+  ]
  }
 ];

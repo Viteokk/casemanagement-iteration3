@@ -643,6 +643,26 @@ const all = [formVF, formVM, formDE, formCD, formCDef, formRef, formVI].map(t =>
   src.forEach(q => { const n = fb.sections.flatMap(x => x.questions).find(m => m.text === q.text.ro); if (n) n.tooltip = q.tooltip; });
   return fb;
 }).concat(EC_DOCS.map(ecForm), [anexa15()]);
+
+/* ---------------- Risk evaluation at each monitoring (VF and crime victim) ----------------
+   Requested by MMPS (Luca Igor, 10.12.2026): when a monitoring is done and the case has the
+   "Violență în familie" or "Victima infracțiunilor" vulnerability, the risk is evaluated again.
+   The forms reuse the risk evaluation of the Initial Evaluation forms: Annex 4 (sections I–X) for
+   domestic violence; "Riscul evaluat" (risk level) for the crime victim. The situations checklists
+   and the information on rights are not repeated. */
+const monEval = (id, src, name, keep, risc) => {
+  const t = all.find(x => x.id === src);
+  const sections = JSON.parse(JSON.stringify(t.sections.filter(keep))).map(x => { delete x.part; return x; });
+  const out = { id, anexa: null, name, domain: '', status: 'Activ',
+    display: { stage: 'PiaExecution', rule: { type: 'risk', any: [risc] } }, document: null, sections };
+  if (t.statusQuestion && sections.some(x => x.questions.some(q => q.id === t.statusQuestion))) out.statusQuestion = t.statusQuestion;
+  return out;
+};
+all.push(
+  monEval('mon-risc-vf', 'risc-vf', 'Evaluarea riscului pentru cazurile de violență în familie',
+    x => x.part === 'Evaluarea riscului pentru cazurile de violență în familie', 'Violență în familie'),
+  monEval('mon-risc-vi', 'risc-vi', 'Evaluarea riscului: Victima infracțiunii',
+    x => x.title === 'Riscul evaluat', 'Victima infracțiunilor'));
 const header = `/* Formularele din Ordinul MC & MCS (ver. 15, pilot), ca șabloane esocial-formbuilder
    (name / sections / questions cu tipurile constructorului). Generat din textul Ordinului
    de tools/build-formulare-ordin.js — nu edita manual. La Evaluarea inițială e câte un

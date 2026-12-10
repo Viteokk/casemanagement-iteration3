@@ -1,4 +1,4 @@
-// Headless e2e: a risk added in Complex Evaluation or Monitoring brings up its form; Annex 15 at Monitoring until a new risk is added; none in PIA.
+// Headless e2e: a risk added in Complex Evaluation or Monitoring brings up its form; Annex 15 at Monitoring until a new risk is added; VF / crime victim risk evaluation at each monitoring; none in PIA.
 // Usage: node tools/e2e-risc-nou.mjs [baseUrl]   (server must be running)
 import { spawn } from 'node:child_process';
 import { mkdtempSync } from 'node:fs';
@@ -91,6 +91,30 @@ try {
   check('New monitoring: Anulare drops the risks added in it', !r.riscAnulat && r.dupaAnulare.length === 0, r);
   check('New monitoring: each monitoring starts with an empty Annex 15', r.curat, r);
   check('New monitoring: Adaugă keeps the new risk', r.pastrat.join() === 'false' && r.dupaSalvare.length === 0, r);
+  // Risk evaluation at each monitoring for domestic violence and crime victim (MMPS, 10.12.2026)
+  r = await evaluate(`(async()=>{${H}
+    const c=DB.caz('7HQ2M4XKPVDNL'); const mon=c.monitorizare; const orig=mon.risks.filter(x=>!x.nou); mon.risks=orig.slice();
+    const startMon=async()=>{location.hash='#/caz/7HQ2M4XKPVDNL'; await w(400); tab('Monitorizare și revizuire PIA'); await w(300);
+      btn('Acțiuni').click(); await w(250); [...document.querySelectorAll('button, [role=menuitem], a')].find(b=>b.textContent.includes('Monitorizare și Revizuire')).click(); await w(500);};
+    const out={};
+    await startMon(); out.fara=list(); btn('Anulare').click(); await w(300);
+    mon.risks=orig.concat([{den:'Violență în familie',interventionMeasures:[]},{den:'Victima infracțiunilor',interventionMeasures:[]}]);
+    tab('Inițiere caz'); await w(200); tab('Monitorizare și revizuire PIA'); await w(300); out.view=list();
+    await startMon(); out.cu=list();
+    let f=await open('mon-risc-vf'); out.vf=[...f().querySelectorAll('.fbr__sectionhead h3')].map(h=>h.textContent);
+    f=await open('mon-risc-vi'); out.vi=[...f().querySelectorAll('.fbr__q')].map(q=>q.querySelector('.fbr__label span').textContent+':'+[...q.querySelectorAll('option')].map(o=>o.textContent).filter(Boolean).join('/'));
+    const sel=f().querySelector('select'); sel.value='Risc înalt'; sel.dispatchEvent(new Event('change')); await w(200);
+    await addRisk('Venituri Mici'); out.cuRiscNou=list();
+    btn('Adaugă').click(); await w(400);
+    await startMon(); f=await open('mon-risc-vi'); out.golNou=f().querySelector('select').value; btn('Anulare').click(); await w(300);
+    mon.risks=orig; delete c.formulare; return out; })()`);
+  check('Monitoring without VF / crime victim: no risk evaluation', !r.fara.some(x => x.startsWith('mon-risc')), r);
+  check('Monitoring view: no risk evaluation outside a new monitoring', r.view.length === 0, r);
+  check('New monitoring with VF and crime victim: both risk evaluations, then Annex 15', r.cu.join() === 'anexa-15,mon-risc-vf,mon-risc-vi', r);
+  check('VF risk evaluation: Annex 4 sections I to X', r.vf.length === 12 && r.vf[0] === 'I. Date administrative' && r.vf[11] === 'X. Riscul evaluat', r);
+  check('Crime victim risk evaluation: risk level, single choice', r.vi.join() === 'Care este nivelul riscului evaluat?:Risc înalt/Risc mediu/Risc scăzut', r);
+  check('A new risk in the monitoring keeps the risk evaluations, without Annex 15', r.cuRiscNou.join() === 'mon-risc-vf,mon-risc-vi,ec-vm', r);
+  check('Each monitoring starts with an empty risk evaluation', r.golNou === '', r);
 } catch (e) {
   check('run', false, String(e));
 } finally {
