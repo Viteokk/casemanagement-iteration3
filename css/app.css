@@ -709,6 +709,11 @@ table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .masura__head { display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 11px 14px; background: var(--fill); border-radius: var(--r) var(--r) 0 0; font-size: 13.5px; }
 .masura__body { padding: 12px 14px; }
+details.masura > summary.masura__head { cursor: pointer; list-style: none; }
+details.masura > summary.masura__head::-webkit-details-marker { display: none; }
+details.masura > summary.masura__head::after { content: '⌄'; color: var(--ink-400); }
+details.masura[open] > summary.masura__head::after { content: '⌃'; }
+details.masura:not([open]) > summary.masura__head { border-radius: var(--r); }
 .masura__k { font-size: 13px; margin-bottom: 5px; color: var(--ink-700); }
 .masura--form .masura__head { background: var(--brand-50); }
 .masura__ist { margin-top: 10px; border: 1px solid var(--line-2); border-radius: var(--r-sm); }

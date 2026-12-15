@@ -1496,26 +1496,35 @@ var ScreenCaseProd = (function () {
       box.appendChild(el('div.formactions', [
         el('button.btn.btn--primary', { onclick: function () { st.tab = 'Execution'; rr(); } }, 'Închide cazul')
       ]));
-      if ((mon.versiuni || []).length) box.appendChild(istoricSemnaturiMonitorizare(mon));
+      if (st.istoricSemnaturi && (mon.versiuni || []).length) box.appendChild(istoricSemnaturiMonitorizare(mon));
     }
     return box;
   }
 
-  /* Semnăturile fiecărei monitorizări, pe versiuni, ca istoricul din arhiva măsurilor:
+  /* Semnăturile fiecărei monitorizări, pe versiuni, ca „Măsurile arhivate":
+     se afișează din Acțiuni → Afișează istoricul semnăturilor, sub „Închide cazul";
      cea mai recentă versiune sus. */
   function istoricSemnaturiMonitorizare(mon) {
     return el('div.card.mt-16', { 'data-istoric-semnaturi': '' }, [
       el('div.card__head', el('h2', 'Istoric semnături')),
-      el('div.card__body', mon.versiuni.slice().reverse().map(function (v) {
+      el('div.card__body', mon.versiuni.slice().reverse().map(function (v, i) {
         var semn = (v.semnare && v.semnare.semnaturi) || [];
-        return el('div.semn-versiune', { 'data-versiune': v.versiune }, [
-          el('div.formgrid', [
-            el('div.masura__k', [ el('b', 'Versiunea: '), String(v.versiune) ]),
-            el('div.masura__k', [ el('b', 'Data monitorizării: '), v.data ? UI.dataRo(v.data) : '—' ])
-          ]),
-          el('div.mt-8', semn.length
-            ? Semnatura.tabelSemnaturi(semn, 'Monitorizare și revizuire PIA · versiunea ' + v.versiune)
-            : el('p.t-mute.mt-0', 'Monitorizarea nu a fost semnată.'))
+        return el('details.masura', { 'data-versiune': v.versiune, open: i === 0 }, [
+          el('summary.masura__head', el('b', 'Versiunea ' + v.versiune)),
+          el('div.masura__body', [
+            el('div.formgrid', [
+              el('div.masura__k', [ el('b', 'Data completării: '), v.data ? UI.dataRo(v.data) : '—' ]),
+              el('div.masura__k', [ el('b', 'Canal de monitorizare: '), v.canal || '—' ])
+            ]),
+            el('details.masura__ist', [
+              el('summary', 'Semnături'),
+              el('div.masura__istbody', semn.length
+                ? el('ul.tl', semn.map(function (x) {
+                    return el('li', { 'data-semnatura': x.calitate }, [ el('div.tl__t', x.nume), el('div.tl__m', x.calitate) ]);
+                  }))
+                : el('p.t-mute.mt-0', 'Monitorizarea nu a fost semnată.'))
+            ])
+          ])
         ]);
       }))
     ]);
@@ -1860,6 +1869,10 @@ var ScreenCaseProd = (function () {
         .concat(ScreenCasesProd.ACTIUNI.filter(function (a) { return a.key === 'tiparire' || a.key === 'tiparireEtapa'; }));
     }
     var lista = ScreenCasesProd.ACTIUNI.slice();
+    if (c.monitorizare && (c.monitorizare.versiuni || []).length) {
+      lista.splice(2, 0, { key: 'istoricSemnaturi', ico: '🗄',
+        den: st.istoricSemnaturi ? 'Ascunde istoricul semnăturilor' : 'Afișează istoricul semnăturilor' });
+    }
     if (poate && c.status === 'Activ') {
       lista.splice(lista.length - 2, 0, { key: 'suspenda', den: 'Suspendă cazul', ico: '⏸' });
     }
@@ -2039,6 +2052,9 @@ var ScreenCaseProd = (function () {
       st.tab = 'PiaExecution'; st.monitorizareNoua = true; rr(); return;
     }
     if (key === 'inchide') { st.tab = 'Execution'; rr(); return; }
+    if (key === 'istoricSemnaturi') {
+      st.istoricSemnaturi = !st.istoricSemnaturi; st.tab = 'PiaExecution'; st.monitorizareNoua = false; rr(); return;
+    }
     if (key === 'arhivate') { UI.toast('Măsuri arhivate', 'Nu e copiat în machetă.', 'warn'); rr(); return; }
     if (key === 'solicita' || key === 'transfera') {
       UI.toast('Transfer', 'Fluxul de transfer nu e copiat în machetă.', 'warn'); rr(); return;
