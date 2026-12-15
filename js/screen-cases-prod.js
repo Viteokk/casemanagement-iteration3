@@ -24,6 +24,18 @@ var ScreenCasesProd = (function () {
      ====================================================================== */
   var NOM = {
 
+    /* Componența EMD: Categoria și Funcția (funcțiile depind de categorie).
+       Valori de test pentru prototip — nomenclatorul real e de verificat pe DEV. */
+    categoriiEmd: [ 'Asistență socială', 'Sănătate', 'Educație', 'Ordine publică', 'Juridic', 'Autoritate publică locală' ],
+    functiiEmd: {
+      'Asistență socială': [ 'Asistent social comunitar', 'Asistent social', 'Specialist în protecția drepturilor copilului', 'Psiholog' ],
+      'Sănătate': [ 'Medic de familie', 'Asistent medical comunitar', 'Medic psihiatru' ],
+      'Educație': [ 'Cadru didactic', 'Director de instituție de învățământ', 'Psihopedagog' ],
+      'Ordine publică': [ 'Ofițer de sector', 'Inspector pentru minori' ],
+      'Juridic': [ 'Jurist', 'Avocat' ],
+      'Autoritate publică locală': [ 'Primar', 'Secretar al consiliului local' ]
+    },
+
     /* văzut integral în capturi — Evaluare inițială, „Riscuri de vulnerabilitate" */
     vulnerabilitate: [
       'Violență în familie', 'Dizabilitate și etate', 'Copil în situație de risc',

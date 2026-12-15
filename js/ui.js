@@ -168,7 +168,7 @@ var UI = (function () {
     var input;
     if (opt.tip === 'select') {
       input = el('select', { disabled: opt.readonly });
-      input.appendChild(el('option', { value: '' }, 'Selectează ...'));
+      input.appendChild(el('option', { value: '' }, opt.optiuneGoala || 'Selectează ...'));
       (opt.optiuni || []).forEach(function (o) {
         var val = typeof o === 'string' ? o : o.value;
         var txt = typeof o === 'string' ? o : o.text;

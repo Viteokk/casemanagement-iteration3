@@ -10,14 +10,17 @@
      istoric:   [{ versiune, finalizatLa, finalizatDe, semnaturi, motiv, inlocuitLa, inlocuitDe }] }
 
    Reguli:
-   - semnăturile se pot adăuga și elimina cât formularul nu e finalizat (AC7);
-   - finalizarea cere cel puțin o semnătură și blochează formularul (AC8);
+   - semnăturile se adaugă cât formularul nu e finalizat (AC7);
+   - fiecare pas are rânduri de semnătură pentru beneficiar, managerul de caz și
+     membrii EMD cu prenume și nume completate (la închiderea cazului, doar beneficiarul);
+   - finalizarea cere toate semnăturile și blochează formularul (AC8);
    - o modificare după finalizare se face doar printr-o versiune nouă, cu motiv;
      versiunea anterioară rămâne în istoric cu semnăturile ei. */
 
 var Semnatura = (function () {
   var el = UI.el;
   var CALITATI = ['Beneficiar', 'Reprezentant legal', 'Altă persoană autorizată'];
+  var MANAGER = 'Manager de caz', MEMBRU_EMD = 'Membru EMD';
 
   /* ---------- pad-ul de semnătură ---------- */
   function padSemnatura(onChanged) {
@@ -101,9 +104,11 @@ var Semnatura = (function () {
 
   /* ---------- fereastra de semnare ---------- */
   function semneaza(opt) {
-    // opt: { formular, beneficiar: { nume, idnp }, onConfirmat }
-    var stare = { semnatura: null, declaratie: false, calitate: CALITATI[0],
-                  nume: opt.beneficiar.nume || '', idnp: opt.beneficiar.idnp || '' };
+    // opt: { formular, beneficiar: { nume, idnp }, fix?: { calitate, nume }, onConfirmat }
+    var emd = !!opt.fix;
+    var stare = { semnatura: null, declaratie: false, calitate: emd ? opt.fix.calitate : CALITATI[0],
+                  nume: emd ? opt.fix.nume : (opt.beneficiar.nume || ''),
+                  idnp: emd ? '' : (opt.beneficiar.idnp || '') };
     var m;
 
     function poateConfirma() {
@@ -127,7 +132,9 @@ var Semnatura = (function () {
       oninput: function (e) { stare.idnp = e.target.value; } });
 
     /* Beneficiarul vine din cartelă; pentru ceilalți semnatari datele se introduc. */
-    var campCalitate = UI.field({ label: 'Calitatea semnatarului', obligatoriu: true, tip: 'select',
+    var campCalitate = emd
+      ? UI.field({ label: 'Calitatea semnatarului', obligatoriu: true, value: stare.calitate, readonly: true })
+      : UI.field({ label: 'Calitatea semnatarului', obligatoriu: true, tip: 'select',
       optiuni: CALITATI, value: stare.calitate, onchange: function (e) {
         stare.calitate = e.target.value || CALITATI[0];
         var eBenef = stare.calitate === 'Beneficiar';
@@ -149,7 +156,7 @@ var Semnatura = (function () {
     chk.addEventListener('change', function (e) { stare.declaratie = e.target.checked; actiuni(); });
 
     var body = el('div', { style: 'display:flex;flex-direction:column;gap:14px' }, [
-      el('div.formgrid', [ campCalitate, campNume, campIdnp ]),
+      el('div.formgrid', emd ? [ campCalitate, campNume ] : [ campCalitate, campNume, campIdnp ]),
       pad.el,
       el('label.check', [
         chk,
@@ -191,24 +198,18 @@ var Semnatura = (function () {
     return ev.semnare || (ev.semnare = { versiune: 1, finalizat: false, semnaturi: [], istoric: [] });
   }
   function blocat(ev) { return !!(ev && ev.semnare && ev.semnare.finalizat); }
-
   function numeUser(id) { var u = DB.user(id); return u ? u.nume : (id || '—'); }
 
   function tabelSemnaturi(lista, formular, onElimina) {
     return el('div.tablewrap', el('table.tbl', [
       el('thead', el('tr', [ el('th', 'Semnatar'), el('th', 'Calitatea'), el('th', 'Data și ora'),
-                             el('th', 'Facilitat de'), el('th', '') ])),
+                             el('th', 'Facilitat de') ])),
       el('tbody', lista.map(function (s, i) {
         return el('tr', [
           el('td', [ el('div', s.nume), s.idnp ? el('div.t-sm.t-mute', s.idnp) : null ]),
           el('td', s.calitate),
           el('td', UI.dataOra(s.data)),
-          el('td', numeUser(s.facilitatDe)),
-          el('td', { style: 'text-align:right;white-space:nowrap' }, [
-            el('button.btn.btn--sm', { type: 'button', onclick: function () { vezi(s, formular); } }, 'Vezi'),
-            onElimina ? el('button.btn.btn--sm', { type: 'button', style: 'margin-left:6px',
-              onclick: function () { onElimina(i); } }, 'Elimină') : null
-          ])
+          el('td', numeUser(s.facilitatDe))
         ]);
       }))
     ]));
@@ -254,15 +255,62 @@ var Semnatura = (function () {
       actiuni: [ { text: 'Închide', onclick: function () { m.close(); } } ] });
   }
 
+  /* ---------- semnatarii unui pas ----------
+     Ca la formulare: rândurile de semnătură apar singure, după datele pasului.
+     - beneficiarul (sau reprezentantul legal / altă persoană autorizată);
+     - managerul de caz;
+     - fiecare membru EMD al pasului, de îndată ce are completate prenumele și numele.
+     La închiderea cazului semnează doar beneficiarul. Toate semnăturile sunt obligatorii. */
+  function semnatari(c, ev, opt) {
+    opt = opt || {};
+    var lista = [ { cheie: 'beneficiar', calitate: 'Beneficiar', nume: c.beneficiar || '' } ];
+    if (opt.doarBeneficiar) return lista;
+    lista.push({ cheie: 'manager', calitate: MANAGER, nume: numeUser(c.manager) });
+    ((ev && ev.emd) || []).forEach(function (m) {
+      if (!m || typeof m !== 'object' || !m.id) return;
+      var nume = ((m.prenume || '').trim() + ' ' + (m.nume || '').trim()).trim();
+      if ((m.prenume || '').trim() && (m.nume || '').trim()) {
+        lista.push({ cheie: 'emd:' + m.id, calitate: MEMBRU_EMD, nume: nume });
+      }
+    });
+    return lista;
+  }
+
+  /* Semnăturile vechi (din scenarii) nu au cheie: cele din partea beneficiarului țin de rândul lui. */
+  function cheieSemnatura(x) {
+    if (x.cheie) return x.cheie;
+    return CALITATI.indexOf(x.calitate) !== -1 ? 'beneficiar' : x.calitate === MANAGER ? 'manager' : '';
+  }
+  function semnaturaPentru(s, cheie) {
+    for (var i = 0; i < s.semnaturi.length; i++) if (cheieSemnatura(s.semnaturi[i]) === cheie) return s.semnaturi[i];
+    return null;
+  }
+  function complet(ev, lista) {
+    var s = stareSemnare(ev);
+    return lista.every(function (r) { return !!semnaturaPentru(s, r.cheie); });
+  }
+
   /* ---------- secțiunea de semnare de la finalul etapei ---------- */
   function sectiune(opt) {
-    // opt: { caz, ev, formular, rr, jurnal(tip, titlu, campuri) }
+    // opt: { caz, ev, formular, rr, jurnal(tip, titlu, campuri), semnatari: [...],
+    //        faraFinalizare (pasul se încheie prin acțiunea lui), doarCitire }
     var c = opt.caz, ev = opt.ev, formular = opt.formular, rr = opt.rr;
     var s = stareSemnare(ev);
+    var randuri = opt.semnatari || semnatari(c, ev);
 
-    function adauga() {
+    /* Un membru EMD șters sau redenumit cât formularul e deschis își pierde rândul și semnătura. */
+    if (!s.finalizat && !opt.doarCitire) {
+      var chei = randuri.map(function (r) { return r.cheie; });
+      s.semnaturi = s.semnaturi.filter(function (x) { return chei.indexOf(cheieSemnatura(x)) !== -1; });
+    }
+    var poateSemna = !s.finalizat && !opt.doarCitire;
+    var toate = complet(ev, randuri);
+
+    function adauga(r) {
       semneaza({ formular: formular, beneficiar: { nume: c.beneficiar, idnp: c.idnp },
+        fix: r.cheie === 'beneficiar' ? null : { calitate: r.calitate, nume: r.nume },
         onConfirmat: function (x) {
+          x.cheie = r.cheie;
           s.semnaturi.push(x);
           opt.jurnal('creare', 'Semnare formular', [
             { den: 'Formular', nou: formular + ' · v' + s.versiune },
@@ -271,19 +319,6 @@ var Semnatura = (function () {
           UI.toast('Semnătură aplicată', x.nume, 'ok');
           rr();
         } });
-    }
-
-    function elimina(i) {
-      var x = s.semnaturi[i];
-      UI.confirma('Elimină semnătura', 'Semnătura persoanei ' + x.nume + ' va fi eliminată din formular.',
-        function () {
-          s.semnaturi.splice(i, 1);
-          opt.jurnal('modificare', 'Eliminare semnătură', [
-            { den: 'Formular', nou: formular + ' · v' + s.versiune },
-            { den: 'Semnatar', vechi: x.nume + ' (' + x.calitate + ')', nou: 'eliminat' }
-          ]);
-          rr();
-        }, 'Elimină', 'danger');
     }
 
     function finalizeaza() {
@@ -332,7 +367,8 @@ var Semnatura = (function () {
     }
 
     var badge = s.finalizat ? el('span.badge.badge--ok', 'Finalizat')
-      : s.semnaturi.length ? el('span.badge.badge--info', 'Semnat, nefinalizat')
+      : toate ? el('span.badge.badge--info', 'Semnat, nefinalizat')
+      : s.semnaturi.length ? el('span.badge.badge--warn', 'Semnat parțial')
       : el('span.badge.badge--mute', 'Nesemnat');
 
     var body = el('div.card__body');
@@ -342,22 +378,38 @@ var Semnatura = (function () {
         UI.dlItem('Finalizat de', numeUser(s.finalizatDe))
       ]));
     }
-    body.appendChild(s.semnaturi.length
-      ? tabelSemnaturi(s.semnaturi, formular, s.finalizat ? null : elimina)
-      : el('div.t-mute', 'Formularul nu a fost semnat.'));
 
-    body.appendChild(el('div.formactions', s.finalizat ? [
-      el('button.btn', { type: 'button', onclick: function () { previzualizare(c, ev, formular); } }, 'Previzualizare document'),
-      el('span.spacer'),
-      el('button.btn', { type: 'button', onclick: versiuneNoua }, 'Versiune nouă')
-    ] : [
-      el('button.btn', { type: 'button', onclick: adauga }, 'Semnează formularul'),
-      el('button.btn', { type: 'button', onclick: function () { previzualizare(c, ev, formular); } }, 'Previzualizare document'),
-      el('span.spacer'),
-      el('button.btn.btn--primary', { type: 'button', disabled: !s.semnaturi.length,
-        title: s.semnaturi.length ? '' : 'Este necesară cel puțin o semnătură', onclick: finalizeaza },
-        'Finalizează formularul')
-    ]));
+    /* Un rând pentru fiecare semnatar; după finalizare, doar semnăturile aplicate. */
+    var afisate = s.finalizat
+      ? s.semnaturi.map(function (x) { return { x: x, nume: x.nume, calitate: x.calitate }; })
+      : randuri.map(function (r) { return { r: r, x: semnaturaPentru(s, r.cheie), nume: r.nume, calitate: r.calitate }; });
+    body.appendChild(el('div.tablewrap', el('table.tbl', [
+      el('thead', el('tr', [ el('th', 'Semnatar'), el('th', 'Calitatea'), el('th', 'Data și ora'),
+                             el('th', 'Facilitat de'), el('th', '') ])),
+      el('tbody', afisate.map(function (a) {
+        var x = a.x;
+        return el('tr', { 'data-semnatar': a.r ? a.r.cheie : cheieSemnatura(x) }, [
+          el('td', [ el('div', x ? x.nume : a.nume), x && x.idnp ? el('div.t-sm.t-mute', x.idnp) : null ]),
+          el('td', x ? x.calitate : a.calitate),
+          el('td', x ? UI.dataOra(x.data) : el('span.badge.badge--mute', 'Nesemnat')),
+          el('td', x ? numeUser(x.facilitatDe) : '—'),
+          el('td', { style: 'text-align:right;white-space:nowrap' },
+            !x && poateSemna ? el('button.btn.btn--sm', { type: 'button', onclick: function () { adauga(a.r); } }, 'Semnează') : null)
+        ]);
+      }))
+    ])));
+
+    var butoane = [
+      el('button.btn', { type: 'button', onclick: function () { previzualizare(c, ev, formular); } }, 'Previzualizare document')
+    ];
+    if (!opt.faraFinalizare && !opt.doarCitire) {
+      butoane.push(el('span.spacer'));
+      butoane.push(s.finalizat
+        ? el('button.btn', { type: 'button', onclick: versiuneNoua }, 'Versiune nouă')
+        : el('button.btn.btn--primary', { type: 'button', disabled: !toate,
+            title: toate ? '' : 'Sunt necesare toate semnăturile', onclick: finalizeaza }, 'Finalizează formularul'));
+    }
+    body.appendChild(el('div.formactions', butoane));
 
     if (s.istoric.length) {
       body.appendChild(el('div.mt-16', [
@@ -383,7 +435,7 @@ var Semnatura = (function () {
       }
     }
 
-    return el('div.card', [
+    return el('div.card', { 'data-semnare': formular }, [
       el('div.card__head', [
         el('div', [ el('h2', 'Semnătura formularului'), el('div.sub', 'Versiunea ' + s.versiune) ]),
         badge
@@ -401,5 +453,6 @@ var Semnatura = (function () {
     ]);
   }
 
-  return { semneaza: semneaza, vezi: vezi, sectiune: sectiune, blocat: blocat, bandaBlocat: bandaBlocat };
+  return { semneaza: semneaza, vezi: vezi, sectiune: sectiune, blocat: blocat, bandaBlocat: bandaBlocat,
+           semnatari: semnatari, complet: complet };
 })();

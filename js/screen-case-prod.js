@@ -289,7 +289,7 @@ var ScreenCaseProd = (function () {
     box.appendChild(form);
 
     box.appendChild(Semnatura.sectiune({ caz: c, ev: ev, formular: 'Evaluare inițială', rr: rr,
-      jurnal: function (tip, titlu, campuri) { jurnal(c, tip, titlu, campuri); } }));
+      semnatari: Semnatura.semnatari(c, ev), jurnal: function (tip, titlu, campuri) { jurnal(c, tip, titlu, campuri); } }));
     box.appendChild(actiuniFaza(c, rr));
 
     return box;
@@ -491,20 +491,7 @@ var ScreenCaseProd = (function () {
   function formularEvaluareInitiala(c, rr) {
     var ev = c.evalInit;
 
-    var box = el('div', [
-      el('div.card', [
-        el('div.card__head', el('h2', 'Componența EMD evaluare inițială')),
-        el('div.card__body', [
-          (ev.emd || []).length
-            ? el('ul.tl', ev.emd.map(function (m) { return el('li', [ el('div.tl__t', m.nume || m) ]); }))
-            : null,
-          el('button.btn', { type: 'button', onclick: function () { adaugaMembruEmd(ev, rr); } },
-            [ Icons.el('circlePlus'), 'Adaugă membru EMD' ])
-        ])
-      ])
-    ]);
-
-    return box;
+    return el('div', [ componentaEmd(ev, 'Componența EMD evaluare inițială', rr) ]);
   }
 
   /* --------------------------------------------- riscuri de vulnerabilitate */
@@ -1353,15 +1340,7 @@ var ScreenCaseProd = (function () {
     var formulareEc = FormularePas.sectiune(c, 'ComplexEvaluation', rr);
     if (formulareEc) box.appendChild(formulareEc);
 
-    box.appendChild(el('div.card', [
-      el('div.card__head', el('h2', 'Componența EMD evaluare complexă')),
-      el('div.card__body', [
-        (ev.emd || []).length
-          ? el('ul.tl', ev.emd.map(function (m) { return el('li', [ el('div.tl__t', m.nume || m) ]); }))
-          : null,
-        el('button.btn', { onclick: function () { adaugaMembruEmd(ev, rr); } }, '⊕ Adaugă membru EMD')
-      ])
-    ]));
+    box.appendChild(componentaEmd(ev, 'Componența EMD evaluare complexă', rr));
 
     box.appendChild(subsolCriza(c, ev, rr));
     box.appendChild(subsolAcord(c));
@@ -1370,7 +1349,7 @@ var ScreenCaseProd = (function () {
       blocat ? Semnatura.bandaBlocat(ev) : null,
       box,
       Semnatura.sectiune({ caz: c, ev: ev, formular: 'Evaluare complexă', rr: rr,
-        jurnal: function (tip, titlu, campuri) { jurnal(c, tip, titlu, campuri); } }),
+        semnatari: Semnatura.semnatari(c, ev), jurnal: function (tip, titlu, campuri) { jurnal(c, tip, titlu, campuri); } }),
       actiuniFaza(c, rr)
     ]);
   }
@@ -1378,8 +1357,9 @@ var ScreenCaseProd = (function () {
   /* --------------------------------------------------- 4. elaborare PIA */
   function fazaPia(c, rr) {
     var pia = c.pia || (c.pia = { risks: [] });
+    var blocatPia = Semnatura.blocat(pia);
 
-    var box = el('div', [ detaliiBeneficiar(c, false) ]);
+    var box = el('fieldset.formlock', { disabled: blocatPia }, [ detaliiBeneficiar(c, false) ]);
 
     box.appendChild(el('div.card', [
       el('div.card__head', el('h2', 'Detalii planului individualizat de asistență')),
@@ -1405,8 +1385,13 @@ var ScreenCaseProd = (function () {
 
     box.appendChild(subsolCriza(c, pia, rr));
     box.appendChild(subsolAcord(c));
-    box.appendChild(actiuniFaza(c, rr));
-    return box;
+    return el('div', [
+      blocatPia ? Semnatura.bandaBlocat(pia) : null,
+      box,
+      Semnatura.sectiune({ caz: c, ev: pia, formular: 'Elaborare PIA', rr: rr,
+        semnatari: Semnatura.semnatari(c, pia), jurnal: function (tip, titlu, campuri) { jurnal(c, tip, titlu, campuri); } }),
+      actiuniFaza(c, rr)
+    ]);
   }
 
   /* ------------------------------------------ 5. monitorizare și revizuire */
@@ -1468,21 +1453,33 @@ var ScreenCaseProd = (function () {
         '⊕ Adaugă vulnerabilitate'));
       var formulareMon = FormularePas.sectiune(c, 'PiaExecution', rr);
       if (formulareMon) box.appendChild(formulareMon);
+      /* Semnăturile monitorizării noi: beneficiarul și managerul de caz. Monitorizarea
+         se adaugă doar semnată; „Anulare" renunță și la semnături. */
+      var evMon = mon.nou || (mon.nou = {});
+      var semnMon = Semnatura.semnatari(c, evMon);
+      box.appendChild(Semnatura.sectiune({ caz: c, ev: evMon, formular: 'Monitorizare și revizuire PIA', rr: rr,
+        semnatari: semnMon, faraFinalizare: true, jurnal: function (tip, titlu, campuri) { jurnal(c, tip, titlu, campuri); } }));
+      var semnatMon = Semnatura.complet(evMon, semnMon);
       box.appendChild(el('div.formactions', [
         el('button.btn', { onclick: function () {
           /* renunțarea anulează și ce s-a schimbat în gospodărie în acest formular,
              inclusiv vulnerabilitățile adăugate în el */
           restaureazaGospodaria(c);
           mon.risks = (mon.risks || []).filter(function (r) { return !r.inLucru; });
+          delete mon.nou;
           st.monitorizareNoua = false; rr();
         } }, 'Anulare'),
-        el('button.btn.btn--primary', { onclick: function () {
+        el('button.btn.btn--primary', { disabled: !semnatMon,
+          title: semnatMon ? '' : 'Sunt necesare toate semnăturile', onclick: function () {
+          if (!semnatMon) return;
           if (!cereGospodaria(c, rr)) return;
           mon.versiuni = mon.versiuni || [];
           (mon.risks || []).forEach(function (r) { delete r.inLucru; });
           var gMon = gospodariaCazului(c);
           mon.versiuni.push({ versiune: mon.versiuni.length, data: '2026-08-20', canal: 'Vizită la domiciliu',
-            gospodarie: gMon ? { id: gMon.id, membri: (gMon.membri || []).length } : null });
+            gospodarie: gMon ? { id: gMon.id, membri: (gMon.membri || []).length } : null,
+            semnare: evMon.semnare });
+          delete mon.nou;
           st.gospInainte = null;
           c.ultimaMonitorizare = '2026-08-20';
           jurnal(c, 'creare', 'Creare', [ { den: 'Data revizuirii', nou: '20/08/2026' },
@@ -1503,7 +1500,10 @@ var ScreenCaseProd = (function () {
 
   /* --------------------------------------------------- 6. închiderea cazului */
   function fazaInchidere(c, rr) {
-    var d = c.inchidere || { data: '2026-08-20', motiv: '', concluzii: '' };
+    var d = c.inchidere || c._inchidereNoua || (c._inchidereNoua = { data: '2026-08-20', motiv: '', concluzii: '' });
+    /* La închiderea cazului semnează doar beneficiarul; cazul se închide doar semnat. */
+    var semnInch = Semnatura.semnatari(c, d, { doarBeneficiar: true });
+    var semnatInch = Semnatura.complet(d, semnInch);
 
     return el('div', [
       detaliiBeneficiar(c, false),
@@ -1522,12 +1522,16 @@ var ScreenCaseProd = (function () {
             value: d.concluzii, onchange: function (e) { d.concluzii = e.target.value; } }))
         ])
       ]),
+      Semnatura.sectiune({ caz: c, ev: d, formular: 'Închiderea cazului', rr: rr, semnatari: semnInch,
+        faraFinalizare: true, doarCitire: c.status !== 'Activ', jurnal: function (tip, titlu, campuri) { jurnal(c, tip, titlu, campuri); } }),
       c.status !== 'Activ'
         ? el('div.alert.alert--info', [ el('span.alert__ico', 'ℹ'), el('div', 'Cazul este închis.') ])
         : el('div.formactions', [
-            el('button.btn.btn--primary', { onclick: function () {
+            el('button.btn.btn--primary', { disabled: !semnatInch,
+              title: semnatInch ? '' : 'Este necesară semnătura beneficiarului', onclick: function () {
+              if (!semnatInch) return;
               if (!d.motiv) { UI.toast('Motivul închiderii este obligatoriu', null, 'warn'); return; }
-              c.inchidere = d; c.status = 'Închis planificat'; c.etapa = 'Execution';
+              c.inchidere = d; delete c._inchidereNoua; c.status = 'Închis planificat'; c.etapa = 'Execution';
               jurnal(c, 'modificare', 'Modificare',
                 [ { den: 'Etapa', vechi: 'Monitorizare și revizuire PIA', nou: 'Închiderea cazului' } ]);
               UI.toast('Caz închis', 'Cod ' + c.id, 'ok'); rr();
@@ -1698,25 +1702,48 @@ var ScreenCaseProd = (function () {
     });
   }
 
-  function adaugaMembruEmd(ev, rr) {
-    var ales = '';
-    var m = UI.modal({
-      titlu: 'Adaugă membru EMD',
-      body: el('div.formgrid', [
-        el('div.span-2', UI.field({ label: 'Membru', tip: 'select',
-          optiuni: DB.utilizatori.map(function (u) { return { value: u.id, text: u.nume + ' — ' + u.rol }; }),
-          onchange: function (e) { ales = e.target.value; } }))
-      ]),
-      actiuni: [
-        { text: 'Anulare', onclick: function () { m.close(); } },
-        { text: 'Adaugă', tip: 'primary', onclick: function () {
-            if (!ales) return;
-            ev.emd = ev.emd || [];
-            ev.emd.push({ nume: (DB.user(ales) || {}).nume || ales });
-            m.close(); rr();
-          } }
-      ]
-    });
+  /* Componența EMD a pasului, ca în platformă: fiecare membru e un panel „EMD”
+     cu Categoria, Funcția, Prenume, Nume, Telefon, Email și coșul de ștergere.
+     Cu prenumele și numele completate, membrul primește rândul lui în „Semnătura formularului”. */
+  function componentaEmd(ev, titlu, rr) {
+    ev.emd = (ev.emd || []).filter(function (m) { return m && typeof m === 'object'; });
+    ev.emd.forEach(function (m) { if (!m.id) m.id = 'emd' + Math.random().toString(36).slice(2, 9); });
+    return el('div.card', { 'data-emd': titlu }, [
+      el('div.card__head', el('h2', titlu)),
+      el('div.card__body', [
+        el('div', ev.emd.map(function (m, i) {
+          var functii = NOM.functiiEmd[m.categoria] || [];
+          return el('div.card.mb-12.panelmembru.emdpanel', [
+            el('div.card__head', [
+              el('h4.panelmembru__t', 'EMD'),
+              el('button.btn.btn--sm.btn--ghost.membrurand__del', { type: 'button', title: 'Șterge', 'aria-label': 'Șterge',
+                onclick: function () { ev.emd.splice(i, 1); rr(); } }, Icons.el('trash2'))
+            ]),
+            el('div.card__body', el('div.formgrid', [
+              UI.field({ label: 'Categoria', tip: 'select', value: m.categoria, optiuneGoala: 'Selectează categoria',
+                optiuni: NOM.categoriiEmd, onchange: function (e) { m.categoria = e.target.value; m.functia = ''; rr(); } }),
+              UI.field({ label: 'Funcția', tip: 'select', value: m.functia, optiuneGoala: 'Selectează funcția',
+                optiuni: functii, onchange: function (e) { m.functia = e.target.value; } }),
+              UI.field({ label: 'Prenume', value: m.prenume, onchange: function (e) { m.prenume = e.target.value; rr(); } }),
+              UI.field({ label: 'Nume', value: m.nume, onchange: function (e) { m.nume = e.target.value; rr(); } }),
+              el('div.field', [
+                el('label', 'Telefon'),
+                el('div.phone', [
+                  el('span.phone__pre', '+373'),
+                  el('input.phone__in', { value: m.telefon || '', oninput: function (e) { m.telefon = e.target.value; } })
+                ])
+              ]),
+              UI.field({ label: 'Email', tip: 'email', value: m.email, oninput: function (e) { m.email = e.target.value; } })
+            ]))
+          ]);
+        })),
+        el('button.btn', { type: 'button', onclick: function () {
+          ev.emd.push({ id: 'emd' + Math.random().toString(36).slice(2, 9), categoria: '', functia: '',
+                        prenume: '', nume: '', telefon: '', email: '' });
+          rr();
+        } }, [ Icons.el('circlePlus'), 'Adaugă membru EMD' ])
+      ])
+    ]);
   }
 
   /* ------------------------------------------------------------- subsoluri */
