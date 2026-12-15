@@ -11,13 +11,17 @@
 
    Reguli:
    - semnăturile se pot adăuga și elimina cât formularul nu e finalizat (AC7);
-   - finalizarea cere cel puțin o semnătură și blochează formularul (AC8);
+   - finalizarea cere semnătura din partea beneficiarului și blochează formularul (AC8);
+   - membrii EMD semnează opțional, din componența EMD (calitatea „Membru EMD”);
    - o modificare după finalizare se face doar printr-o versiune nouă, cu motiv;
      versiunea anterioară rămâne în istoric cu semnăturile ei. */
 
 var Semnatura = (function () {
   var el = UI.el;
   var CALITATI = ['Beneficiar', 'Reprezentant legal', 'Altă persoană autorizată'];
+  /* Membrii EMD semnează pe același pad, din componența EMD a evaluării.
+     Semnătura lor e opțională: finalizarea cere doar semnătura din partea beneficiarului. */
+  var MEMBRU_EMD = 'Membru EMD';
 
   /* ---------- pad-ul de semnătură ---------- */
   function padSemnatura(onChanged) {
@@ -101,9 +105,11 @@ var Semnatura = (function () {
 
   /* ---------- fereastra de semnare ---------- */
   function semneaza(opt) {
-    // opt: { formular, beneficiar: { nume, idnp }, onConfirmat }
-    var stare = { semnatura: null, declaratie: false, calitate: CALITATI[0],
-                  nume: opt.beneficiar.nume || '', idnp: opt.beneficiar.idnp || '' };
+    // opt: { formular, beneficiar: { nume, idnp }, membruEmd?: nume, onConfirmat }
+    var emd = !!opt.membruEmd;
+    var stare = { semnatura: null, declaratie: false, calitate: emd ? MEMBRU_EMD : CALITATI[0],
+                  nume: emd ? opt.membruEmd : (opt.beneficiar.nume || ''),
+                  idnp: emd ? '' : (opt.beneficiar.idnp || '') };
     var m;
 
     function poateConfirma() {
@@ -127,7 +133,9 @@ var Semnatura = (function () {
       oninput: function (e) { stare.idnp = e.target.value; } });
 
     /* Beneficiarul vine din cartelă; pentru ceilalți semnatari datele se introduc. */
-    var campCalitate = UI.field({ label: 'Calitatea semnatarului', obligatoriu: true, tip: 'select',
+    var campCalitate = emd
+      ? UI.field({ label: 'Calitatea semnatarului', obligatoriu: true, value: MEMBRU_EMD, readonly: true })
+      : UI.field({ label: 'Calitatea semnatarului', obligatoriu: true, tip: 'select',
       optiuni: CALITATI, value: stare.calitate, onchange: function (e) {
         stare.calitate = e.target.value || CALITATI[0];
         var eBenef = stare.calitate === 'Beneficiar';
@@ -149,7 +157,7 @@ var Semnatura = (function () {
     chk.addEventListener('change', function (e) { stare.declaratie = e.target.checked; actiuni(); });
 
     var body = el('div', { style: 'display:flex;flex-direction:column;gap:14px' }, [
-      el('div.formgrid', [ campCalitate, campNume, campIdnp ]),
+      el('div.formgrid', emd ? [ campCalitate, campNume ] : [ campCalitate, campNume, campIdnp ]),
       pad.el,
       el('label.check', [
         chk,
@@ -191,6 +199,43 @@ var Semnatura = (function () {
     return ev.semnare || (ev.semnare = { versiune: 1, finalizat: false, semnaturi: [], istoric: [] });
   }
   function blocat(ev) { return !!(ev && ev.semnare && ev.semnare.finalizat); }
+  function eEmd(x) { return x.calitate === MEMBRU_EMD; }
+  function areSemnaturaBeneficiar(s) { return s.semnaturi.some(function (x) { return !eEmd(x); }); }
+
+  /* Semnătura unui membru EMD pe versiunea curentă a formularului. */
+  function semnaturaMembru(ev, nume) {
+    var s = ev && ev.semnare;
+    if (!s) return null;
+    for (var i = 0; i < s.semnaturi.length; i++) if (eEmd(s.semnaturi[i]) && s.semnaturi[i].nume === nume) return s.semnaturi[i];
+    return null;
+  }
+
+  /* Rândul unui membru din „Componența EMD ...": semnat (Vezi) sau butonul Semnează. */
+  function membruEmd(opt) {
+    // opt: { caz, ev, formular, nume, rr, jurnal }
+    var s = stareSemnare(opt.ev);
+    var x = semnaturaMembru(opt.ev, opt.nume);
+    if (x) {
+      return el('div.hstack', [
+        el('span.badge.badge--ok', 'Semnat'),
+        el('span.t-sm.t-mute', UI.dataOra(x.data)),
+        el('button.btn.btn--sm', { type: 'button', onclick: function () { vezi(x, opt.formular); } }, 'Vezi')
+      ]);
+    }
+    return el('button.btn.btn--sm', { type: 'button', disabled: s.finalizat, onclick: function () {
+      semneaza({ formular: opt.formular, beneficiar: { nume: opt.caz.beneficiar, idnp: opt.caz.idnp },
+        membruEmd: opt.nume,
+        onConfirmat: function (y) {
+          s.semnaturi.push(y);
+          opt.jurnal('creare', 'Semnare formular', [
+            { den: 'Formular', nou: opt.formular + ' · v' + s.versiune },
+            { den: 'Semnatar', nou: y.nume + ' (' + y.calitate + ')' }
+          ]);
+          UI.toast('Semnătură aplicată', y.nume, 'ok');
+          opt.rr();
+        } });
+    } }, 'Semnează');
+  }
 
   function numeUser(id) { var u = DB.user(id); return u ? u.nume : (id || '—'); }
 
@@ -354,8 +399,8 @@ var Semnatura = (function () {
       el('button.btn', { type: 'button', onclick: adauga }, 'Semnează formularul'),
       el('button.btn', { type: 'button', onclick: function () { previzualizare(c, ev, formular); } }, 'Previzualizare document'),
       el('span.spacer'),
-      el('button.btn.btn--primary', { type: 'button', disabled: !s.semnaturi.length,
-        title: s.semnaturi.length ? '' : 'Este necesară cel puțin o semnătură', onclick: finalizeaza },
+      el('button.btn.btn--primary', { type: 'button', disabled: !areSemnaturaBeneficiar(s),
+        title: areSemnaturaBeneficiar(s) ? '' : 'Este necesară semnătura beneficiarului', onclick: finalizeaza },
         'Finalizează formularul')
     ]));
 
@@ -401,5 +446,6 @@ var Semnatura = (function () {
     ]);
   }
 
-  return { semneaza: semneaza, vezi: vezi, sectiune: sectiune, blocat: blocat, bandaBlocat: bandaBlocat };
+  return { semneaza: semneaza, vezi: vezi, sectiune: sectiune, blocat: blocat, bandaBlocat: bandaBlocat,
+           membruEmd: membruEmd };
 })();

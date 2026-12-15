@@ -495,9 +495,7 @@ var ScreenCaseProd = (function () {
       el('div.card', [
         el('div.card__head', el('h2', 'Componența EMD evaluare inițială')),
         el('div.card__body', [
-          (ev.emd || []).length
-            ? el('ul.tl', ev.emd.map(function (m) { return el('li', [ el('div.tl__t', m.nume || m) ]); }))
-            : null,
+          listaEmd(c, ev, 'Evaluare inițială', rr),
           el('button.btn', { type: 'button', onclick: function () { adaugaMembruEmd(ev, rr); } },
             [ Icons.el('circlePlus'), 'Adaugă membru EMD' ])
         ])
@@ -1356,9 +1354,7 @@ var ScreenCaseProd = (function () {
     box.appendChild(el('div.card', [
       el('div.card__head', el('h2', 'Componența EMD evaluare complexă')),
       el('div.card__body', [
-        (ev.emd || []).length
-          ? el('ul.tl', ev.emd.map(function (m) { return el('li', [ el('div.tl__t', m.nume || m) ]); }))
-          : null,
+        listaEmd(c, ev, 'Evaluare complexă', rr),
         el('button.btn', { onclick: function () { adaugaMembruEmd(ev, rr); } }, '⊕ Adaugă membru EMD')
       ])
     ]));
@@ -1696,6 +1692,19 @@ var ScreenCaseProd = (function () {
           } }
       ]
     });
+  }
+
+  /* Membrii EMD ai evaluării; fiecare poate semna formularul (opțional). */
+  function listaEmd(c, ev, formular, rr) {
+    if (!(ev.emd || []).length) return null;
+    return el('ul.tl', ev.emd.map(function (m) {
+      var nume = m.nume || m;
+      return el('li', el('div.hstack', [
+        el('div.tl__t', nume), el('span.spacer'),
+        Semnatura.membruEmd({ caz: c, ev: ev, formular: formular, nume: nume, rr: rr,
+          jurnal: function (tip, titlu, campuri) { jurnal(c, tip, titlu, campuri); } })
+      ]));
+    }));
   }
 
   function adaugaMembruEmd(ev, rr) {
