@@ -455,5 +455,5 @@ var Semnatura = (function () {
   }
 
   return { semneaza: semneaza, vezi: vezi, sectiune: sectiune, blocat: blocat, bandaBlocat: bandaBlocat,
-           semnatari: semnatari, complet: complet };
+           semnatari: semnatari, complet: complet, tabelSemnaturi: tabelSemnaturi };
 })();

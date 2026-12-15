@@ -1496,8 +1496,29 @@ var ScreenCaseProd = (function () {
       box.appendChild(el('div.formactions', [
         el('button.btn.btn--primary', { onclick: function () { st.tab = 'Execution'; rr(); } }, 'Închide cazul')
       ]));
+      if ((mon.versiuni || []).length) box.appendChild(istoricSemnaturiMonitorizare(mon));
     }
     return box;
+  }
+
+  /* Semnăturile fiecărei monitorizări, pe versiuni, ca istoricul din arhiva măsurilor:
+     cea mai recentă versiune sus. */
+  function istoricSemnaturiMonitorizare(mon) {
+    return el('div.card.mt-16', { 'data-istoric-semnaturi': '' }, [
+      el('div.card__head', el('h2', 'Istoric semnături')),
+      el('div.card__body', mon.versiuni.slice().reverse().map(function (v) {
+        var semn = (v.semnare && v.semnare.semnaturi) || [];
+        return el('div.semn-versiune', { 'data-versiune': v.versiune }, [
+          el('div.formgrid', [
+            el('div.masura__k', [ el('b', 'Versiunea: '), String(v.versiune) ]),
+            el('div.masura__k', [ el('b', 'Data monitorizării: '), v.data ? UI.dataRo(v.data) : '—' ])
+          ]),
+          el('div.mt-8', semn.length
+            ? Semnatura.tabelSemnaturi(semn, 'Monitorizare și revizuire PIA · versiunea ' + v.versiune)
+            : el('p.t-mute.mt-0', 'Monitorizarea nu a fost semnată.'))
+        ]);
+      }))
+    ]);
   }
 
   /* --------------------------------------------------- 6. închiderea cazului */
