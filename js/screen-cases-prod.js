@@ -24,6 +24,11 @@ var ScreenCasesProd = (function () {
      ====================================================================== */
   var NOM = {
 
+    /* Componența EMD: Categoria și Funcția (funcțiile depind de categorie).
+       Valorile se copiază din nomenclatoarele DEV. */
+    categoriiEmd: [],
+    functiiEmd: {},
+
     /* văzut integral în capturi — Evaluare inițială, „Riscuri de vulnerabilitate" */
     vulnerabilitate: [
       'Violență în familie', 'Dizabilitate și etate', 'Copil în situație de risc',

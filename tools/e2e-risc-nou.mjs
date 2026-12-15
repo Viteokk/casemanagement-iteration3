@@ -79,7 +79,10 @@ try {
     const cuSol=et();
     await addRisk('Venituri Mici'); const cuRisc=list();
     btn('Anulare').click(); await w(400); const dupaAnulare=list(); const riscAnulat=c.monitorizare.risks.some(x=>x.den==='Venituri Mici');
-    await startMon(); const R15=(((c.formulare||{})['anexa-15'])||{}).raspunsuri||{}; const curat=Object.values(R15).every(v=>Array.isArray(v)?!v.length:v===undefined||v===''); await addRisk('Venituri Mici'); btn('Adaugă').click(); await w(400);
+    await startMon(); const R15=(((c.formulare||{})['anexa-15'])||{}).raspunsuri||{}; const curat=Object.values(R15).every(v=>Array.isArray(v)?!v.length:v===undefined||v==='');
+    /* the monitoring is added only signed (beneficiary + case manager) */
+    c.monitorizare.nou.semnare={versiune:1,finalizat:false,istoric:[],semnaturi:Semnatura.semnatari(c,c.monitorizare.nou).map(x=>({cheie:x.cheie,calitate:x.calitate,nume:x.nume,semnatura:'',data:'2026-12-15 10:00',facilitatDe:'u1'}))};
+    await addRisk('Venituri Mici'); btn('Adaugă').click(); await w(400);
     const pastrat=c.monitorizare.risks.filter(x=>x.den==='Venituri Mici').map(x=>!!x.inLucru);
     return {view, nou, titluri, faraSol, cuSol, cuRisc, dupaAnulare, riscAnulat, curat, pastrat, dupaSalvare:list()}; })()`);
   check('Monitoring view: no forms section', r.view.length === 0, r);

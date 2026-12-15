@@ -1,4 +1,4 @@
-// Headless e2e: EMD members sign the evaluation on the signature pad (optional); finalization needs the beneficiary side.
+// Headless e2e: signature rows per step (beneficiary, case manager, EMD members with first+last name), all mandatory; closure: beneficiary only.
 // Usage: node tools/e2e-semnatura-emd.mjs [baseUrl]   (server must be running)
 import { spawn } from 'node:child_process';
 import { mkdtempSync } from 'node:fs';
@@ -43,20 +43,19 @@ const draw = async () => {
 };
 const H = `const w=ms=>new Promise(r=>setTimeout(r,ms));
   const tab=n=>[...document.querySelectorAll('.tab')].find(b=>b.textContent.trim()===n).click();
-  const card=t=>[...document.querySelectorAll('main .card')].find(c=>c.querySelector('.card__head h2')?.textContent.trim()===t);
+  const sec=()=>document.querySelector('main [data-semnare]');
+  const rows=()=>[...sec().querySelectorAll('tbody tr')].map(t=>t.children[1].textContent.trim()+':'+t.children[0].textContent.trim()+':'+(t.querySelector('button')?.textContent||''));
   const mbtn=t=>[...document.querySelectorAll('#modal-root button')].find(b=>b.textContent.trim()===t);
-  const fin=()=>[...document.querySelectorAll('main button')].find(b=>b.textContent.trim()==='Finalizează formularul');`;
-const signEmd = async (cardTitle, nume) => {
+  const mainBtn=t=>[...document.querySelectorAll('main button')].find(b=>b.textContent.trim()===t);
+  const setF=(root,label,v)=>{const f=[...root.querySelectorAll('.field')].find(x=>x.querySelector('label')?.textContent.trim()===label); const i=f.querySelector('input,select'); i.value=v; i.dispatchEvent(new Event('input',{bubbles:true})); i.dispatchEvent(new Event('change',{bubbles:true}));};`;
+// signs the row whose key starts with `cheie`; returns the modal's readonly values
+const signRow = async cheie => {
   const m = await evaluate(`(async()=>{${H}
-    const li=[...card('${cardTitle}').querySelectorAll('li')].find(l=>l.textContent.includes('${nume}'));
-    [...li.querySelectorAll('button')].find(b=>b.textContent.trim()==='Semnează').click(); await w(300);
-    const v=[...document.querySelectorAll('#modal-root input')].filter(i=>i.type!=='checkbox').map(i=>i.value);
-    return {v, confirmDisabled: mbtn('Confirmă semnătura').disabled};})()`);
+    sec().querySelector('tr[data-semnatar^="${cheie}"] button').click(); await w(300);
+    return [...document.querySelectorAll('#modal-root input, #modal-root select')].filter(i=>i.type!=='checkbox').map(i=>i.value);})()`);
   await draw();
-  const r = await evaluate(`(async()=>{${H}
-    document.querySelector('#modal-root input[type=checkbox]').click(); await w(150);
-    const en=!mbtn('Confirmă semnătura').disabled; mbtn('Confirmă semnătura').click(); await w(400); return en;})()`);
-  return { ...m, confirmEnabled: r };
+  await evaluate(`(async()=>{${H} document.querySelector('#modal-root input[type=checkbox]').click(); await w(150); mbtn('Confirmă semnătura').click(); await w(400);})()`);
+  return m;
 };
 
 try {
@@ -64,51 +63,77 @@ try {
   await send('Page.navigate', { url: BASE + '/' });
   await sleep(1500);
 
-  // Initial Evaluation: EMD member signs, finalization still needs the beneficiary
+  // Initial Evaluation
   let r = await evaluate(`(async()=>{${H}
-    const c=DB.caz('S01-NESEMNAT'); c.evalInit.emd=[{nume:'Membru Unu'},{nume:'Membru Doi'}];
+    const c=DB.caz('S01-NESEMNAT'); c.evalInit.emd=[];
     location.hash='#/caz/S01-NESEMNAT'; await w(500); tab('Evaluare inițială'); await w(400);
-    const rows=[...card('Componența EMD evaluare inițială').querySelectorAll('li')].map(l=>[l.textContent.includes('Membru'), !!l.querySelector('button')]);
-    return {rows, finDisabled: fin().disabled};})()`);
-  check('IE: each EMD member has a Semnează button', r.rows.length === 2 && r.rows.every(x => x[0] && x[1]), r);
-  check('IE: no signature → finalization disabled', r.finDisabled === true, r);
+    const inainte=rows(), finDis=mainBtn('Finalizează formularul').disabled;
+    [...document.querySelectorAll('main button')].find(b=>b.textContent.trim()==='Adaugă membru EMD').click(); await w(300);
+    const p=()=>document.querySelector('main [data-emd] .emdpanel');
+    const etichete=[...p().querySelectorAll('.field > label')].map(l=>l.textContent.trim());
+    const titlu=p().querySelector('.panelmembru__t').textContent, cos=!!p().querySelector('.membrurand__del');
+    const dupaAdaugare=rows().length;
+    setF(p(),'Prenume','Victor'); await w(300); const doarPrenume=rows().length;
+    setF(p(),'Nume','Ursu'); await w(300);
+    return {inainte, finDis, etichete, titlu, cos, dupaAdaugare, doarPrenume, dupaNume:rows()};})()`);
+  check('IE: rows for beneficiary and case manager, finalization disabled', r.inainte.length === 2 && /^Beneficiar:/.test(r.inainte[0]) && /^Manager de caz:/.test(r.inainte[1]) && r.finDis, r);
+  check('IE: EMD panel like the platform (EMD, Categoria, Funcția, Prenume, Nume, Telefon, Email, bin)', r.titlu === 'EMD' && r.cos && r.etichete.join() === 'Categoria,Funcția,Prenume,Nume,Telefon,Email', r);
+  check('IE: EMD row appears only with first and last name', r.dupaAdaugare === 2 && r.doarPrenume === 2 && r.dupaNume.length === 3 && r.dupaNume[2] === 'Membru EMD:Victor Ursu:Semnează', r);
 
-  let s = await signEmd('Componența EMD evaluare inițială', 'Membru Unu');
-  check('IE: EMD sign modal shows Membru EMD + name, no IDNP', s.v.join('|') === 'Membru EMD|Membru Unu' && s.confirmDisabled && s.confirmEnabled, s);
+  let m = await signRow('beneficiar');
+  check('IE: beneficiary signs with quality select (Beneficiar)', m[0] === 'Beneficiar', m);
+  m = await signRow('manager');
+  check('IE: case manager row is fixed (Manager de caz)', m[0] === 'Manager de caz' && m[1].length > 0, m);
+  r = await evaluate(`(async()=>{${H} return {fin: mainBtn('Finalizează formularul').disabled, badge: sec().querySelector('.badge').textContent};})()`);
+  check('IE: without the EMD signature finalization stays disabled', r.fin === true && r.badge === 'Semnat parțial', r);
+  m = await signRow('emd:');
+  check('IE: EMD signs with Membru EMD + name', m.join('|') === 'Membru EMD|Victor Ursu', m);
   r = await evaluate(`(async()=>{${H}
-    const ev=DB.caz('S01-NESEMNAT').evalInit; const lis=[...card('Componența EMD evaluare inițială').querySelectorAll('li')];
-    const tbl=[...card('Semnătura formularului').querySelectorAll('tbody tr')].map(t=>t.children[1].textContent.trim());
-    return {sem: ev.semnare.semnaturi.map(x=>x.calitate+':'+x.nume), unu: lis[0].textContent, doiBtn: !!lis[1].querySelector('button')?.textContent.includes('Semnează'),
-      tbl, finDisabled: fin().disabled, badge: card('Semnătura formularului').querySelector('.badge').textContent};})()`);
-  check('IE: EMD signature saved on the evaluation', r.sem.join() === 'Membru EMD:Membru Unu', r);
-  check('IE: signed member shows Semnat; the other can still sign', /Semnat/.test(r.unu) && /Vezi/.test(r.unu) && r.doiBtn, r);
-  check('IE: EMD signature listed under Semnătura formularului', r.tbl.join() === 'Membru EMD', r);
-  check('IE: EMD signature alone does not allow finalization', r.finDisabled === true, r);
+    const en=!mainBtn('Finalizează formularul').disabled; mainBtn('Finalizează formularul').click(); await w(300); mbtn('Finalizează').click(); await w(400);
+    const ev=DB.caz('S01-NESEMNAT').evalInit; return {en, fin: ev.semnare.finalizat, sem: ev.semnare.semnaturi.map(x=>x.calitate)};})()`);
+  check('IE: all three signed → finalized', r.en && r.fin && r.sem.join() === 'Beneficiar,Manager de caz,Membru EMD', r);
 
-  // beneficiary signs → finalization possible with only one of two EMD members signed
-  await evaluate(`(async()=>{${H} [...document.querySelectorAll('main button')].find(b=>b.textContent.trim()==='Semnează formularul').click(); await w(300);})()`);
-  await draw();
+  // removing an EMD member drops its row and signature (form open)
   r = await evaluate(`(async()=>{${H}
-    document.querySelector('#modal-root input[type=checkbox]').click(); await w(150); mbtn('Confirmă semnătura').click(); await w(400);
-    const en=!fin().disabled; fin().click(); await w(300); mbtn('Finalizează').click(); await w(400);
-    const ev=DB.caz('S01-NESEMNAT').evalInit; const li2=[...card('Componența EMD evaluare inițială').querySelectorAll('li')][1];
-    return {en, fin: ev.semnare.finalizat, doiDisabled: li2.querySelector('button').disabled || !!li2.closest('fieldset[disabled]')};})()`);
-  check('IE: beneficiary signature enables finalization (EMD optional)', r.en && r.fin, r);
-  check('IE: after finalization the unsigned EMD member cannot sign', r.doiDisabled === true, r);
-
-  // Complex Evaluation
-  r = await evaluate(`(async()=>{${H}
-    const c=DB.caz('S04-COMPLEXA'); c.evalComplexa=c.evalComplexa||{risks:[],emd:[]}; c.evalComplexa.emd=[{nume:'Membru Trei'}];
+    const c=DB.caz('S04-COMPLEXA'); c.evalComplexa=c.evalComplexa||{risks:[],emd:[]}; c.evalComplexa.emd=[{id:'x1',prenume:'Ana',nume:'Rusu'}];
     location.hash='#/caz/S01-NESEMNAT'; await w(200); location.hash='#/caz/S04-COMPLEXA'; await w(500); tab('Evaluare complexă'); await w(400);
-    return {btn: !!card('Componența EMD evaluare complexă').querySelector('li button')};})()`);
-  check('EC: EMD member has a Semnează button', r.btn, r);
-  s = await signEmd('Componența EMD evaluare complexă', 'Membru Trei');
+    return rows();})()`);
+  check('EC: rows for beneficiary, case manager and EMD member', r.length === 3 && /^Membru EMD:Ana Rusu/.test(r[2]), r);
+  await signRow('emd:x1');
   r = await evaluate(`(async()=>{${H}
-    const ev=DB.caz('S04-COMPLEXA').evalComplexa;
-    return {sem: ev.semnare.semnaturi.map(x=>x.calitate+':'+x.nume), finDisabled: fin().disabled,
-      jurnal: JSON.stringify(DB.caz('S04-COMPLEXA')).includes('Membru Trei (Membru EMD)')};})()`);
-  check('EC: EMD signature saved, finalization still needs the beneficiary', r.sem.join() === 'Membru EMD:Membru Trei' && r.finDisabled, r);
-  check('EC: signing is logged in the case history', r.jurnal, r);
+    const signed=DB.caz('S04-COMPLEXA').evalComplexa.semnare.semnaturi.length;
+    document.querySelector('main [data-emd] .membrurand__del').click(); await w(300);
+    return {signed, rows: rows().length, left: DB.caz('S04-COMPLEXA').evalComplexa.semnare.semnaturi.length};})()`);
+  check('EC: deleting the EMD member removes its row and signature', r.signed === 1 && r.rows === 2 && r.left === 0, r);
+
+  // PIA
+  r = await evaluate(`(async()=>{${H}
+    location.hash='#/caz/7HQ2M4XKPVDNL'; await w(500); tab('Elaborare PIA'); await w(400);
+    return {rows: rows(), fin: !!mainBtn('Finalizează formularul')};})()`);
+  check('PIA: signature section with beneficiary and case manager', r.rows.length === 2 && r.fin, r);
+
+  // Monitoring
+  r = await evaluate(`(async()=>{${H}
+    location.hash='#/caz/7HQ2M4XKPVDNL'; await w(400); tab('Monitorizare și revizuire PIA'); await w(300);
+    const vedere=!!sec();
+    mainBtn('Acțiuni').click(); await w(250); [...document.querySelectorAll('button, [role=menuitem], a')].find(b=>b.textContent.includes('Monitorizare și Revizuire')).click(); await w(500);
+    return {vedere, rows: rows(), add: mainBtn('Adaugă').disabled};})()`);
+  check('Monitoring: signatures only in the new monitoring, Adaugă disabled until signed', !r.vedere && r.rows.length === 2 && r.add, r);
+  await signRow('beneficiar'); await signRow('manager');
+  r = await evaluate(`(async()=>{${H}
+    const c=DB.caz('7HQ2M4XKPVDNL'); const n=(c.monitorizare.versiuni||[]).length; const en=!mainBtn('Adaugă').disabled; mainBtn('Adaugă').click(); await w(400);
+    const vs=c.monitorizare.versiuni||[]; const v=vs[vs.length-1]||{};
+    return {en, added: vs.length===n+1, modal: document.querySelector('#modal-root')?.innerText.slice(0,200), sem: (v.semnare?.semnaturi||[]).map(x=>x.calitate), draft: !!c.monitorizare.nou};})()`);
+  check('Monitoring: signed → Adaugă saves the monitoring with its signatures', r.en && r.added && r.sem.join() === 'Beneficiar,Manager de caz' && !r.draft, r);
+
+  // Closure: beneficiary only
+  r = await evaluate(`(async()=>{${H}
+    location.hash='#/caz/7HQ2M4XKPVDNL'; await w(400); tab('Monitorizare și revizuire PIA'); await w(300); mainBtn('Închide cazul').click(); await w(400);
+    return {rows: rows(), dis: mainBtn('Închide cazul').disabled, fin: !!mainBtn('Finalizează formularul')};})()`);
+  check('Closure: only the beneficiary signs; Închide cazul disabled until signed', r.rows.length === 1 && /^Beneficiar:/.test(r.rows[0]) && r.dis && !r.fin, r);
+  await signRow('beneficiar');
+  r = await evaluate(`(async()=>{${H} return {dis: mainBtn('Închide cazul').disabled};})()`);
+  check('Closure: beneficiary signature enables Închide cazul', r.dis === false, r);
 } catch (e) { check('run', false, String(e)); }
 finally {
   const failed = results.filter(x => !x.ok).length;
