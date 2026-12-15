@@ -133,6 +133,15 @@ try {
     return {en, added: vs.length===n+1, sem: (v.semnare?.semnaturi||[]).map(x=>x.calitate), emd: (v.emd||[]).map(x=>x.prenume+' '+x.nume), draft: !!c.monitorizare.nou};})()`);
   check('Monitoring: EMD signature optional — beneficiary + manager enable Adaugă', r.en && r.added && r.sem.join() === 'Beneficiar,Manager de caz' && !r.draft, r);
   check('Monitoring: the EMD composition is saved with the monitoring', r.emd.join() === 'Ion Rotari', r);
+  r = await evaluate(`(async()=>{${H}
+    const h=document.querySelector('main [data-istoric-semnaturi]'); const bl=[...h.querySelectorAll('[data-versiune]')];
+    const top=bl[0]; return {versiuni: bl.map(b=>b.dataset.versiune), top: [...top.querySelectorAll('tbody tr')].map(t=>t.children[1].textContent.trim()), titlu: h.querySelector('h2').textContent};})()`);
+  check('Monitoring view: Istoric semnături, newest version first, with its signatures', r.titlu === 'Istoric semnături' && r.versiuni[0] === String(Math.max(...r.versiuni.map(Number))) && r.top.join() === 'Beneficiar,Manager de caz', r);
+  r = await evaluate(`(async()=>{${H}
+    location.hash='#/caz/ZNDA7TESTCAZ5'; await w(500); tab('Monitorizare și revizuire PIA'); await w(400);
+    const bl=[...document.querySelectorAll('main [data-istoric-semnaturi] [data-versiune]')];
+    return bl.map(b=>b.dataset.versiune+':'+[...b.querySelectorAll('tbody tr')].map(t=>t.children[1].textContent.trim()).join('|'));})()`);
+  check('Demo case: signatures per monitoring version (v1 with EMD, v0)', r.join(';') === '1:Beneficiar|Manager de caz|Membru EMD;0:Beneficiar|Manager de caz', r);
 
   // Closure: beneficiary only
   r = await evaluate(`(async()=>{${H}

@@ -168,6 +168,18 @@ var ScreenCasesProd = (function () {
       tel: '', statutOc: 'Elev/Elevă', diz: '', raion: 'mun. Chișinău', localitate: 'Chișinău' }
   ];
 
+  /* Semnăturile demo ale unei versiuni de monitorizare: [cheie, calitate, nume sau id utilizator]. */
+  function semnareDemo(data, randuri) {
+    var img = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="520" height="220">' +
+      '<path d="M40 150 C 80 60, 120 60, 140 140 S 200 190, 230 110 S 300 40, 320 130 S 400 170, 470 90" fill="none" ' +
+      'stroke="#111827" stroke-width="3" stroke-linecap="round"/></svg>');
+    return { versiune: 1, finalizat: false, istoric: [], semnaturi: randuri.map(function (r, i) {
+      var u = DB.user ? DB.user(r[2]) : null;
+      return { cheie: r[0], calitate: r[1], nume: u ? u.nume : r[2], idnp: '', semnatura: img,
+               data: data + ' 1' + i + ':' + (10 + i * 7), facilitatDe: 'u6' };
+    }) };
+  }
+
   function masura(tip, serviciu, statut, deLa, panaLa, comentariu, nedet) {
     return {
       type: tip, locationName: serviciu, statut: statut, tipManagement: 'Familial',
@@ -338,8 +350,13 @@ var ScreenCasesProd = (function () {
       pia: { data: '2026-06-01', risks: [] },
       monitorizare: {
         versiuni: [
-          { versiune: 0, data: '2026-07-10', canal: 'La domiciliu' },
-          { versiune: 1, data: '2026-08-20', canal: 'Prin telefon' }
+          { versiune: 0, data: '2026-07-10', canal: 'La domiciliu',
+            semnare: semnareDemo('2026-07-10', [ [ 'beneficiar', 'Beneficiar', 'Caraman Iuri' ], [ 'manager', 'Manager de caz', 'u6' ] ]) },
+          { versiune: 1, data: '2026-08-20', canal: 'Prin telefon',
+            emd: [ { id: 'emd-z5-1', categoria: 'Sănătate', functia: 'Medic de familie', prenume: 'Vera', nume: 'Munteanu',
+                     telefon: '69112233', email: 'vera.munteanu@exemplu.md' } ],
+            semnare: semnareDemo('2026-08-20', [ [ 'beneficiar', 'Beneficiar', 'Caraman Iuri' ], [ 'manager', 'Manager de caz', 'u6' ],
+                                                 [ 'emd:emd-z5-1', 'Membru EMD', 'Vera Munteanu' ] ]) }
         ],
         risks: [ { den: 'Dizabilitate și etate', confirmed: true, interventionMeasures: [
           masura('Referire la alte servicii',
