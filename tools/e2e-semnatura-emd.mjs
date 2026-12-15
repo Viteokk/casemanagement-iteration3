@@ -138,13 +138,20 @@ try {
   check('Monitoring: EMD signature optional — beneficiary + manager enable Adaugă', r.en && r.added && r.sem.join() === 'Beneficiar,Manager de caz' && !r.draft, r);
   check('Monitoring: the EMD composition is saved with the monitoring', r.emd.join() === 'Ion Rotari', r);
   r = await evaluate(`(async()=>{${H}
+    const act=t=>{[...document.querySelectorAll('main .acmenu > button')][0].click(); return w(150).then(()=>{const b=[...document.querySelectorAll('.acmenu__item')].find(x=>x.textContent.includes(t)); b.click(); return w(300);});};
+    const ascuns=!document.querySelector('main [data-istoric-semnaturi]');
+    await act('Afișează istoricul semnăturilor');
     const h=document.querySelector('main [data-istoric-semnaturi]'); const bl=[...h.querySelectorAll('[data-versiune]')];
-    const top=bl[0]; return {versiuni: bl.map(b=>b.dataset.versiune), top: [...top.querySelectorAll('tbody tr')].map(t=>t.children[1].textContent.trim()), titlu: h.querySelector('h2').textContent};})()`);
-  check('Monitoring view: Istoric semnături, newest version first, with its signatures', r.titlu === 'Istoric semnături' && r.versiuni[0] === String(Math.max(...r.versiuni.map(Number))) && r.top.join() === 'Beneficiar,Manager de caz', r);
+    const top=bl[0]; const r={ascuns, versiuni: bl.map(b=>b.dataset.versiune), open: bl.map(b=>b.open), top: [...top.querySelectorAll('[data-semnatura]')].map(t=>t.dataset.semnatura), titlu: h.querySelector('h2').textContent};
+    await act('Ascunde istoricul semnăturilor'); r.dupaAscunde=!document.querySelector('main [data-istoric-semnaturi]'); return r;})()`);
+  check('Monitoring view: history hidden by default, Acțiuni shows / hides it', r.ascuns && r.dupaAscunde, r);
+  check('Monitoring view: Istoric semnături, newest version first (open), with its signatures', r.titlu === 'Istoric semnături' && r.versiuni[0] === String(Math.max(...r.versiuni.map(Number))) && r.open[0] && !r.open[1] && r.top.join() === 'Beneficiar,Manager de caz', r);
   r = await evaluate(`(async()=>{${H}
     location.hash='#/caz/ZNDA7TESTCAZ5'; await w(500); tab('Monitorizare și revizuire PIA'); await w(400);
+    [...document.querySelectorAll('main .acmenu > button')][0].click(); await w(150);
+    [...document.querySelectorAll('.acmenu__item')].find(x=>x.textContent.includes('Afișează istoricul semnăturilor')).click(); await w(300);
     const bl=[...document.querySelectorAll('main [data-istoric-semnaturi] [data-versiune]')];
-    return bl.map(b=>b.dataset.versiune+':'+[...b.querySelectorAll('tbody tr')].map(t=>t.children[1].textContent.trim()).join('|'));})()`);
+    return bl.map(b=>b.dataset.versiune+':'+[...b.querySelectorAll('[data-semnatura]')].map(t=>t.dataset.semnatura).join('|'));})()`);
   check('Demo case: signatures per monitoring version (v1 with EMD, v0)', r.join(';') === '1:Beneficiar|Manager de caz|Membru EMD;0:Beneficiar|Manager de caz', r);
 
   // Closure: beneficiary only
