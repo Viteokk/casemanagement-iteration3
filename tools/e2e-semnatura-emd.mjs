@@ -76,6 +76,8 @@ try {
     setF(p(),'Prenume','Victor'); await w(300); const doarPrenume=rows().length;
     setF(p(),'Nume','Ursu'); await w(300);
     return {inainte, finDis, etichete, titlu, cos, dupaAdaugare, doarPrenume, dupaNume:rows()};})()`);
+  r.cap = await evaluate(`(async()=>{${H} return [...sec().querySelectorAll('thead th')].map(t=>t.textContent).filter(Boolean).join();})()`);
+  check('Signature table has no date column (Semnatar, Calitatea, Facilitat de)', r.cap === 'Semnatar,Calitatea,Facilitat de', r.cap);
   check('IE: rows for beneficiary and case manager, finalization disabled', r.inainte.length === 2 && /^Beneficiar:/.test(r.inainte[0]) && /^Manager de caz:/.test(r.inainte[1]) && r.finDis, r);
   check('IE: EMD panel like the platform (EMD, Categoria, Funcția, Prenume, Nume, Telefon, Email, bin)', r.titlu === 'EMD' && r.cos && r.etichete.join() === 'Categoria,Funcția,Prenume,Nume,Telefon,Email', r);
   check('IE: EMD row appears only with first and last name', r.dupaAdaugare === 2 && r.doarPrenume === 2 && r.dupaNume.length === 3 && r.dupaNume[2] === 'Membru EMD:Victor Ursu:Semnează', r);

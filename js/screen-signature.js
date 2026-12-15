@@ -202,13 +202,11 @@ var Semnatura = (function () {
 
   function tabelSemnaturi(lista, formular, onElimina) {
     return el('div.tablewrap', el('table.tbl', [
-      el('thead', el('tr', [ el('th', 'Semnatar'), el('th', 'Calitatea'), el('th', 'Data și ora'),
-                             el('th', 'Facilitat de') ])),
+      el('thead', el('tr', [ el('th', 'Semnatar'), el('th', 'Calitatea'), el('th', 'Facilitat de') ])),
       el('tbody', lista.map(function (s, i) {
         return el('tr', [
           el('td', [ el('div', s.nume), s.idnp ? el('div.t-sm.t-mute', s.idnp) : null ]),
           el('td', s.calitate),
-          el('td', UI.dataOra(s.data)),
           el('td', numeUser(s.facilitatDe))
         ]);
       }))
@@ -385,17 +383,16 @@ var Semnatura = (function () {
       ? s.semnaturi.map(function (x) { return { x: x, nume: x.nume, calitate: x.calitate }; })
       : randuri.map(function (r) { return { r: r, x: semnaturaPentru(s, r.cheie), nume: r.nume, calitate: r.calitate }; });
     body.appendChild(el('div.tablewrap', el('table.tbl', [
-      el('thead', el('tr', [ el('th', 'Semnatar'), el('th', 'Calitatea'), el('th', 'Data și ora'),
-                             el('th', 'Facilitat de'), el('th', '') ])),
+      el('thead', el('tr', [ el('th', 'Semnatar'), el('th', 'Calitatea'), el('th', 'Facilitat de'), el('th', '') ])),
       el('tbody', afisate.map(function (a) {
         var x = a.x;
         return el('tr', { 'data-semnatar': a.r ? a.r.cheie : cheieSemnatura(x) }, [
           el('td', [ el('div', x ? x.nume : a.nume), x && x.idnp ? el('div.t-sm.t-mute', x.idnp) : null ]),
           el('td', x ? x.calitate : a.calitate),
-          el('td', x ? UI.dataOra(x.data) : el('span.badge.badge--mute', 'Nesemnat')),
           el('td', x ? numeUser(x.facilitatDe) : '—'),
           el('td', { style: 'text-align:right;white-space:nowrap' },
-            !x && poateSemna ? el('button.btn.btn--sm', { type: 'button', onclick: function () { adauga(a.r); } }, 'Semnează') : null)
+            x ? null : poateSemna ? el('button.btn.btn--sm', { type: 'button', onclick: function () { adauga(a.r); } }, 'Semnează')
+              : el('span.badge.badge--mute', 'Nesemnat'))
         ]);
       }))
     ])));
