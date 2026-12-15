@@ -119,14 +119,20 @@ try {
     location.hash='#/caz/7HQ2M4XKPVDNL'; await w(400); tab('Monitorizare și revizuire PIA'); await w(300);
     const vedere=!!sec();
     mainBtn('Acțiuni').click(); await w(250); [...document.querySelectorAll('button, [role=menuitem], a')].find(b=>b.textContent.includes('Monitorizare și Revizuire')).click(); await w(500);
-    return {vedere, rows: rows(), add: mainBtn('Adaugă').disabled};})()`);
-  check('Monitoring: signatures only in the new monitoring, Adaugă disabled until signed', !r.vedere && r.rows.length === 2 && r.add, r);
+    const inainte=rows();
+    [...document.querySelectorAll('main button')].find(b=>b.textContent.trim()==='Adaugă membru EMD').click(); await w(300);
+    const p=()=>document.querySelector('main [data-emd="Componența EMD monitorizare și revizuire"] .emdpanel');
+    setF(p(),'Prenume','Ion'); await w(200); setF(p(),'Nume','Rotari'); await w(300);
+    return {vedere, inainte, rows: rows(), add: mainBtn('Adaugă').disabled};})()`);
+  check('Monitoring: signatures only in the new monitoring, Adaugă disabled until signed', !r.vedere && r.inainte.length === 2 && r.add, r);
+  check('Monitoring: EMD composition; filled EMD member gets a signature row', r.rows.length === 3 && r.rows[2] === 'Membru EMD:Ion Rotari:Semnează', r);
   await signRow('beneficiar'); await signRow('manager');
   r = await evaluate(`(async()=>{${H}
     const c=DB.caz('7HQ2M4XKPVDNL'); const n=(c.monitorizare.versiuni||[]).length; const en=!mainBtn('Adaugă').disabled; mainBtn('Adaugă').click(); await w(400);
     const vs=c.monitorizare.versiuni||[]; const v=vs[vs.length-1]||{};
-    return {en, added: vs.length===n+1, modal: document.querySelector('#modal-root')?.innerText.slice(0,200), sem: (v.semnare?.semnaturi||[]).map(x=>x.calitate), draft: !!c.monitorizare.nou};})()`);
-  check('Monitoring: signed → Adaugă saves the monitoring with its signatures', r.en && r.added && r.sem.join() === 'Beneficiar,Manager de caz' && !r.draft, r);
+    return {en, added: vs.length===n+1, sem: (v.semnare?.semnaturi||[]).map(x=>x.calitate), emd: (v.emd||[]).map(x=>x.prenume+' '+x.nume), draft: !!c.monitorizare.nou};})()`);
+  check('Monitoring: EMD signature optional — beneficiary + manager enable Adaugă', r.en && r.added && r.sem.join() === 'Beneficiar,Manager de caz' && !r.draft, r);
+  check('Monitoring: the EMD composition is saved with the monitoring', r.emd.join() === 'Ion Rotari', r);
 
   // Closure: beneficiary only
   r = await evaluate(`(async()=>{${H}
