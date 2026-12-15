@@ -517,6 +517,13 @@ var ScenariiSeed = (function () {
         suspendatDe: 'u5', reactivatLa: '2026-04-10 14:30', reactivatDe: 'u1', comentariuReactivare: 'Contact restabilit.', pis: [] } ];
     }
 
+    /* Un membru EMD completat, ca exemplu de rând de semnătură EMD. */
+    var s01 = DB.caz('S01-NESEMNAT');
+    if (s01 && !(s01.evalInit.emd || []).length) {
+      s01.evalInit.emd = [ { id: 'emd-s01-1', categoria: 'Asistență socială', functia: 'Asistent social comunitar',
+        prenume: 'Victor', nume: 'Ursu', telefon: '79876548', email: 'victor.ursu@exemplu.md' } ];
+    }
+
     var s02 = DB.caz('S02-FINALIZAT');
     if (s02 && !s02.evalInit.semnare) {
       s02.evalInit.data = '2026-07-20';

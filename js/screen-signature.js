@@ -10,7 +10,7 @@
      istoric:   [{ versiune, finalizatLa, finalizatDe, semnaturi, motiv, inlocuitLa, inlocuitDe }] }
 
    Reguli:
-   - semnăturile se pot adăuga și elimina cât formularul nu e finalizat (AC7);
+   - semnăturile se adaugă cât formularul nu e finalizat (AC7);
    - fiecare pas are rânduri de semnătură pentru beneficiar, managerul de caz și
      membrii EMD cu prenume și nume completate (la închiderea cazului, doar beneficiarul);
    - finalizarea cere toate semnăturile și blochează formularul (AC8);
@@ -203,18 +203,13 @@ var Semnatura = (function () {
   function tabelSemnaturi(lista, formular, onElimina) {
     return el('div.tablewrap', el('table.tbl', [
       el('thead', el('tr', [ el('th', 'Semnatar'), el('th', 'Calitatea'), el('th', 'Data și ora'),
-                             el('th', 'Facilitat de'), el('th', '') ])),
+                             el('th', 'Facilitat de') ])),
       el('tbody', lista.map(function (s, i) {
         return el('tr', [
           el('td', [ el('div', s.nume), s.idnp ? el('div.t-sm.t-mute', s.idnp) : null ]),
           el('td', s.calitate),
           el('td', UI.dataOra(s.data)),
-          el('td', numeUser(s.facilitatDe)),
-          el('td', { style: 'text-align:right;white-space:nowrap' }, [
-            el('button.btn.btn--sm', { type: 'button', onclick: function () { vezi(s, formular); } }, 'Vezi'),
-            onElimina ? el('button.btn.btn--sm', { type: 'button', style: 'margin-left:6px',
-              onclick: function () { onElimina(i); } }, 'Elimină') : null
-          ])
+          el('td', numeUser(s.facilitatDe))
         ]);
       }))
     ]));
@@ -326,18 +321,6 @@ var Semnatura = (function () {
         } });
     }
 
-    function elimina(x) {
-      UI.confirma('Elimină semnătura', 'Semnătura persoanei ' + x.nume + ' va fi eliminată din formular.',
-        function () {
-          s.semnaturi.splice(s.semnaturi.indexOf(x), 1);
-          opt.jurnal('modificare', 'Eliminare semnătură', [
-            { den: 'Formular', nou: formular + ' · v' + s.versiune },
-            { den: 'Semnatar', vechi: x.nume + ' (' + x.calitate + ')', nou: 'eliminat' }
-          ]);
-          rr();
-        }, 'Elimină', 'danger');
-    }
-
     function finalizeaza() {
       UI.confirma('Finalizează formularul',
         'După finalizare formularul și semnăturile nu mai pot fi modificate. O modificare ulterioară cere o versiune nouă.',
@@ -410,11 +393,8 @@ var Semnatura = (function () {
           el('td', x ? x.calitate : a.calitate),
           el('td', x ? UI.dataOra(x.data) : el('span.badge.badge--mute', 'Nesemnat')),
           el('td', x ? numeUser(x.facilitatDe) : '—'),
-          el('td', { style: 'text-align:right;white-space:nowrap' }, x ? [
-            el('button.btn.btn--sm', { type: 'button', onclick: function () { vezi(x, formular); } }, 'Vezi'),
-            poateSemna ? el('button.btn.btn--sm', { type: 'button', style: 'margin-left:6px',
-              onclick: function () { elimina(x); } }, 'Elimină') : null
-          ] : poateSemna ? el('button.btn.btn--sm', { type: 'button', onclick: function () { adauga(a.r); } }, 'Semnează') : null)
+          el('td', { style: 'text-align:right;white-space:nowrap' },
+            !x && poateSemna ? el('button.btn.btn--sm', { type: 'button', onclick: function () { adauga(a.r); } }, 'Semnează') : null)
         ]);
       }))
     ])));

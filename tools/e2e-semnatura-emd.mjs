@@ -82,6 +82,8 @@ try {
 
   let m = await signRow('beneficiar');
   check('IE: beneficiary signs with quality select (Beneficiar)', m[0] === 'Beneficiar', m);
+  r = await evaluate(`(async()=>{${H} return [...sec().querySelector('tr[data-semnatar="beneficiar"]').querySelectorAll('button')].map(b=>b.textContent);})()`);
+  check('Signed row has no Vezi / Elimină buttons', r.length === 0, r);
   m = await signRow('manager');
   check('IE: case manager row is fixed (Manager de caz)', m[0] === 'Manager de caz' && m[1].length > 0, m);
   r = await evaluate(`(async()=>{${H} return {fin: mainBtn('Finalizează formularul').disabled, badge: sec().querySelector('.badge').textContent};})()`);
