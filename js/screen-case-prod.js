@@ -1453,10 +1453,12 @@ var ScreenCaseProd = (function () {
         '⊕ Adaugă vulnerabilitate'));
       var formulareMon = FormularePas.sectiune(c, 'PiaExecution', rr);
       if (formulareMon) box.appendChild(formulareMon);
-      /* Semnăturile monitorizării noi: beneficiarul și managerul de caz. Monitorizarea
-         se adaugă doar semnată; „Anulare" renunță și la semnături. */
+      /* Semnăturile monitorizării noi: beneficiarul și managerul de caz (obligatorii) și
+         membrii EMD ai monitorizării (opțional). Monitorizarea se adaugă doar cu semnăturile
+         obligatorii; „Anulare" renunță și la EMD, și la semnături. */
       var evMon = mon.nou || (mon.nou = {});
-      var semnMon = Semnatura.semnatari(c, evMon);
+      box.appendChild(componentaEmd(evMon, 'Componența EMD monitorizare și revizuire', rr));
+      var semnMon = Semnatura.semnatari(c, evMon, { emdOptional: true });
       box.appendChild(Semnatura.sectiune({ caz: c, ev: evMon, formular: 'Monitorizare și revizuire PIA', rr: rr,
         semnatari: semnMon, faraFinalizare: true, jurnal: function (tip, titlu, campuri) { jurnal(c, tip, titlu, campuri); } }));
       var semnatMon = Semnatura.complet(evMon, semnMon);
@@ -1478,7 +1480,7 @@ var ScreenCaseProd = (function () {
           var gMon = gospodariaCazului(c);
           mon.versiuni.push({ versiune: mon.versiuni.length, data: '2026-08-20', canal: 'Vizită la domiciliu',
             gospodarie: gMon ? { id: gMon.id, membri: (gMon.membri || []).length } : null,
-            semnare: evMon.semnare });
+            emd: evMon.emd, semnare: evMon.semnare });
           delete mon.nou;
           st.gospInainte = null;
           c.ultimaMonitorizare = '2026-08-20';

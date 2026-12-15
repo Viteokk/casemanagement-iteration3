@@ -260,7 +260,8 @@ var Semnatura = (function () {
      - beneficiarul (sau reprezentantul legal / altă persoană autorizată);
      - managerul de caz;
      - fiecare membru EMD al pasului, de îndată ce are completate prenumele și numele.
-     La închiderea cazului semnează doar beneficiarul. Toate semnăturile sunt obligatorii. */
+     La închiderea cazului semnează doar beneficiarul. Toate semnăturile sunt obligatorii,
+     cu excepția membrilor EMD la monitorizare și revizuire (opt.emdOptional). */
   function semnatari(c, ev, opt) {
     opt = opt || {};
     var lista = [ { cheie: 'beneficiar', calitate: 'Beneficiar', nume: c.beneficiar || '' } ];
@@ -270,7 +271,7 @@ var Semnatura = (function () {
       if (!m || typeof m !== 'object' || !m.id) return;
       var nume = ((m.prenume || '').trim() + ' ' + (m.nume || '').trim()).trim();
       if ((m.prenume || '').trim() && (m.nume || '').trim()) {
-        lista.push({ cheie: 'emd:' + m.id, calitate: MEMBRU_EMD, nume: nume });
+        lista.push({ cheie: 'emd:' + m.id, calitate: MEMBRU_EMD, nume: nume, optional: !!opt.emdOptional });
       }
     });
     return lista;
@@ -287,7 +288,7 @@ var Semnatura = (function () {
   }
   function complet(ev, lista) {
     var s = stareSemnare(ev);
-    return lista.every(function (r) { return !!semnaturaPentru(s, r.cheie); });
+    return lista.every(function (r) { return r.optional || !!semnaturaPentru(s, r.cheie); });
   }
 
   /* ---------- secțiunea de semnare de la finalul etapei ---------- */
