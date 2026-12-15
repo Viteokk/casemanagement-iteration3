@@ -669,128 +669,6 @@ var ScreenCaseProd = (function () {
       return g || null;
     }
 
-    function confirmaApartenenta(g) {
-      c.gospodarie = g.id;
-      g.istoric = g.istoric || [];
-      g.istoric.push({ data: UI.acum(), actiune: 'Apartenență confirmată',
-        detaliu: 'Cazul ' + c.id + ' confirmă că beneficiarul locuiește aici.',
-        user: App.rol().utilizator });
-      jurnal(c, 'modificare', 'Modificare', [ { den: 'Gospodărie confirmată', nou: g.id } ]);
-      UI.toast('Apartenență confirmată', 'Cazul referențiază ' + g.id + '.', 'ok');
-      rrLoc();
-    }
-
-    /* Beneficiarul nu mai locuiește la gospodăria din registru: iese din ea, cu
-       motiv, și primește una proprie, la adresa confirmată acum. */
-    function desprindeInGospodarieNoua(gVeche) {
-      var b = c.idnp ? DB.beneficiar(c.idnp) : null;
-      var d = { motiv: '',
-                raion: b ? b.raion || '' : '', localitate: b ? b.localitate || '' : '',
-                strada: b ? b.strada || '' : '', nrCasa: b ? b.nrCasa || '' : '',
-                bloc: b ? b.bloc || '' : '', apartament: b ? b.apartament || '' : '' };
-      var m;
-
-      function act() {
-        m.setActiuni([
-          { text: 'Anulează', onclick: function () { m.close(); } },
-          { text: 'Creează gospodăria separată', tip: 'primary',
-            disabled: !(d.motiv && d.raion && d.localitate),
-            onclick: function () {
-              /* iese din gospodăria veche */
-              var mbVechi = null;
-              (gVeche.membri || []).forEach(function (x) { if (x.idnp === c.idnp) mbVechi = x; });
-              if (mbVechi) {
-                gVeche.membri.splice(gVeche.membri.indexOf(mbVechi), 1);
-                var p = Household.persoana(mbVechi) || {};
-                gVeche.fosti = gVeche.fosti || [];
-                gVeche.fosti.push({ idnp: c.idnp, nume: p.nume, prenume: p.prenume,
-                  dataIntrare: mbVechi.dataIntrare || '',
-                  dataIesire: '2026-09-10', motiv: d.motiv });
-                gVeche.istoric = gVeche.istoric || [];
-                gVeche.istoric.push({ data: UI.acum(), actiune: 'Membru eliminat',
-                  detaliu: ((p.nume || '') + ' ' + (p.prenume || '')).trim() + ' — ' + d.motiv +
-                    ' · gospodărie proprie din cazul ' + c.id,
-                  user: App.rol().utilizator });
-                Household.recalculeazaStatut(gVeche, 'Membru desprins în gospodărie proprie.');
-              }
-
-              /* gospodăria proprie, cu beneficiarul ca prim membru */
-              var g = {
-                id: 'G-000' + (500 + DB.gospodarii.length),
-                adresa: Household.adresaText(d),
-                dataCreare: '2026-09-10', creatDe: App.rol().utilizator,
-                raion: d.raion, localitate: d.localitate, strada: d.strada,
-                nrCasa: d.nrCasa, bloc: d.bloc, apartament: d.apartament,
-                documentConfirmativ: null, fosti: [],
-                /* numele rămâne pe apartenență ca rezervă, pentru beneficiarii
-                   care încă n-au cartelă în registru */
-                membri: [ { idnp: c.idnp,
-                            nume: b ? b.nume : String(c.beneficiar || '').split(' ')[0] || '',
-                            prenume: b ? b.prenume : String(c.beneficiar || '').split(' ').slice(1).join(' '),
-                            localizare: 'La adresă',
-                            comentariu: '', ajutorSocial: false, dataIntrare: '2026-09-10' } ],
-                istoric: [ { data: UI.acum(), actiune: 'Gospodărie creată',
-                  detaliu: 'Creată din cazul ' + c.id + ', prin desprindere din ' + gVeche.id +
-                    ' · ' + Household.adresaText(d),
-                  user: App.rol().utilizator } ]
-              };
-              DB.gospodarii.push(g);
-              c.gospodarie = g.id;
-              if (b) b.gospodarie = g.id;
-              jurnal(c, 'creare', 'Creare',
-                [ { den: 'Gospodărie', vechi: gVeche.id, nou: g.id } ]);
-              m.close();
-              UI.toast('Gospodărie separată', g.id + ' — ' + g.adresa +
-                '. Beneficiarul a ieșit din ' + gVeche.id + '.', 'ok');
-              rrLoc();
-            } }
-        ]);
-      }
-
-      function redeseneaza() {
-        var corp = m.root.querySelector('.modal__body');
-        UI.clear(corp); corp.appendChild(corpModal());
-        act();
-      }
-
-      function corpModal() { return el('div', [
-        el('div.alert.alert--warn', [ el('span.alert__ico', '⚠'),
-          el('div', { html: 'Beneficiarul iese din <b>' + gVeche.id + '</b> (' + gVeche.adresa +
-            ') și primește o gospodărie proprie. Ceilalți membri rămân acolo.' }) ]),
-        el('div.formgrid.mt-16', [
-          el('div.span-2', UI.field({ label: 'Motivul ieșirii din ' + gVeche.id,
-            obligatoriu: true, tip: 'select', value: d.motiv, optiuni: DB.nom.motivIesire,
-            wide: true, onchange: function (e) { d.motiv = e.target.value; act(); } }))
-        ]),
-        el('h3.mt-16', 'Adresa gospodăriei noi'),
-        el('div.formgrid', [
-          UI.field({ label: 'Raion/Municipiu', obligatoriu: true, tip: 'select', value: d.raion,
-            placeholder: 'Selectați Raion/Municipiu', optiuni: DB.nom.raion,
-            onchange: function (e) { d.raion = e.target.value; d.localitate = ''; redeseneaza(); } }),
-          UI.field({ label: 'Localitatea', obligatoriu: true, tip: 'select', value: d.localitate,
-            placeholder: 'Selectați Localitatea', optiuni: DB.nom.localitate[d.raion] || [],
-            onchange: function (e) { d.localitate = e.target.value; act(); } }),
-          el('div.span-2.formgrid4', [
-            UI.field({ label: 'Strada', value: d.strada,
-              oninput: function (e) { d.strada = e.target.value; } }),
-            UI.field({ label: 'Nr.', value: d.nrCasa,
-              oninput: function (e) { d.nrCasa = e.target.value; } }),
-            UI.field({ label: 'Bloc', value: d.bloc,
-              oninput: function (e) { d.bloc = e.target.value; } }),
-            UI.field({ label: 'Apartament', value: d.apartament,
-              oninput: function (e) { d.apartament = e.target.value; } })
-          ])
-        ])
-      ]); }
-
-      m = UI.modal({
-        titlu: 'Gospodărie separată pentru beneficiar',
-        sub: 'Iese din gospodăria în care figurează și primește una proprie',
-        latime: 'lg', body: el('div')
-      });
-      redeseneaza();
-    }
-
     /* Gospodăria se identifică prin adresa fizică unică, deci adresa se
        confirmă ÎNAINTE de creare: se pre-completează din cartela beneficiarului
        — domiciliul, iar dacă lipsește, reședința — și managerul o ajustează.
@@ -1230,6 +1108,8 @@ var ScreenCaseProd = (function () {
         ])
       : null;
 
+    /* Ca pe DEV: gospodăria în care beneficiarul figurează în registru e gospodăria cazului. */
+    if (editabil && preluataNeconfirmat()) c.gospodarie = preluataNeconfirmat().id;
     var eroare = editabil && st.erGosp && !gospodarieCompletata(c);
     return el('div.card.gospsec' + (eroare ? '.is-invalid' : ''), [
       el('div.card__head', el('div', [
@@ -1238,46 +1118,6 @@ var ScreenCaseProd = (function () {
       ])),
       el('div.card__body', [
         randGospodarie,
-        /* Preluarea din registru nu e o confirmare: managerul spune dacă
-           beneficiarul mai locuiește acolo sau primește gospodărie proprie. */
-        (preluataNeconfirmat() && editabil)
-          ? (function () {
-              var gp = preluataNeconfirmat();
-              var alteCazuri = Household.cazuri(gp).filter(function (x) { return x.id !== c.id; });
-              return el('div.alert.alert--info.mb-12', [ el('span.alert__ico', 'ℹ'),
-                el('div', [
-                  el('div', { html: 'Beneficiarul figurează ca membru în <b>' + gp.id + '</b> (' +
-                    gp.adresa + '), împreună cu ' + (gp.membri.length - 1) + ' alte persoane. ' +
-                    'Confirmă că locuiește acolo — sau creează-i o gospodărie proprie.' }),
-                  alteCazuri.length
-                    ? el('div.mt-8', el('span.badge.badge--warn',
-                        'Gospodăria e folosită și de cazul ' +
-                        alteCazuri.map(function (x) { return x.id; }).join(', ')))
-                    : null,
-                  el('div.hstack.mt-12', [
-                    el('button.btn.btn--primary', {
-                      onclick: function () { confirmaApartenenta(gp); } },
-                      '✓ Confirmă apartenența'),
-                    el('button.btn', {
-                      onclick: function () { desprindeInGospodarieNoua(gp); } },
-                      '⌂ Gospodărie separată')
-                  ])
-                ]) ]);
-            })()
-          : null,
-        /* Gospodăria e definită prin adresa fizică unică: dacă nu a venit din
-           cartelă, se completează aici, altfel entitatea rămâne neidentificabilă. */
-        (gLegata && !gLegata.adresa && editabil)
-          ? el('div.alert.alert--warn.mb-12', [ el('span.alert__ico', '⚠'),
-              el('div', [
-                el('div', { html: '<b>Gospodăria nu are adresă.</b> Cartela beneficiarului ' +
-                  'nu are adresa completată, deci nu s-a putut prelua. Completeaz-o aici — ' +
-                  'gospodăria se identifică prin adresa fizică unică.' }),
-                el('button.btn.btn--sm.mt-8', {
-                  onclick: function () { ScreenHousehold.editeazaGospodaria(gLegata, rrLoc); } },
-                  'Completează adresa gospodăriei')
-              ]) ])
-          : null,
         membri.length
           ? el('div', membri.map(function (m, i) {
               return panelPersoana({ m: m, idx: i, lista: membri, caz: c,
