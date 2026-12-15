@@ -175,7 +175,6 @@ var Semnatura = (function () {
 
   /* ---------- vizualizarea unei semnături aplicate ---------- */
   function vezi(s, formular) {
-    var u = DB.user(s.facilitatDe);
     var m = UI.modal({
       titlu: 'Semnătură aplicată', sub: formular,
       body: el('div', [
@@ -183,8 +182,6 @@ var Semnatura = (function () {
           UI.dlItem('Semnatar', s.nume),
           UI.dlItem('Calitatea', s.calitate),
           UI.dlItem('IDNP', s.idnp),
-          UI.dlItem('Data și ora', UI.dataOra(s.data)),
-          UI.dlItem('Facilitat de', u ? u.nume : s.facilitatDe)
         ]),
         el('div', { style: 'border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;padding:8px' },
           el('img', { src: s.semnatura, alt: 'Semnătura', style: 'width:100%;display:block' }))
@@ -202,12 +199,11 @@ var Semnatura = (function () {
 
   function tabelSemnaturi(lista, formular, onElimina) {
     return el('div.tablewrap', el('table.tbl', [
-      el('thead', el('tr', [ el('th', 'Semnatar'), el('th', 'Calitatea'), el('th', 'Facilitat de') ])),
+      el('thead', el('tr', [ el('th', 'Semnatar'), el('th', 'Calitatea') ])),
       el('tbody', lista.map(function (s, i) {
         return el('tr', [
           el('td', [ el('div', s.nume), s.idnp ? el('div.t-sm.t-mute', s.idnp) : null ]),
-          el('td', s.calitate),
-          el('td', numeUser(s.facilitatDe))
+          el('td', s.calitate)
         ]);
       }))
     ]));
@@ -242,8 +238,7 @@ var Semnatura = (function () {
                 el('img', { src: x.semnatura, alt: 'Semnătura', style: 'width:100%;height:90px;object-fit:contain;' +
                   'border-bottom:1px solid #111827' }),
                 el('div', { style: 'font-weight:600;margin-top:6px' }, x.nume),
-                el('div.t-sm.t-mute', x.calitate + ' · ' + UI.dataOra(x.data)),
-                el('div.t-sm.t-mute', 'Facilitat de ' + numeUser(x.facilitatDe))
+                el('div.t-sm.t-mute', x.calitate)
               ]);
             }))
         : el('div.t-mute', 'Formularul nu a fost semnat.')
@@ -383,13 +378,12 @@ var Semnatura = (function () {
       ? s.semnaturi.map(function (x) { return { x: x, nume: x.nume, calitate: x.calitate }; })
       : randuri.map(function (r) { return { r: r, x: semnaturaPentru(s, r.cheie), nume: r.nume, calitate: r.calitate }; });
     body.appendChild(el('div.tablewrap', el('table.tbl', [
-      el('thead', el('tr', [ el('th', 'Semnatar'), el('th', 'Calitatea'), el('th', 'Facilitat de'), el('th', '') ])),
+      el('thead', el('tr', [ el('th', 'Semnatar'), el('th', 'Calitatea'), el('th', '') ])),
       el('tbody', afisate.map(function (a) {
         var x = a.x;
         return el('tr', { 'data-semnatar': a.r ? a.r.cheie : cheieSemnatura(x) }, [
           el('td', [ el('div', x ? x.nume : a.nume), x && x.idnp ? el('div.t-sm.t-mute', x.idnp) : null ]),
           el('td', x ? x.calitate : a.calitate),
-          el('td', x ? numeUser(x.facilitatDe) : '—'),
           el('td', { style: 'text-align:right;white-space:nowrap' },
             x ? null : poateSemna ? el('button.btn.btn--sm', { type: 'button', onclick: function () { adauga(a.r); } }, 'Semnează')
               : el('span.badge.badge--mute', 'Nesemnat'))

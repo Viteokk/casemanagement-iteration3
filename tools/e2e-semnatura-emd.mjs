@@ -77,7 +77,7 @@ try {
     setF(p(),'Nume','Ursu'); await w(300);
     return {inainte, finDis, etichete, titlu, cos, dupaAdaugare, doarPrenume, dupaNume:rows()};})()`);
   r.cap = await evaluate(`(async()=>{${H} return [...sec().querySelectorAll('thead th')].map(t=>t.textContent).filter(Boolean).join();})()`);
-  check('Signature table has no date column (Semnatar, Calitatea, Facilitat de)', r.cap === 'Semnatar,Calitatea,Facilitat de', r.cap);
+  check('Signature table shows only Semnatar and Calitatea', r.cap === 'Semnatar,Calitatea', r.cap);
   check('IE: rows for beneficiary and case manager, finalization disabled', r.inainte.length === 2 && /^Beneficiar:/.test(r.inainte[0]) && /^Manager de caz:/.test(r.inainte[1]) && r.finDis, r);
   check('IE: EMD panel like the platform (EMD, Categoria, Funcția, Prenume, Nume, Telefon, Email, bin)', r.titlu === 'EMD' && r.cos && r.etichete.join() === 'Categoria,Funcția,Prenume,Nume,Telefon,Email', r);
   check('IE: EMD row appears only with first and last name', r.dupaAdaugare === 2 && r.doarPrenume === 2 && r.dupaNume.length === 3 && r.dupaNume[2] === 'Membru EMD:Victor Ursu:Semnează', r);
@@ -96,6 +96,8 @@ try {
     const en=!mainBtn('Finalizează formularul').disabled; mainBtn('Finalizează formularul').click(); await w(300); mbtn('Finalizează').click(); await w(400);
     const ev=DB.caz('S01-NESEMNAT').evalInit; return {en, fin: ev.semnare.finalizat, sem: ev.semnare.semnaturi.map(x=>x.calitate)};})()`);
   check('IE: all three signed → finalized', r.en && r.fin && r.sem.join() === 'Beneficiar,Manager de caz,Membru EMD', r);
+  r = await evaluate(`(async()=>{${H} mainBtn('Previzualizare document').click(); await w(300); const t=document.querySelector('#modal-root').innerText; mbtn('Închide').click(); await w(200); return {fac:/Facilitat/.test(t), data:/\\d{2}\\.\\d{2}\\.\\d{4} \\d{2}:\\d{2}/.test(t.split('Semnături')[1]||''), sem:/Membru EMD/.test(t)};})()`);
+  check('Preview: signatures without date/time and Facilitat de', !r.fac && !r.data && r.sem, r);
 
   // removing an EMD member drops its row and signature (form open)
   r = await evaluate(`(async()=>{${H}
