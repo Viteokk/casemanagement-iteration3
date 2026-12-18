@@ -128,19 +128,21 @@ var ES = (function () {
       continut = [ el('span.es-ms__ph', 'Selectează ...'), Icons.el('chevronsUpDown') ];
     }
 
-    var declansator = el('div.es-ms' + (o.filtru ? '.es-ms--filter' : ''), {
-      role: 'button', tabindex: '0', 'aria-haspopup': 'listbox',
-      'aria-expanded': deschis ? 'true' : 'false',
+    /* inactiv: selectorul nu se poate deschide (ex. filtrele care se exclud reciproc). */
+    var declansator = el('div.es-ms' + (o.filtru ? '.es-ms--filter' : '') + (o.inactiv ? '.es-ms--disabled' : ''), {
+      role: 'button', tabindex: o.inactiv ? '-1' : '0', 'aria-haspopup': 'listbox',
+      'aria-expanded': deschis && !o.inactiv ? 'true' : 'false',
+      'aria-disabled': o.inactiv ? 'true' : null,
       'aria-labelledby': o.idEticheta || null, 'aria-label': o.idEticheta ? null : o.titlu,
-      onclick: comuta,
-      onkeydown: function (e) {
+      onclick: o.inactiv ? null : comuta,
+      onkeydown: o.inactiv ? null : function (e) {
         if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); comuta(); }
       }
     }, continut);
 
     return el('div.es-ms-wrap', { 'data-meniu': o.cheie }, [
       declansator,
-      deschis ? listaOptiuni(o, ales, seteaza) : null
+      deschis && !o.inactiv ? listaOptiuni(o, ales, seteaza) : null
     ]);
   }
 

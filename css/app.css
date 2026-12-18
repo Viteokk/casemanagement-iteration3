@@ -1537,6 +1537,7 @@ table.tbl tbody tr:last-child > td { border-bottom: 0; }
 .es-ms:hover { color: var(--accent-foreground); }
 .es-ms:focus-visible { border-color: var(--ring); box-shadow: 0 0 0 3px var(--ring-50); }
 .es-ms[aria-expanded="true"] { border-color: color-mix(in srgb, var(--foreground) 22%, var(--border)); }
+.es-ms--disabled, .es-ms--disabled:hover { opacity: .5; cursor: not-allowed; color: var(--foreground); }
 .es-ms--filter { height: 36px; padding: 0 12px; justify-content: flex-start; white-space: nowrap; overflow: hidden; }
 .es-ms__title { display: inline-flex; align-items: center; gap: 8px; margin: 0 8px; }
 .es-ms__sep { flex: none; width: 1px; height: 16px; margin: 0 8px; background: var(--border); }
