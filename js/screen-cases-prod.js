@@ -356,7 +356,10 @@ var ScreenCasesProd = (function () {
             emd: [ { id: 'emd-z5-1', categoria: 'Sănătate', functia: 'Medic de familie', prenume: 'Vera', nume: 'Munteanu',
                      telefon: '69112233', email: 'vera.munteanu@exemplu.md' } ],
             semnare: semnareDemo('2026-08-20', [ [ 'beneficiar', 'Beneficiar', 'Caraman Iuri' ], [ 'manager', 'Manager de caz', 'u6' ],
-                                                 [ 'emd:emd-z5-1', 'Membru EMD', 'Vera Munteanu' ] ]) }
+                                                 [ 'emd:emd-z5-1', 'Membru EMD', 'Vera Munteanu' ] ]),
+            formulare: [ { id: 'anexa-15', raspunsuri: { q1: [ 'Planificată' ], q3: [ 'Prin mijloace de comunicare' ],
+              q4: 'Beneficiarul primește îngrijire la domiciliu; actele au fost recuperate.', q6: 'Nu au fost intervenții de criză.',
+              q7: '2026-10-20' } } ] }
         ],
         risks: [ { den: 'Dizabilitate și etate', confirmed: true, interventionMeasures: [
           masura('Referire la alte servicii',

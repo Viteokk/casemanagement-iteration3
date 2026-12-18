@@ -153,6 +153,12 @@ try {
     const bl=[...document.querySelectorAll('main [data-istoric-semnaturi] [data-versiune]')];
     return bl.map(b=>b.dataset.versiune+':'+[...b.querySelectorAll('[data-semnatura]')].map(t=>t.dataset.semnatura).join('|'));})()`);
   check('Demo case: signatures per monitoring version (v1 with EMD, v0)', r.join(';') === '1:Beneficiar|Manager de caz|Membru EMD;0:Beneficiar|Manager de caz', r);
+  r = await evaluate(`(async()=>{${H}
+    const bl=[...document.querySelectorAll('main [data-istoric-semnaturi] [data-versiune]')];
+    return bl.map(b=>{const f=b.querySelector('[data-istoric-formulare]'); return {sum:f.querySelector('summary').textContent,
+      forms:[...f.querySelectorAll('li[data-formular]')].map(li=>li.querySelector('.tl__t').textContent+'|'+li.querySelectorAll('.tl__m').length),
+      gol:(f.querySelector('p')||{}).textContent||''};});})()`);
+  check('Monitoring history: Formulare accordion per version (v1 Annex 15 answers, v0 empty)', r[0].sum === 'Formulare' && r[0].forms.join() === 'Monitorizare și revizuire PIA|5' && r[1].forms.length === 0 && r[1].gol === 'În această monitorizare nu au fost completate formulare.', r);
 
   // Closure: beneficiary only
   r = await evaluate(`(async()=>{${H}
