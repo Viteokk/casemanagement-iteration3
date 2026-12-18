@@ -264,5 +264,29 @@ var FormularePas = (function () {
     return r;
   }
 
-  return { sectiune: sectiune, cheie: cheie, aplicabile: aplicabile, riscNou: riscNou };
+  /* Formularele completate într-un pas, copiate pe versiune (ex. la „Adaugă” monitorizare). */
+  function instantaneu(c, pas) {
+    return aplicabile(c, pas).filter(function (t) { return areRaspunsuri(c, t); }).map(function (t) {
+      return { id: t.id, raspunsuri: JSON.parse(JSON.stringify(raspunsuri(c, t))) };
+    });
+  }
+
+  /* Întrebările cu răspuns ale unui formular salvat, în ordinea din șablon. */
+  function raspunsuriCitire(f) {
+    var t = (DB.formulareOrdin || []).filter(function (x) { return x.id === f.id; })[0];
+    if (!t) return { name: f.id, randuri: [] };
+    var R = f.raspunsuri || {};
+    var randuri = intrebari(t).filter(function (q) {
+      var v = R[q.id];
+      return vizibila(q, R) && (Array.isArray(v) ? v.length > 0 : v !== undefined && v !== '');
+    }).map(function (q) {
+      var v = R[q.id];
+      if (q.type === 'Data' && v) v = UI.dataRo(v);
+      return { text: q.text, val: Array.isArray(v) ? v.join(', ') : String(v) };
+    });
+    return { name: t.name, randuri: randuri };
+  }
+
+  return { sectiune: sectiune, cheie: cheie, aplicabile: aplicabile, riscNou: riscNou,
+           instantaneu: instantaneu, raspunsuriCitire: raspunsuriCitire };
 })();

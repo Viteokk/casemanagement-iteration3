@@ -1320,7 +1320,7 @@ var ScreenCaseProd = (function () {
           var gMon = gospodariaCazului(c);
           mon.versiuni.push({ versiune: mon.versiuni.length, data: '2026-08-20', canal: 'Vizită la domiciliu',
             gospodarie: gMon ? { id: gMon.id, membri: (gMon.membri || []).length } : null,
-            emd: evMon.emd, semnare: evMon.semnare });
+            emd: evMon.emd, semnare: evMon.semnare, formulare: FormularePas.instantaneu(c, 'PiaExecution') });
           delete mon.nou;
           st.gospInainte = null;
           c.ultimaMonitorizare = '2026-08-20';
@@ -1355,6 +1355,17 @@ var ScreenCaseProd = (function () {
             el('div.formgrid', [
               el('div.masura__k', [ el('b', 'Data completării: '), v.data ? UI.dataRo(v.data) : '—' ]),
               el('div.masura__k', [ el('b', 'Canal de monitorizare: '), v.canal || '—' ])
+            ]),
+            el('details.masura__ist', { 'data-istoric-formulare': '' }, [
+              el('summary', 'Formulare'),
+              el('div.masura__istbody', (v.formulare || []).length
+                ? el('ul.tl', v.formulare.map(function (f) {
+                    var r = FormularePas.raspunsuriCitire(f);
+                    return el('li', { 'data-formular': f.id }, [ el('div.tl__t', r.name) ].concat(r.randuri.map(function (x) {
+                      return el('div.tl__m', x.text + ': ' + x.val);
+                    })));
+                  }))
+                : el('p.t-mute.mt-0', 'În această monitorizare nu au fost completate formulare.'))
             ]),
             el('details.masura__ist', [
               el('summary', 'Semnături'),
