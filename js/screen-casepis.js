@@ -17,7 +17,7 @@ var ScreenCasePis = (function () {
   /* Starea listei. meniu = selectorul deschis ('stari', 'etape', 'servicii'...). */
   var stLista = {
     q: '', deLa: '', panaLa: '',
-    stari: [], etape: [], servicii: [], manager: '', masuri: [],
+    stari: [], etape: [], servicii: [], orgs: [], manager: '', masuri: [],
     pagina: 1, marimePagina: 10,
     meniu: null
   };
@@ -90,6 +90,7 @@ var ScreenCasePis = (function () {
       if (s.stari.length && s.stari.indexOf(c.statutGeneral) === -1) return false;
       if (s.etape.length && s.etape.indexOf(c.etapa) === -1) return false;
       if (s.servicii.length && s.servicii.indexOf(c.serviciu) === -1) return false;
+      if (s.orgs.length && s.orgs.indexOf(c.org) === -1) return false;
       if (cuManager && s.manager && (c.referire || {}).managerServiciu !== s.manager) return false;
       if (s.masuri.length && s.masuri.indexOf(statutMasura(c)) === -1) return false;
       return true;
@@ -110,7 +111,9 @@ var ScreenCasePis = (function () {
         ES.campData('Până la', 'panaLa', { min: s.deLa, max: azi })
       ]));
 
-      /* Al doilea rând: stări, etape, manager (rol), serviciu social, statutul măsurii. */
+      /* Al doilea rând: stări, etape, organizație, manager (rol), serviciu social, statutul măsurii.
+         Organizație (UC-CASE3-27 AC2): ATAS, STAS, ASC, cu selecție multiplă. Organizație și
+         Manager de caz în serviciu se exclud reciproc (UC-CASE3-10). */
       ecran.appendChild(el('div.es-filters.es-filters--2', [
         ES.campSelector('Stări', {
           cheie: 'stari', max: 2, ales: s.stari,
@@ -126,8 +129,16 @@ var ScreenCasePis = (function () {
           }),
           schimba: function (v) { s.etape = v; }
         }),
+        ES.campSelector('Organizație', {
+          cheie: 'orgs', max: 2, cautare: true, ales: s.orgs,
+          inactiv: cuManager && !!s.manager,
+          optiuni: ['ATAS', 'STAS', 'ASC'].reduce(function (a, nivel) {
+            return a.concat(DB.organizatii.filter(function (o) { return o.nivel === nivel; }));
+          }, []).map(function (o) { return { value: o.id, text: o.den }; }),
+          schimba: function (v) { s.orgs = v; }
+        }),
         cuManager ? ES.campSelector('Manager de caz în serviciu', {
-          cheie: 'manager', unic: true, cautare: true,
+          cheie: 'manager', unic: true, cautare: true, inactiv: s.orgs.length > 0,
           ales: s.manager ? [ s.manager ] : [],
           optiuni: DB.utilizatori.filter(function (u) { return u.rol === 'Manager de caz în serviciu'; })
             .map(function (u) { return { value: u.id, text: u.nume }; }),
