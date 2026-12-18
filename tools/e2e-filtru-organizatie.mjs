@@ -44,7 +44,7 @@ try {
     const coduri=()=>[...document.querySelectorAll('.es-table tbody tr a')].map(a=>a.textContent);
     const rol=async id=>{App.state.rolId=id; location.hash='#/x'; await w(100); location.hash='#/casepis'; await w(400);};`;
 
-  // 1. Organization filter: options ATAS, STAS, ASC; multiple selection.
+  // 1. Organization filter: options ATAS and STAS only; multiple selection.
   let r = await evaluate(`(async()=>{${H}
     await rol('sef_stas');
     const toate=coduri().length;
@@ -58,8 +58,8 @@ try {
     const chips=[...ms('Organizație').querySelectorAll('.es-chip__t')].map(c=>c.textContent);
     const manager=!!camp('Manager de caz în serviciu');
     return {toate, optiuni, chi, orgChi, ambele, chips, manager};})()`);
-  check('Organization options in order ATAS, STAS, ASC',
-    JSON.stringify(r.optiuni) === JSON.stringify(['ATAS Chișinău', 'STAS Chișinău', 'STAS Bălți', 'ASC Botanica', 'ASC Râșcani', 'ASC Bălți nr.1']), r.optiuni);
+  check('Organization options are only ATAS and STAS, in that order',
+    JSON.stringify(r.optiuni) === JSON.stringify(['ATAS Chișinău', 'STAS Chișinău', 'STAS Bălți']), r.optiuni);
   check('One organization filters the list', r.chi === Math.min(r.orgChi, 10) && r.chi < r.toate, r);
   check('Two organizations are applied together', r.ambele === r.toate && r.chips.length === 2, r);
   check('Șef STAS has no manager filter, so no exclusion', r.manager === false, r);

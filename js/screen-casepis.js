@@ -112,7 +112,7 @@ var ScreenCasePis = (function () {
       ]));
 
       /* Al doilea rând: stări, etape, organizație, manager (rol), serviciu social, statutul măsurii.
-         Organizație (UC-CASE3-27 AC2): ATAS, STAS, ASC, cu selecție multiplă. Organizație și
+         Organizație (UC-CASE3-27 AC2): ATAS și STAS, cu selecție multiplă; ASC nu e la Nivel 2. Organizație și
          Manager de caz în serviciu se exclud reciproc (UC-CASE3-10). */
       ecran.appendChild(el('div.es-filters.es-filters--2', [
         ES.campSelector('Stări', {
@@ -132,7 +132,7 @@ var ScreenCasePis = (function () {
         ES.campSelector('Organizație', {
           cheie: 'orgs', max: 2, cautare: true, ales: s.orgs,
           inactiv: cuManager && !!s.manager,
-          optiuni: ['ATAS', 'STAS', 'ASC'].reduce(function (a, nivel) {
+          optiuni: ['ATAS', 'STAS'].reduce(function (a, nivel) {
             return a.concat(DB.organizatii.filter(function (o) { return o.nivel === nivel; }));
           }, []).map(function (o) { return { value: o.id, text: o.den }; }),
           schimba: function (v) { s.orgs = v; }
