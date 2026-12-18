@@ -1272,8 +1272,19 @@ var ScreenCaseProd = (function () {
       : membriiGospodariei(c, rr, { registru: true }));
 
     (mon.risks || []).forEach(function (r) {
+      /* O vulnerabilitate adăugată în monitorizarea nouă se poate elimina, ca pe DEV;
+         dispare și formularul ei. Cele venite din PIA rămân. */
+      var eliminabil = st.monitorizareNoua && r.inLucru;
       box.appendChild(el('div.card', [
-        el('div.card__head', el('h2', r.den)),
+        el('div.card__head', [
+          el('h2', r.den),
+          eliminabil
+            ? el('button.btn.btn--sm.btn--ghost.membrurand__del', { type: 'button', title: 'Șterge',
+                'aria-label': 'Șterge ' + r.den,
+                onclick: function () { mon.risks = mon.risks.filter(function (x) { return x !== r; }); rr(); }
+              }, Icons.el('trash2'))
+            : null
+        ]),
         el('div.card__body', [
           el('div', (r.interventionMeasures || []).map(function (m) {
             return st.monitorizareNoua ? formularMasura(m, 'monitorizare', rr) : cardMasura(m);

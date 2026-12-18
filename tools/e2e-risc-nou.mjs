@@ -118,6 +118,25 @@ try {
   check('Crime victim risk evaluation: risk level, single choice', r.vi.join() === 'Care este nivelul riscului evaluat?:Risc înalt/Risc mediu/Risc scăzut', r);
   check('A new risk in the monitoring keeps the risk evaluations, without Annex 15', r.cuRiscNou.join() === 'mon-risc-vf,mon-risc-vi,ec-vm', r);
   check('Each monitoring starts with an empty risk evaluation', r.golNou === '', r);
+  // Delete icon on a vulnerability added in the new monitoring, like on DEV
+  r = await evaluate(`(async()=>{${H}
+    const c=DB.caz('7HQ2M4XKPVDNL'); const mon=c.monitorizare; const orig=mon.risks.slice();
+    location.hash='#/caz/7HQ2M4XKPVDNL'; await w(400); tab('Monitorizare și revizuire PIA'); await w(300);
+    const del=den=>{const h=[...document.querySelectorAll('main .card__head')].find(x=>x.querySelector('h2')?.textContent===den); return h&&h.querySelector('[aria-label="Șterge '+den+'"]');};
+    const vechi=orig.map(x=>x.den);
+    const inVizualizare=vechi.some(d=>!!del(d));
+    btn('Acțiuni').click(); await w(250); [...document.querySelectorAll('button, [role=menuitem], a')].find(b=>b.textContent.includes('Monitorizare și Revizuire')).click(); await w(500);
+    const peVechi=vechi.some(d=>!!del(d));
+    await addRisk('Victima infracțiunilor');
+    const peNou=!!del('Victima infracțiunilor'); const formeCu=list();
+    del('Victima infracțiunilor').click(); await w(300);
+    const ramas=mon.risks.map(x=>x.den); const formeDupa=list();
+    btn('Anulare').click(); await w(300); mon.risks=orig; delete c.formulare;
+    return {inVizualizare, peVechi, peNou, formeCu, ramas, vechi, formeDupa}; })()`);
+  check('Monitoring: no delete icon outside a new monitoring', r.inVizualizare === false, r);
+  check('New monitoring: no delete icon on vulnerabilities from the PIA', r.peVechi === false, r);
+  check('New monitoring: an added vulnerability has a delete icon', r.peNou === true && r.formeCu.includes('mon-risc-vi'), r);
+  check('Delete removes the added vulnerability and its form', r.ramas.join() === r.vechi.join() && !r.formeDupa.includes('mon-risc-vi'), r);
 } catch (e) {
   check('run', false, String(e));
 } finally {
