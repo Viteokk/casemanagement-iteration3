@@ -1,4 +1,4 @@
-// Headless e2e for the Organization filter on the Level 2 case list (UC-CASE3-27 AC2, UC-CASE3-10).
+// Headless e2e for the ATAS and STAS filters on the Level 2 case list (UC-CASE3-27 AC2, UC-CASE3-10).
 // Usage: node tools/e2e-filtru-organizatie.mjs [baseUrl]   (server must be running)
 import { spawn } from 'node:child_process';
 import { mkdtempSync } from 'node:fs';
@@ -44,47 +44,63 @@ try {
     const coduri=()=>[...document.querySelectorAll('.es-table tbody tr a')].map(a=>a.textContent);
     const rol=async id=>{App.state.rolId=id; location.hash='#/x'; await w(100); location.hash='#/casepis'; await w(400);};`;
 
-  // 1. Organization filter: options ATAS and STAS only; multiple selection.
+  // 1. ATAS and STAS filters: options per level, multiple selection, union across the two.
   let r = await evaluate(`(async()=>{${H}
     await rol('sef_stas');
     const toate=coduri().length;
-    await deschide('Organizație');
-    const optiuni=[...document.querySelectorAll('.es-pop__opt')].map(o=>o.textContent.trim());
-    await opt('STAS Chișinău');
-    const chi=coduri().length;
-    const orgChi=DB.cazuriPis.filter(c=>c.org==='STAS-CHI').length;
-    await opt('STAS Bălți');
-    const ambele=coduri().length;
-    const chips=[...ms('Organizație').querySelectorAll('.es-chip__t')].map(c=>c.textContent);
-    const manager=!!camp('Manager de caz în serviciu');
-    return {toate, optiuni, chi, orgChi, ambele, chips, manager};})()`);
-  check('Organization options are only ATAS and STAS, in that order',
-    JSON.stringify(r.optiuni) === JSON.stringify(['ATAS Chișinău', 'STAS Chișinău', 'STAS Bălți']), r.optiuni);
-  check('One organization filters the list', r.chi === Math.min(r.orgChi, 10) && r.chi < r.toate, r);
-  check('Two organizations are applied together', r.ambele === r.toate && r.chips.length === 2, r);
+    const nrOrg=id=>Math.min(DB.cazuriPis.filter(c=>c.org===id).length,10);
+    await deschide('ATAS');
+    const optAtas=[...document.querySelectorAll('.es-pop__opt')].map(o=>o.textContent.trim());
+    await opt('ATAS Chișinău'); await inchide();
+    const doarAtas=coduri().length;
+    await deschide('STAS');
+    const optStas=[...document.querySelectorAll('.es-pop__opt')].map(o=>o.textContent.trim());
+    await opt('STAS Bălți'); await inchide();
+    const atasSiStas=coduri().length;
+    ms('ATAS').querySelector('.es-ms__clear').click(); await w(150);
+    const stasBal=coduri().length;
+    await deschide('STAS'); await opt('STAS Chișinău'); await inchide();
+    const douaStas=coduri().length;
+    const chips=[...ms('STAS').querySelectorAll('.es-chip__t')].map(c=>c.textContent);
+    ms('STAS').querySelector('.es-ms__clear').click(); await w(150);
+    return {toate, optAtas, optStas, doarAtas, atasSiStas, stasBal, douaStas, chips,
+      atasChi:nrOrg('ATAS-CHI'), bal:nrOrg('STAS-BAL'), organizatie:!!camp('Organizație'), manager:!!camp('Manager de caz în serviciu')};})()`);
+  check('ATAS filter lists only ATAS organizations', JSON.stringify(r.optAtas) === JSON.stringify(['ATAS Chișinău']), r.optAtas);
+  check('STAS filter lists only STAS organizations', JSON.stringify(r.optStas) === JSON.stringify(['STAS Chișinău', 'STAS Bălți']), r.optStas);
+  check('No single Organizație filter any more', r.organizatie === false, r);
+  check('ATAS filters the list', r.doarAtas === r.atasChi, r);
+  check('ATAS and STAS together show the union', r.atasSiStas === Math.min(r.atasChi + r.bal, 10), r);
+  check('One STAS filters the list', r.stasBal === r.bal && r.stasBal < r.toate, r);
+  check('Two STAS organizations are applied together', r.douaStas === r.toate && r.chips.length === 2, r);
   check('Șef STAS has no manager filter, so no exclusion', r.manager === false, r);
 
   // 2. Mutual exclusion with „Manager de caz în serviciu" (Șef Serviciu only).
   r = await evaluate(`(async()=>{${H}
     await rol('sef_srv');
-    ms('Organizație').querySelector('.es-ms__clear')?.click(); await w(150);
-    const start={org:ms('Organizație').getAttribute('aria-disabled'), man:ms('Manager de caz în serviciu').getAttribute('aria-disabled')};
-    await deschide('Organizație'); await opt('STAS Bălți'); await inchide();
-    const dupaOrg=ms('Manager de caz în serviciu').getAttribute('aria-disabled');
+    const dis=e=>ms(e).getAttribute('aria-disabled');
+    const start={atas:dis('ATAS'), stas:dis('STAS'), man:dis('Manager de caz în serviciu')};
+    await deschide('ATAS'); await opt('ATAS Chișinău'); await inchide();
+    const dupaAtas=dis('Manager de caz în serviciu');
+    ms('ATAS').querySelector('.es-ms__clear').click(); await w(150);
+    await deschide('STAS'); await opt('STAS Bălți'); await inchide();
+    const dupaStas=dis('Manager de caz în serviciu');
     ms('Manager de caz în serviciu').click(); await w(150);
     const meniuMan=!!document.querySelector('.es-pop__opt');
-    ms('Organizație').querySelector('.es-ms__clear').click(); await w(150);
-    const dupaStergere=ms('Manager de caz în serviciu').getAttribute('aria-disabled');
+    ms('STAS').querySelector('.es-ms__clear').click(); await w(150);
+    const dupaStergere=dis('Manager de caz în serviciu');
     await deschide('Manager de caz în serviciu'); await opt('Dumitru Andrieș'); await inchide();
-    const orgDupaMan=ms('Organizație').getAttribute('aria-disabled');
-    ms('Organizație').click(); await w(150);
-    const meniuOrg=!!document.querySelector('.es-pop__opt');
-    return {start, dupaOrg, meniuMan, dupaStergere, orgDupaMan, meniuOrg};})()`);
-  check('Both filters active at start', r.start.org === null && r.start.man === null, r);
-  check('Organization selected → Manager inactive and not selectable', r.dupaOrg === 'true' && r.meniuMan === false, r);
-  check('Organization cleared → Manager active again', r.dupaStergere === null, r);
-  check('Manager selected → Organization inactive and not selectable', r.orgDupaMan === 'true' && r.meniuOrg === false, r);
-
+    const orgDupaMan={atas:dis('ATAS'), stas:dis('STAS')};
+    ms('ATAS').click(); await w(150);
+    const meniuAtas=!!document.querySelector('.es-pop__opt');
+    ms('STAS').click(); await w(150);
+    const meniuStas=!!document.querySelector('.es-pop__opt');
+    return {start, dupaAtas, dupaStas, meniuMan, dupaStergere, orgDupaMan, meniuAtas, meniuStas};})()`);
+  check('All three filters active at start', r.start.atas === null && r.start.stas === null && r.start.man === null, r);
+  check('ATAS selected → Manager inactive', r.dupaAtas === 'true', r);
+  check('STAS selected → Manager inactive and not selectable', r.dupaStas === 'true' && r.meniuMan === false, r);
+  check('ATAS and STAS cleared → Manager active again', r.dupaStergere === null, r);
+  check('Manager selected → ATAS and STAS inactive and not selectable',
+    r.orgDupaMan.atas === 'true' && r.orgDupaMan.stas === 'true' && !r.meniuAtas && !r.meniuStas, r);
 } catch (e) {
   check('run', false, String(e));
 } finally {
