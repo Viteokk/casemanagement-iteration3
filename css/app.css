@@ -1926,6 +1926,13 @@ body.is-auth .main { max-width: none; margin: 0; padding: 0; }
 .fbr__checks { display: flex; flex-direction: column; gap: 8px; }
 .fbr__sub { margin: 8px 0 0 26px; }
 .fbr__checks input[type=checkbox] { width: 16px; min-width: 0; height: 16px; padding: 0; margin: 0; flex: none; }
+/* Formularele unui risc, sub riscul lui */
+.formrisc { margin-bottom: 16px; }
+.formrisc:last-child { margin-bottom: 0; }
+.formrisc > .card:first-child { margin-top: 0; }
+.formriscuri { display: grid; gap: 12px; margin-top: 12px; }
+.formriscuri:empty { display: none; }
+.formriscuri > .formrisc { margin: 0; min-width: 0; }
 [data-formular].panelmembru { overflow: visible; }
 [data-formular].panelmembru > .card__head { border-radius: var(--radius) var(--radius) 0 0; }
 [data-formular].panelmembru:not(.is-open) > .card__head { border-radius: var(--radius); }
