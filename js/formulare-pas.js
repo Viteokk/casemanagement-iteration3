@@ -1,4 +1,4 @@
-/* Secțiunea „Formulare” dintr-un pas al cazului.
+/* Formularele dintr-un pas al cazului.
 
    Formularele sunt șabloane construite ca în esocial-formbuilder (DB.formulareOrdin):
    secțiuni cu întrebări de tipurile constructorului (Da/Nu, Alegere unica, Alegere
@@ -6,9 +6,9 @@
    condiționată (dependsOn / dependsValue). Se completează cu randarea constructorului.
 
    Fiecare șablon spune în ce pas apare (display.stage) și când (display.rule): un risc
-   de vulnerabilitate selectat, o măsură din PIA sau mereu. Secțiunea apare doar dacă
-   pasul are cel puțin un formular aplicabil. Răspunsurile stau pe caz, în
-   c.formulare[idȘablon], și rămân acolo și când regula nu mai e îndeplinită.
+   de vulnerabilitate selectat, o măsură din PIA sau mereu. Formularul unui risc stă sub
+   riscul lui; cel care nu ține de un risc (ex. Anexa 15) stă singur în pas. Răspunsurile
+   stau pe caz, în c.formulare[idȘablon], și rămân acolo și când regula nu mai e îndeplinită.
 
    Un risc nou adăugat la Monitorizare (r.nou) aduce în pas formularul de Evaluare
    complexă al riscului, cu răspunsurile lui proprii (c.formulare[idȘablon@pas]), și
@@ -120,14 +120,29 @@ var FormularePas = (function () {
     return !!p && p.type === 'Alegere multipla';
   }
 
-  /* ------------------------------------------------------------ secțiunea din pas */
-  function sectiune(c, pas, rr) {
-    var lista = aplicabile(c, pas);
+  /* ------------------------------------------------------------ formularele din pas */
+  /* Riscul sub care stă formularul: primul din pas care îl cere. Un șablon comun mai multor
+     riscuri (ex. copil în situație defavorizată / de risc) apare o singură dată. */
+  function riscFormular(c, t, pas) {
+    if (t.display.rule.type !== 'risk') return null;
+    return riscuriPas(c, pas, !!t.pas).filter(function (den) {
+      return t.display.rule.any.indexOf(den) !== -1;
+    })[0] || null;
+  }
+
+  function randuri(c, lista, rr) {
     if (!lista.length) return null;
-    return el('div.card', [
-      el('div.card__head', el('h2', 'Formulare')),
-      el('div.card__body', lista.map(function (t) { return rand(c, t, rr); }))
-    ]);
+    return el('div.formrisc', lista.map(function (t) { return rand(c, t, rr); }));
+  }
+
+  /* Formularele unui risc, afișate sub el. */
+  function subRisc(c, pas, den, rr) {
+    return randuri(c, aplicabile(c, pas).filter(function (t) { return riscFormular(c, t, pas) === den; }), rr);
+  }
+
+  /* Formularele pasului care nu țin de un risc. */
+  function faraRisc(c, pas, rr) {
+    return randuri(c, aplicabile(c, pas).filter(function (t) { return !riscFormular(c, t, pas); }), rr);
   }
 
   function rrLoc(rr) {
@@ -152,8 +167,8 @@ var FormularePas = (function () {
         statut ? el('span.badge.badge--mute', statut) : null
       ]),
       !esteDeschis && !are
-        ? el('button.btn.btn--sm.btn--primary', { type: 'button',
-            onclick: function (e) { e.stopPropagation(); comuta(); } }, 'Completează formularul')
+        ? el('button.btn.btn--sm', { type: 'button', 'aria-label': 'Completează ' + t.name,
+            onclick: function (e) { e.stopPropagation(); comuta(); } }, [ Icons.el('pencil'), 'Completează' ])
         : null
     ]);
     if (!esteDeschis) return el('div.card.mt-12.panelmembru', { 'data-formular': t.id }, [ antet ]);
@@ -287,6 +302,6 @@ var FormularePas = (function () {
     return { name: t.name, randuri: randuri };
   }
 
-  return { sectiune: sectiune, cheie: cheie, aplicabile: aplicabile, riscNou: riscNou,
+  return { subRisc: subRisc, faraRisc: faraRisc, cheie: cheie, aplicabile: aplicabile, riscNou: riscNou,
            instantaneu: instantaneu, raspunsuriCitire: raspunsuriCitire };
 })();

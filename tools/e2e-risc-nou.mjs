@@ -56,8 +56,8 @@ try {
     await addRisk('Copil cu dizabilități'); const dupaAdauga=list();
     await tickOther('ec-vm','Violență în familie'); const dupaBifa=list();
     return {inainte, dupaAdauga, dupaBifa, riscuri:c.evalComplexa.risks.map(x=>x.den)}; })()`);
-  check('EC: adding a risk on the step shows its form', r.inainte.join() === 'ec-vm' && r.dupaAdauga.join() === 'ec-cd,ec-vm', r);
-  check('EC: ticking a vulnerability in a form adds the risk and shows its form', r.dupaBifa.join() === 'ec-cd,ec-vf,ec-vm' && r.riscuri.join() === 'Venituri Mici,Copil cu dizabilități,Violență în familie', r);
+  check('EC: adding a risk on the step shows its form', r.inainte.join() === 'ec-vm' && r.dupaAdauga.join() === 'ec-vm,ec-cd', r);
+  check('EC: ticking a vulnerability in a form adds the risk and shows its form', r.dupaBifa.join() === 'ec-vm,ec-cd,ec-vf' && r.riscuri.join() === 'Venituri Mici,Copil cu dizabilități,Violență în familie', r);
 
   // PIA: risks cannot be added there, so no forms
   r = await evaluate(`(async()=>{${H}
@@ -113,7 +113,7 @@ try {
     mon.risks=orig; delete c.formulare; return out; })()`);
   check('Monitoring without VF / crime victim: no risk evaluation', !r.fara.some(x => x.startsWith('mon-risc')), r);
   check('Monitoring view: no risk evaluation outside a new monitoring', r.view.length === 0, r);
-  check('New monitoring with VF and crime victim: both risk evaluations, then Annex 15', r.cu.join() === 'anexa-15,mon-risc-vf,mon-risc-vi', r);
+  check('New monitoring with VF and crime victim: both risk evaluations, then Annex 15', r.cu.join() === 'mon-risc-vf,mon-risc-vi,anexa-15', r);
   check('VF risk evaluation: Annex 4 sections I to X', r.vf.length === 12 && r.vf[0] === 'I. Date administrative' && r.vf[11] === 'X. Riscul evaluat', r);
   check('Crime victim risk evaluation: risk level, single choice', r.vi.join() === 'Care este nivelul riscului evaluat?:Risc înalt/Risc mediu/Risc scăzut', r);
   check('A new risk in the monitoring keeps the risk evaluations, without Annex 15', r.cuRiscNou.join() === 'mon-risc-vf,mon-risc-vi,ec-vm', r);
@@ -137,6 +137,38 @@ try {
   check('New monitoring: no delete icon on vulnerabilities from the PIA', r.peVechi === false, r);
   check('New monitoring: an added vulnerability has a delete icon', r.peNou === true && r.formeCu.includes('mon-risc-vi'), r);
   check('Delete removes the added vulnerability and its form', r.ramas.join() === r.vechi.join() && !r.formeDupa.includes('mon-risc-vi'), r);
+
+  // Each form sits under its risk; there is no separate section holding all the forms
+  r = await evaluate(`(async()=>{${H}
+    const sectiune=()=>[...document.querySelectorAll('main .card__head h2')].some(h=>h.textContent==='Formulare');
+    const subCard=()=>Object.fromEntries([...document.querySelectorAll('main .vulncard')].map(v=>[v.querySelector('.vulncard__head b').textContent,[...v.querySelectorAll('[data-formular]')].map(f=>f.dataset.formular).join()]));
+    const cardRisc=den=>[...document.querySelectorAll('main .card')].find(x=>x.querySelector(':scope > .card__head > h2')?.textContent===den);
+    const inCard=den=>[...cardRisc(den).querySelectorAll('[data-formular]')].map(f=>f.dataset.formular).join();
+    const subMasuri=caseta=>{const b=[...caseta.querySelectorAll('button')].find(x=>x.textContent.trim()==='Adaugă măsuri de intervenție'); const f=caseta.querySelector('[data-formular]'); return !!b&&!!f&&!!(b.compareDocumentPosition(f)&Node.DOCUMENT_POSITION_FOLLOWING);};
+    const out={};
+    const ci=DB.caz('SCENEVAL00001'); ci.evalInit.risks=['Refugiat','Violență în familie'];
+    location.hash='#/caz/SCENEVAL00001'; await w(500); tab('Evaluare inițială'); await w(300);
+    out.ei=inCard('Riscuri de vulnerabilitate'); out.eiSec=sectiune(); ci.evalInit.risks=[]; delete ci.formulare;
+    const c=DB.caz('SCENPOST00001'); c.evalComplexa={risks:['Copil în situație defavorizată','Copil în situație de risc','Venituri Mici'].map(d=>({den:d,confirmed:true,interventionMeasures:[]})),emd:[]};
+    location.hash='#/caz/SCENPOST00001'; await w(500); tab('Evaluare complexă'); await w(300);
+    out.ec=subCard(); out.ecSec=sectiune(); const bc=document.querySelector('main .vulncard [data-formular] button'); out.buton=[bc.textContent.trim(),!!bc.querySelector('svg')].join(); bc.click(); await w(250); const fd=document.querySelector('main .vulncard [data-formular]'); out.butonDeschide=fd.classList.contains('is-open'); fd.querySelector('.card__head').click(); await w(250); out.ecSub=subMasuri(document.querySelector('main .vulncard'));
+    [...document.querySelectorAll('main .vulncard')][2].querySelectorAll('input[type=radio]')[1].click(); await w(300); out.infirmat=subCard()['Venituri Mici'];
+    const cm=DB.caz('7HQ2M4XKPVDNL'); const mon=cm.monitorizare; const orig=mon.risks.slice();
+    mon.risks=orig.concat([{den:'Violență în familie',interventionMeasures:[]}]);
+    location.hash='#/caz/7HQ2M4XKPVDNL'; await w(500); tab('Monitorizare și revizuire PIA'); await w(300);
+    btn('Acțiuni').click(); await w(250); [...document.querySelectorAll('button, [role=menuitem], a')].find(b=>b.textContent.includes('Monitorizare și Revizuire')).click(); await w(500);
+    out.monVf=inCard('Violență în familie'); out.monSub=subMasuri(cardRisc('Violență în familie')); out.a15=!document.querySelector('[data-formular="anexa-15"]').parentElement.closest('.card'); out.monSec=sectiune();
+    await addRisk('Venituri Mici'); out.monNou=inCard('Venituri Mici');
+    btn('Anulare').click(); await w(300); mon.risks=orig; delete cm.formulare; return out; })()`);
+  check('IE: forms sit in the risk card, in the order of the selected risks', r.ei === 'risc-ref,risc-vf', r);
+  check('EC: each form sits under its risk; a form shared by two risks appears once',
+    r.ec['Copil în situație defavorizată'] === 'ec-csd' && r.ec['Copil în situație de risc'] === '' && r.ec['Venituri Mici'] === 'ec-vm', r);
+  check('EC and new monitoring: the form sits below the intervention measures, in the same risk box', r.ecSub && r.monSub, r);
+  check('EC: the form row has the "Completează" button with an icon, which opens the form', r.buton === 'Completează,true' && r.butonDeschide, r);
+  check('EC: an infirmed risk has no form under it', r.infirmat === '', r);
+  check('New monitoring: risk evaluation and the new risk form sit under their risk', r.monVf === 'mon-risc-vf' && r.monNou === 'ec-vm', r);
+  check('New monitoring: Annex 15, not tied to a risk, stands on its own', r.a15 === true, r);
+  check('No separate "Formulare" section on any step', !r.eiSec && !r.ecSec && !r.monSec, r);
 } catch (e) {
   check('run', false, String(e));
 } finally {
