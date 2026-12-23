@@ -151,7 +151,7 @@ try {
     out.ei=inCard('Riscuri de vulnerabilitate'); out.eiSec=sectiune(); ci.evalInit.risks=[]; delete ci.formulare;
     const c=DB.caz('SCENPOST00001'); c.evalComplexa={risks:['Copil în situație defavorizată','Copil în situație de risc','Venituri Mici'].map(d=>({den:d,confirmed:true,interventionMeasures:[]})),emd:[]};
     location.hash='#/caz/SCENPOST00001'; await w(500); tab('Evaluare complexă'); await w(300);
-    out.ec=subCard(); out.ecSec=sectiune(); out.ecSub=subMasuri(document.querySelector('main .vulncard'));
+    out.ec=subCard(); out.ecSec=sectiune(); const bc=document.querySelector('main .vulncard [data-formular] button'); out.buton=[bc.textContent.trim(),!!bc.querySelector('svg')].join(); bc.click(); await w(250); const fd=document.querySelector('main .vulncard [data-formular]'); out.butonDeschide=fd.classList.contains('is-open'); fd.querySelector('.card__head').click(); await w(250); out.ecSub=subMasuri(document.querySelector('main .vulncard'));
     [...document.querySelectorAll('main .vulncard')][2].querySelectorAll('input[type=radio]')[1].click(); await w(300); out.infirmat=subCard()['Venituri Mici'];
     const cm=DB.caz('7HQ2M4XKPVDNL'); const mon=cm.monitorizare; const orig=mon.risks.slice();
     mon.risks=orig.concat([{den:'Violență în familie',interventionMeasures:[]}]);
@@ -164,6 +164,7 @@ try {
   check('EC: each form sits under its risk; a form shared by two risks appears once',
     r.ec['Copil în situație defavorizată'] === 'ec-csd' && r.ec['Copil în situație de risc'] === '' && r.ec['Venituri Mici'] === 'ec-vm', r);
   check('EC and new monitoring: the form sits below the intervention measures, in the same risk box', r.ecSub && r.monSub, r);
+  check('EC: the form row has the "Completează" button with an icon, which opens the form', r.buton === 'Completează,true' && r.butonDeschide, r);
   check('EC: an infirmed risk has no form under it', r.infirmat === '', r);
   check('New monitoring: risk evaluation and the new risk form sit under their risk', r.monVf === 'mon-risc-vf' && r.monNou === 'ec-vm', r);
   check('New monitoring: Annex 15, not tied to a risk, stands on its own', r.a15 === true, r);

@@ -167,8 +167,8 @@ var FormularePas = (function () {
         statut ? el('span.badge.badge--mute', statut) : null
       ]),
       !esteDeschis && !are
-        ? el('button.btn.btn--sm.btn--primary', { type: 'button',
-            onclick: function (e) { e.stopPropagation(); comuta(); } }, 'Completează formularul')
+        ? el('button.btn.btn--sm', { type: 'button', 'aria-label': 'Completează ' + t.name,
+            onclick: function (e) { e.stopPropagation(); comuta(); } }, [ Icons.el('pencil'), 'Completează' ])
         : null
     ]);
     if (!esteDeschis) return el('div.card.mt-12.panelmembru', { 'data-formular': t.id }, [ antet ]);
