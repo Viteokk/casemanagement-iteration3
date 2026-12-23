@@ -1929,6 +1929,8 @@ body.is-auth .main { max-width: none; margin: 0; padding: 0; }
 /* Formularele unui risc, sub riscul lui */
 .formrisc { margin-bottom: 16px; }
 .formrisc:last-child { margin-bottom: 0; }
+* + .formrisc { margin-top: 16px; }
+.mb-16 + .formrisc { margin-top: 0; }
 .formrisc > .card:first-child { margin-top: 0; }
 .formriscuri { display: grid; gap: 12px; margin-top: 12px; }
 .formriscuri:empty { display: none; }

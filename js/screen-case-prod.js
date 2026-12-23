@@ -1282,14 +1282,14 @@ var ScreenCaseProd = (function () {
             : null
         ]),
         el('div.card__body', [
-          st.monitorizareNoua ? FormularePas.subRisc(c, 'PiaExecution', r.den, rr) : null,
           el('div', (r.interventionMeasures || []).map(function (m) {
             return st.monitorizareNoua ? formularMasura(m, 'monitorizare', rr) : cardMasura(m);
           })),
           st.monitorizareNoua
             ? el('button.btn.mt-12', { onclick: function () { adaugaMasura(r, rr); } },
                 '⊕ Adaugă măsuri de intervenție')
-            : null
+            : null,
+          st.monitorizareNoua ? FormularePas.subRisc(c, 'PiaExecution', r.den, rr) : null
         ])
       ]));
     });
@@ -1442,14 +1442,14 @@ var ScreenCaseProd = (function () {
         ])
       ]),
       el('div.vulncard__body', [
-        FormularePas.subRisc(c, 'ComplexEvaluation', r.den, rr),
         el('div', (r.interventionMeasures || []).map(function (m) { return cardMasura(m); })),
         doarCitire ? null : el('div.dropup', [
           el('button.btn.btn--sm', { onclick: function () { alegeTipMasura(r, rr); } },
             '⊕ Adaugă măsuri de intervenție')
         ]),
         (r.interventionMeasures || []).length ? null
-          : el('p.t-err.mt-8', 'Măsuri de intervenție sunt obligatorii')
+          : el('p.t-err.mt-8', 'Măsuri de intervenție sunt obligatorii'),
+        FormularePas.subRisc(c, 'ComplexEvaluation', r.den, rr)
       ])
     ]);
   }

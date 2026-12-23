@@ -144,24 +144,26 @@ try {
     const subCard=()=>Object.fromEntries([...document.querySelectorAll('main .vulncard')].map(v=>[v.querySelector('.vulncard__head b').textContent,[...v.querySelectorAll('[data-formular]')].map(f=>f.dataset.formular).join()]));
     const cardRisc=den=>[...document.querySelectorAll('main .card')].find(x=>x.querySelector(':scope > .card__head > h2')?.textContent===den);
     const inCard=den=>[...cardRisc(den).querySelectorAll('[data-formular]')].map(f=>f.dataset.formular).join();
+    const subMasuri=caseta=>{const b=[...caseta.querySelectorAll('button')].find(x=>x.textContent.trim()==='Adaugă măsuri de intervenție'); const f=caseta.querySelector('[data-formular]'); return !!b&&!!f&&!!(b.compareDocumentPosition(f)&Node.DOCUMENT_POSITION_FOLLOWING);};
     const out={};
     const ci=DB.caz('SCENEVAL00001'); ci.evalInit.risks=['Refugiat','Violență în familie'];
     location.hash='#/caz/SCENEVAL00001'; await w(500); tab('Evaluare inițială'); await w(300);
     out.ei=inCard('Riscuri de vulnerabilitate'); out.eiSec=sectiune(); ci.evalInit.risks=[]; delete ci.formulare;
     const c=DB.caz('SCENPOST00001'); c.evalComplexa={risks:['Copil în situație defavorizată','Copil în situație de risc','Venituri Mici'].map(d=>({den:d,confirmed:true,interventionMeasures:[]})),emd:[]};
     location.hash='#/caz/SCENPOST00001'; await w(500); tab('Evaluare complexă'); await w(300);
-    out.ec=subCard(); out.ecSec=sectiune();
+    out.ec=subCard(); out.ecSec=sectiune(); out.ecSub=subMasuri(document.querySelector('main .vulncard'));
     [...document.querySelectorAll('main .vulncard')][2].querySelectorAll('input[type=radio]')[1].click(); await w(300); out.infirmat=subCard()['Venituri Mici'];
     const cm=DB.caz('7HQ2M4XKPVDNL'); const mon=cm.monitorizare; const orig=mon.risks.slice();
     mon.risks=orig.concat([{den:'Violență în familie',interventionMeasures:[]}]);
     location.hash='#/caz/7HQ2M4XKPVDNL'; await w(500); tab('Monitorizare și revizuire PIA'); await w(300);
     btn('Acțiuni').click(); await w(250); [...document.querySelectorAll('button, [role=menuitem], a')].find(b=>b.textContent.includes('Monitorizare și Revizuire')).click(); await w(500);
-    out.monVf=inCard('Violență în familie'); out.a15=!document.querySelector('[data-formular="anexa-15"]').parentElement.closest('.card'); out.monSec=sectiune();
+    out.monVf=inCard('Violență în familie'); out.monSub=subMasuri(cardRisc('Violență în familie')); out.a15=!document.querySelector('[data-formular="anexa-15"]').parentElement.closest('.card'); out.monSec=sectiune();
     await addRisk('Venituri Mici'); out.monNou=inCard('Venituri Mici');
     btn('Anulare').click(); await w(300); mon.risks=orig; delete cm.formulare; return out; })()`);
   check('IE: forms sit in the risk card, in the order of the selected risks', r.ei === 'risc-ref,risc-vf', r);
   check('EC: each form sits under its risk; a form shared by two risks appears once',
     r.ec['Copil în situație defavorizată'] === 'ec-csd' && r.ec['Copil în situație de risc'] === '' && r.ec['Venituri Mici'] === 'ec-vm', r);
+  check('EC and new monitoring: the form sits below the intervention measures, in the same risk box', r.ecSub && r.monSub, r);
   check('EC: an infirmed risk has no form under it', r.infirmat === '', r);
   check('New monitoring: risk evaluation and the new risk form sit under their risk', r.monVf === 'mon-risc-vf' && r.monNou === 'ec-vm', r);
   check('New monitoring: Annex 15, not tied to a risk, stands on its own', r.a15 === true, r);
