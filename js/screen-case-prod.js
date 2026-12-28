@@ -273,8 +273,6 @@ var ScreenCaseProd = (function () {
     form.appendChild(membriiGospodariei(c, rr));
     form.appendChild(componentaFamiliei(c, rr));
     form.appendChild(sectiuneRiscuri(c, rr));
-    var formulare = FormularePas.sectiune(c, 'InitialEvaluation', rr);
-    if (formulare) form.appendChild(formulare);
     form.appendChild(formularEvaluareInitiala(c, rr));
     form.appendChild(el('div.card', [
       el('div.card__head', el('h2', 'Comentarii')),
@@ -525,7 +523,8 @@ var ScreenCaseProd = (function () {
           onchange: function (lista) {
             ev.risks = lista;
             if (FormularePas.cheie(c, 'InitialEvaluation') !== inainte) redeseneaza();
-          } })))
+          } }))),
+        el('div.formriscuri', ev.risks.map(function (den) { return FormularePas.subRisc(c, 'InitialEvaluation', den, rr); }))
       ])
     ]);
   }
@@ -1177,9 +1176,6 @@ var ScreenCaseProd = (function () {
       ])
     ]));
 
-    var formulareEc = FormularePas.sectiune(c, 'ComplexEvaluation', rr);
-    if (formulareEc) box.appendChild(formulareEc);
-
     box.appendChild(componentaEmd(ev, 'Componența EMD evaluare complexă', rr));
 
     box.appendChild(subsolCriza(c, ev, rr));
@@ -1220,7 +1216,7 @@ var ScreenCaseProd = (function () {
       ]));
     });
 
-    var formularePia = FormularePas.sectiune(c, 'PiaPreparation', rr);
+    var formularePia = FormularePas.faraRisc(c, 'PiaPreparation', rr);
     if (formularePia) box.appendChild(formularePia);
 
     box.appendChild(subsolCriza(c, pia, rr));
@@ -1286,6 +1282,7 @@ var ScreenCaseProd = (function () {
             : null
         ]),
         el('div.card__body', [
+          st.monitorizareNoua ? FormularePas.subRisc(c, 'PiaExecution', r.den, rr) : null,
           el('div', (r.interventionMeasures || []).map(function (m) {
             return st.monitorizareNoua ? formularMasura(m, 'monitorizare', rr) : cardMasura(m);
           })),
@@ -1298,11 +1295,11 @@ var ScreenCaseProd = (function () {
     });
 
     if (st.monitorizareNoua) {
-      /* Formularele apar când se face monitorizarea: „Monitorizare și revizuire PIA” sau,
-         după adăugarea unui risc nou, doar formularul lui de evaluare complexă. */
+      /* Formularele apar când se face monitorizarea: cel al unui risc stă sub risc, iar
+         „Monitorizare și revizuire PIA” (Anexa 15) stă singur, cât timp nu e adăugat un risc nou. */
       box.appendChild(el('button.btn.mt-12.mb-16', { onclick: function () { adaugaVulnerabilitate(mon, rr, 'PiaExecution'); } },
         '⊕ Adaugă vulnerabilitate'));
-      var formulareMon = FormularePas.sectiune(c, 'PiaExecution', rr);
+      var formulareMon = FormularePas.faraRisc(c, 'PiaExecution', rr);
       if (formulareMon) box.appendChild(formulareMon);
       /* Semnăturile monitorizării noi: beneficiarul și managerul de caz (obligatorii) și
          membrii EMD ai monitorizării (opțional). Monitorizarea se adaugă doar cu semnăturile
@@ -1445,6 +1442,7 @@ var ScreenCaseProd = (function () {
         ])
       ]),
       el('div.vulncard__body', [
+        FormularePas.subRisc(c, 'ComplexEvaluation', r.den, rr),
         el('div', (r.interventionMeasures || []).map(function (m) { return cardMasura(m); })),
         doarCitire ? null : el('div.dropup', [
           el('button.btn.btn--sm', { onclick: function () { alegeTipMasura(r, rr); } },
