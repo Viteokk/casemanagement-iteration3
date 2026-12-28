@@ -2,17 +2,20 @@
    Pad-ul de captură (canvas + pointer events) e portat din modulul Zilieri:
    - frontend/src/app/shared/ui/components/signature-pad.component.ts
    - frontend/src/app/domains/vouchers/ui/voucher-sign-overlay.component.ts
-   Aici se aplică pe formularele de Evaluare inițială și Evaluare complexă.
+   Aici se aplică pe formularele pașilor unui caz.
 
    Modelul, pe obiectul evaluării (ev.semnare):
    { versiune, finalizat, finalizatLa, finalizatDe,
-     semnaturi: [{ calitate, nume, idnp, semnatura, data, facilitatDe }],
+     semnaturi: [{ calitate, nume, idnp, semnatura, data, facilitatDe }
+                 sau, pentru manager, { cheie: 'manager', confirmare: true, calitate, nume, utilizator, data }],
      istoric:   [{ versiune, finalizatLa, finalizatDe, semnaturi, motiv, inlocuitLa, inlocuitDe }] }
 
    Reguli:
    - semnăturile se adaugă cât formularul nu e finalizat (AC7);
    - fiecare pas are rânduri de semnătură pentru beneficiar, managerul de caz și
      membrii EMD cu prenume și nume completate (la închiderea cazului, doar beneficiarul);
+   - la evaluarea inițială, evaluarea complexă și monitorizare managerul nu desenează semnătura:
+     acțiunea care încheie pasul îi înregistrează confirmarea electronică, pe numele celui care a făcut-o;
    - finalizarea cere toate semnăturile și blochează formularul (AC8);
    - o modificare după finalizare se face doar printr-o versiune nouă, cu motiv;
      versiunea anterioară rămâne în istoric cu semnăturile ei. */
@@ -195,15 +198,40 @@ var Semnatura = (function () {
     return ev.semnare || (ev.semnare = { versiune: 1, finalizat: false, semnaturi: [], istoric: [] });
   }
   function blocat(ev) { return !!(ev && ev.semnare && ev.semnare.finalizat); }
+
+  /* ---------- confirmarea electronică a managerului ----------
+     Se înregistrează utilizatorul autentificat care a încheiat pasul, nu managerul atribuit cazului. */
+  function confirma(ev, randuri) {
+    var rand = randuri.filter(function (r) { return r.confirmare; })[0];
+    if (!rand) return null;
+    var s = stareSemnare(ev), rol = App.rol(), u = DB.user(rol.utilizator);
+    var x = { cheie: rand.cheie, confirmare: true, calitate: u ? u.rol : rol.den, nume: u ? u.nume : rol.den,
+              utilizator: rol.utilizator, data: UI.acum() };
+    s.semnaturi = s.semnaturi.filter(function (y) { return cheieSemnatura(y) !== rand.cheie; });
+    var i = randuri.slice(0, randuri.indexOf(rand)).filter(function (r) { return semnaturaPentru(s, r.cheie); }).length;
+    s.semnaturi.splice(i, 0, x);
+    return x;
+  }
+  function dataConfirmarii(x) { return UI.dataOra(x.data).replace(' ', ', '); }
+  /* „Ana Cebotari, manager de caz ASC, 29.07.2026, 10:00” */
+  function textConfirmare(x) {
+    return [ x.nume, x.calitate.charAt(0).toLowerCase() + x.calitate.slice(1), dataConfirmarii(x) ].join(', ');
+  }
+  function campJurnal(x) { return { den: 'Confirmat electronic', nou: textConfirmare(x) }; }
+  function notaConfirmare(x) {
+    return x && x.confirmare ? el('span.t-sm.t-mute', 'Confirmat electronic, ' + dataConfirmarii(x)) : null;
+  }
+
   function numeUser(id) { var u = DB.user(id); return u ? u.nume : (id || '—'); }
 
   function tabelSemnaturi(lista, formular, onElimina) {
     return el('div.tablewrap', el('table.tbl', [
-      el('thead', el('tr', [ el('th', 'Semnatar'), el('th', 'Calitatea') ])),
+      el('thead', el('tr', [ el('th', 'Semnatar'), el('th', 'Calitatea'), el('th', '') ])),
       el('tbody', lista.map(function (s, i) {
         return el('tr', [
           el('td', [ el('div', s.nume), s.idnp ? el('div.t-sm.t-mute', s.idnp) : null ]),
-          el('td', s.calitate)
+          el('td', s.calitate),
+          el('td', { style: 'text-align:right;white-space:nowrap' }, notaConfirmare(s))
         ]);
       }))
     ]));
@@ -234,6 +262,7 @@ var Semnatura = (function () {
       s.semnaturi.length
         ? el('div', { style: 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px' },
             s.semnaturi.map(function (x) {
+              if (x.confirmare) return el('div', { 'data-confirmare': '' }, 'Confirmat electronic: ' + textConfirmare(x));
               return el('div', [
                 el('img', { src: x.semnatura, alt: 'Semnătura', style: 'width:100%;height:90px;object-fit:contain;' +
                   'border-bottom:1px solid #111827' }),
@@ -251,7 +280,7 @@ var Semnatura = (function () {
   /* ---------- semnatarii unui pas ----------
      Ca la formulare: rândurile de semnătură apar singure, după datele pasului.
      - beneficiarul (sau reprezentantul legal / altă persoană autorizată);
-     - managerul de caz;
+     - managerul de caz; cu opt.managerConfirma nu semnează, ci confirmă electronic la încheierea pasului;
      - fiecare membru EMD al pasului, de îndată ce are completate prenumele și numele.
      La închiderea cazului semnează doar beneficiarul. Toate semnăturile sunt obligatorii,
      cu excepția membrilor EMD la monitorizare și revizuire (opt.emdOptional). */
@@ -259,7 +288,7 @@ var Semnatura = (function () {
     opt = opt || {};
     var lista = [ { cheie: 'beneficiar', calitate: 'Beneficiar', nume: c.beneficiar || '' } ];
     if (opt.doarBeneficiar) return lista;
-    lista.push({ cheie: 'manager', calitate: MANAGER, nume: numeUser(c.manager) });
+    lista.push({ cheie: 'manager', calitate: MANAGER, nume: numeUser(c.manager), confirmare: !!opt.managerConfirma });
     ((ev && ev.emd) || []).forEach(function (m) {
       if (!m || typeof m !== 'object' || !m.id) return;
       var nume = ((m.prenume || '').trim() + ' ' + (m.nume || '').trim()).trim();
@@ -281,7 +310,7 @@ var Semnatura = (function () {
   }
   function complet(ev, lista) {
     var s = stareSemnare(ev);
-    return lista.every(function (r) { return r.optional || !!semnaturaPentru(s, r.cheie); });
+    return lista.every(function (r) { return r.optional || r.confirmare || !!semnaturaPentru(s, r.cheie); });
   }
 
   /* ---------- secțiunea de semnare de la finalul etapei ---------- */
@@ -319,11 +348,13 @@ var Semnatura = (function () {
       UI.confirma('Finalizează formularul',
         'După finalizare formularul și semnăturile nu mai pot fi modificate. O modificare ulterioară cere o versiune nouă.',
         function () {
+          var conf = confirma(ev, randuri);
           s.finalizat = true; s.finalizatLa = UI.acum(); s.finalizatDe = App.rol().utilizator;
           opt.jurnal('modificare', 'Finalizare formular', [
             { den: 'Formular', nou: formular + ' · v' + s.versiune },
-            { den: 'Semnatari', nou: s.semnaturi.map(function (x) { return x.nume; }).join(', ') }
-          ]);
+            { den: 'Semnatari', nou: s.semnaturi.filter(function (x) { return x !== conf; })
+                .map(function (x) { return x.nume; }).join(', ') }
+          ].concat(conf ? campJurnal(conf) : []));
           UI.toast('Formular finalizat', formular + ' · versiunea ' + s.versiune, 'ok');
           rr();
         }, 'Finalizează');
@@ -385,7 +416,7 @@ var Semnatura = (function () {
           el('td', [ el('div', x ? x.nume : a.nume), x && x.idnp ? el('div.t-sm.t-mute', x.idnp) : null ]),
           el('td', x ? x.calitate : a.calitate),
           el('td', { style: 'text-align:right;white-space:nowrap' },
-            x ? null : poateSemna ? el('button.btn.btn--sm', { type: 'button', onclick: function () { adauga(a.r); } }, 'Semnează')
+            x ? notaConfirmare(x) : a.r.confirmare ? el('span.badge.badge--mute', 'Neconfirmat') : poateSemna ? el('button.btn.btn--sm', { type: 'button', onclick: function () { adauga(a.r); } }, 'Semnează')
               : el('span.badge.badge--mute', 'Nesemnat'))
         ]);
       }))
@@ -446,5 +477,6 @@ var Semnatura = (function () {
   }
 
   return { semneaza: semneaza, vezi: vezi, sectiune: sectiune, blocat: blocat, bandaBlocat: bandaBlocat,
-           semnatari: semnatari, complet: complet, tabelSemnaturi: tabelSemnaturi };
+           semnatari: semnatari, complet: complet, confirma: confirma, campJurnal: campJurnal, notaConfirmare: notaConfirmare,
+           tabelSemnaturi: tabelSemnaturi };
 })();
