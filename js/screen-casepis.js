@@ -124,10 +124,12 @@ var ScreenCasePis = (function () {
         ES.campData('Până la', 'panaLa', { min: s.deLa, max: azi })
       ]));
 
-      /* Al doilea rând: stări, etape, ATAS, STAS, manager (rol), serviciu social, statutul măsurii.
+      /* Al doilea rând: ATAS, STAS, stări, etape, manager (rol), serviciu social, statutul măsurii.
          ATAS și STAS (UC-CASE3-27 AC2): câte un filtru, cu selecție multiplă; ASC nu e la Nivel 2.
          ATAS/STAS și Manager de caz în serviciu se exclud reciproc (UC-CASE3-10). */
       ecran.appendChild(el('div.es-filters.es-filters--2', [
+        filtruOrg('ATAS', 'atas'),
+        filtruOrg('STAS', 'stas'),
         ES.campSelector('Stări', {
           cheie: 'stari', max: 2, ales: s.stari,
           optiuni: STARI_PIS.map(function (x) {
@@ -142,8 +144,6 @@ var ScreenCasePis = (function () {
           }),
           schimba: function (v) { s.etape = v; }
         }),
-        filtruOrg('ATAS', 'atas'),
-        filtruOrg('STAS', 'stas'),
         cuManager ? ES.campSelector('Manager de caz în serviciu', {
           cheie: 'manager', unic: true, cautare: true, inactiv: s.atas.length + s.stas.length > 0,
           ales: s.manager ? [ s.manager ] : [],

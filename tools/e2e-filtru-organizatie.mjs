@@ -101,6 +101,17 @@ try {
   check('ATAS and STAS cleared → Manager active again', r.dupaStergere === null, r);
   check('Manager selected → ATAS and STAS inactive and not selectable',
     r.orgDupaMan.atas === 'true' && r.orgDupaMan.stas === 'true' && !r.meniuAtas && !r.meniuStas, r);
+
+  // 3. Filter order on the second row: ATAS, STAS, Stări, Etape, then the rest.
+  r = await evaluate(`(async()=>{${H}
+    const ordine=()=>[...document.querySelectorAll('.es-filters--2 .es-label > span')].map(x=>x.textContent);
+    await rol('sef_srv'); const srv=ordine();
+    await rol('sef_stas'); const stas=ordine();
+    return {srv, stas};})()`);
+  check('Filter order (Șef Serviciu): ATAS, STAS, Stări, Etape, Manager, Serviciu Social, Statut',
+    JSON.stringify(r.srv) === JSON.stringify(['ATAS', 'STAS', 'Stări', 'Etape', 'Manager de caz în serviciu', 'Serviciu Social', 'Statut']), r.srv);
+  check('Filter order (Șef STAS): ATAS, STAS, Stări, Etape, Serviciu Social, Statut',
+    JSON.stringify(r.stas) === JSON.stringify(['ATAS', 'STAS', 'Stări', 'Etape', 'Serviciu Social', 'Statut']), r.stas);
 } catch (e) {
   check('run', false, String(e));
 } finally {
