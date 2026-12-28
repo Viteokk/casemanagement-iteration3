@@ -287,7 +287,7 @@ var ScreenCaseProd = (function () {
     box.appendChild(form);
 
     box.appendChild(Semnatura.sectiune({ caz: c, ev: ev, formular: 'Evaluare inițială', rr: rr,
-      semnatari: Semnatura.semnatari(c, ev), jurnal: function (tip, titlu, campuri) { jurnal(c, tip, titlu, campuri); } }));
+      semnatari: Semnatura.semnatari(c, ev, { managerConfirma: true }), jurnal: function (tip, titlu, campuri) { jurnal(c, tip, titlu, campuri); } }));
     box.appendChild(actiuniFaza(c, rr));
 
     return box;
@@ -1185,7 +1185,7 @@ var ScreenCaseProd = (function () {
       blocat ? Semnatura.bandaBlocat(ev) : null,
       box,
       Semnatura.sectiune({ caz: c, ev: ev, formular: 'Evaluare complexă', rr: rr,
-        semnatari: Semnatura.semnatari(c, ev), jurnal: function (tip, titlu, campuri) { jurnal(c, tip, titlu, campuri); } }),
+        semnatari: Semnatura.semnatari(c, ev, { managerConfirma: true }), jurnal: function (tip, titlu, campuri) { jurnal(c, tip, titlu, campuri); } }),
       actiuniFaza(c, rr)
     ]);
   }
@@ -1301,12 +1301,12 @@ var ScreenCaseProd = (function () {
         '⊕ Adaugă vulnerabilitate'));
       var formulareMon = FormularePas.faraRisc(c, 'PiaExecution', rr);
       if (formulareMon) box.appendChild(formulareMon);
-      /* Semnăturile monitorizării noi: beneficiarul și managerul de caz (obligatorii) și
-         membrii EMD ai monitorizării (opțional). Monitorizarea se adaugă doar cu semnăturile
-         obligatorii; „Anulare" renunță și la EMD, și la semnături. */
+      /* Semnăturile monitorizării noi: beneficiarul (obligatoriu) și membrii EMD ai
+         monitorizării (opțional). Managerul confirmă electronic prin „Adaugă";
+         „Anulare" renunță și la EMD, și la semnături. */
       var evMon = mon.nou || (mon.nou = {});
       box.appendChild(componentaEmd(evMon, 'Componența EMD monitorizare și revizuire', rr));
-      var semnMon = Semnatura.semnatari(c, evMon, { emdOptional: true });
+      var semnMon = Semnatura.semnatari(c, evMon, { emdOptional: true, managerConfirma: true });
       box.appendChild(Semnatura.sectiune({ caz: c, ev: evMon, formular: 'Monitorizare și revizuire PIA', rr: rr,
         semnatari: semnMon, faraFinalizare: true, jurnal: function (tip, titlu, campuri) { jurnal(c, tip, titlu, campuri); } }));
       var semnatMon = Semnatura.complet(evMon, semnMon);
@@ -1323,6 +1323,7 @@ var ScreenCaseProd = (function () {
           title: semnatMon ? '' : 'Sunt necesare toate semnăturile', onclick: function () {
           if (!semnatMon) return;
           if (!cereGospodaria(c, rr)) return;
+          var confMon = Semnatura.confirma(evMon, semnMon);
           mon.versiuni = mon.versiuni || [];
           (mon.risks || []).forEach(function (r) { delete r.inLucru; });
           var gMon = gospodariaCazului(c);
@@ -1333,7 +1334,8 @@ var ScreenCaseProd = (function () {
           st.gospInainte = null;
           c.ultimaMonitorizare = '2026-08-20';
           jurnal(c, 'creare', 'Creare', [ { den: 'Data revizuirii', nou: '20/08/2026' },
-                                          { den: 'Versiune', nou: String(mon.versiuni.length) } ]);
+                                          { den: 'Versiune', nou: String(mon.versiuni.length) },
+                                          Semnatura.campJurnal(confMon) ]);
           st.monitorizareNoua = false;
           UI.toast('Monitorizare adăugată', null, 'ok'); rr();
         } }, 'Adaugă')
@@ -1379,7 +1381,8 @@ var ScreenCaseProd = (function () {
               el('summary', 'Semnături'),
               el('div.masura__istbody', semn.length
                 ? el('ul.tl', semn.map(function (x) {
-                    return el('li', { 'data-semnatura': x.calitate }, [ el('div.tl__t', x.nume), el('div.tl__m', x.calitate) ]);
+                    return el('li', { 'data-semnatura': x.calitate }, [ el('div.tl__t', x.nume), el('div.tl__m', x.calitate),
+                      x.confirmare ? el('div.tl__m', Semnatura.notaConfirmare(x)) : null ]);
                   }))
                 : el('p.t-mute.mt-0', 'Monitorizarea nu a fost semnată.'))
             ])
