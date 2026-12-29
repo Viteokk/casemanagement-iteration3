@@ -2,7 +2,8 @@
    în aceeași ordine, ca pe platformă (case-management-print, case-pis-print).
    Raportul complet = etapele parcurse, una după alta, fiecare ca la tipărirea ei.
    Câmpurile necompletate au linii goale: asistentul social le completează cu pixul.
-   Câmpurile ascunse de o condiție lipsesc. */
+   Câmpurile ascunse de o condiție lipsesc.
+   Excepție: tipărirea etapei Elaborare PIA e formularul „Plan individualizat de asistență (PIA)”. */
 
 var RaportCaz = (function () {
   var el = UI.el;
@@ -49,10 +50,13 @@ var RaportCaz = (function () {
 
   /* ------------------------------------------------------------ tipărirea */
   function tipareste(titlu, antet, etape) {
-    curata();
-    document.body.appendChild(el('div.raport', { id: 'raport-tiparit' }, [ el('h1', titlu) ].concat([ antet ].concat(etape).map(function (e) {
+    foaie([ el('h1', titlu) ].concat([ antet ].concat(etape).map(function (e) {
       return el('div', [ el('h2', e.den) ].concat(e.continut));
-    }))));
+    })));
+  }
+  function foaie(continut) {
+    curata();
+    document.body.appendChild(el('div.raport', { id: 'raport-tiparit' }, continut));
     document.body.classList.add('is-raport');
     window.addEventListener('afterprint', curata, { once: true });
     /* Dialogul se deschide după ce fontul e gata, altfel ar lipsi de pe hârtie. */
@@ -240,7 +244,148 @@ var RaportCaz = (function () {
     return etape.filter(function (e, i) { return ceruta ? e.key === ceruta : i <= curenta && e.key !== exclusa; });
   }
 
+  /* ------------------------------------------------------------ formularul PIA
+     Căsuțe cu eticheta deasupra, bife și locuri de semnat. Ce nu există în etapă rămâne gol, de completat cu pixul. */
+  var VULNERABILITATI = [
+    [ 'Venituri mici', 'Venituri Mici' ], [ 'Dizabilitate și/sau etate', 'Dizabilitate și etate' ], [ 'Copil cu dizabilități' ],
+    [ 'Copil în situație defavorizată' ], [ 'Violență în familie' ], [ 'Victima infracțiunilor' ], [ 'Refugiat' ]
+  ];
+  var TIPURI = [
+    [ 'Referire la servicii sociale' ], [ 'Prestații sociale', 'Prestatii sociale' ], [ 'Consiliere' ],
+    [ 'Coordonare între instituții și servicii', 'Coordonare intre institutii si servicii' ], [ 'Referire la alte servicii' ]
+  ];
+  /* lat = câte coloane din 12 ocupă; lung = loc pentru câteva rânduri */
+  function camp(lat, eticheta, valoare, lung) {
+    return el('div.pia__camp' + (lung ? '.pia__camp--lung' : ''), { style: 'grid-column: span ' + lat }, [
+      el('div.pia__k', eticheta), el('div.pia__v', text(valoare))
+    ]);
+  }
+  function bifa(eticheta, da) {
+    return el('span.pia__bifa' + (da ? '.is-da' : ''), [ el('i', da ? '×' : ''), el('span', eticheta) ]);
+  }
+  /* optiuni: [ [eticheta, valoarea din platformă], … ]; o valoare din afara listei apare la sfârșit, bifată */
+  function bife(optiuni, valoare) {
+    var lista = optiuni.map(function (o) { return [ o[0], !gol(valoare) && (o[1] || o[0]) === valoare ]; });
+    if (!gol(valoare) && !lista.some(function (o) { return o[1]; })) lista.push([ valoare, true ]);
+    return lista.map(function (o) { return bifa(o[0], o[1]); });
+  }
+  function rand(eticheta, continut) {
+    return el('div.pia__rand', [ eticheta ? el('b', eticheta) : null ].concat(continut));
+  }
+  function grila(campuri) { return el('div.pia__grila', campuri); }
+  function caseta(titlu, continut) { return el('section.pia__caseta', [ el('h2', titlu) ].concat(continut)); }
+  function goale(lista, n) { return lista.concat(Array.from({ length: Math.max(0, n - lista.length) }, function () { return {}; })); }
+
+  function piaBeneficiar(c, g) {
+    var b = DB.beneficiar(c.idnp) || {}, pc = c.persoanaContact || {};
+    var membri = ((g || {}).membri || []).map(function (m) { return nume(Household.persoana(m) || {}); });
+    return caseta('Detalii despre beneficiar', [
+      el('h3', 'Cartela beneficiarului'),
+      grila([
+        camp(6, 'Beneficiarul: nume, prenume', c.beneficiar), camp(3, 'Data nașterii', data(b.dataNasterii)), camp(3, 'Sex', sex(b.sex)),
+        camp(6, 'IDNP sau alt identificator', act(b)), camp(3, 'Cetățenie', b.cetatenie), camp(3, 'Starea civilă', b.stareCivila)
+      ]),
+      rand('', [ bifa('Nu are IDNP', b.faraIdnp), bifa('Persoană readmisă', b.persoanaReadmisa) ]),
+      grila([
+        camp(6, 'Adresa: Raion/Municipiu', b.raion), camp(6, 'Localitatea', b.localitate),
+        camp(6, 'Strada', b.strada), camp(2, 'nr.', b.nrCasa), camp(2, 'Bloc', b.bloc), camp(2, 'Ap.', b.apartament),
+        camp(4, 'Telefon de contact al beneficiarului', b.telefon), camp(4, 'Telefonul persoanei de contact', b.telefonContact), camp(4, 'Email', b.email),
+        camp(8, 'Statutul ocupațional', DB.ocupatiiText(b.statutOcupational)), camp(4, 'Studii', b.nivelStudii)
+      ]),
+      rand('Gradul de dizabilitate:', bife([ [ 'Sever' ], [ 'Accentuat' ], [ 'Mediu' ], [ 'Nu are' ] ], b.gradDizabilitate)),
+      grila([
+        camp(3, 'Numărul certificatului', b.nrCertificatDiz), camp(3, 'Cauza dizabilității', b.cauzaDizabilitatii),
+        camp(3, 'Data stabilirii gradului', data(b.dizDataDeLa)), camp(3, 'Data expirării gradului', data(b.dizDataPanaLa)),
+        camp(3, 'Gospodăria: cod', (g || {}).id), camp(7, 'Adresa gospodăriei', (g || {}).adresa), camp(2, 'Număr de membri', membri.length || ''),
+        camp(12, 'Membri', membri.join(', '))
+      ]),
+      el('div.pia__doua', [
+        el('div', [ el('h3', 'Reprezentant legal (dacă este aplicabil)'),
+          grila([ camp(7, 'Nume, prenume'), camp(5, 'IDNP/BP/EC') ]), rand('', bifa('Persoană readmisă')) ]),
+        el('div', [ el('h3', 'Contact de urgență (dacă este aplicabil)'),
+          grila([ camp(7, 'Nume, prenume', nume(pc)), camp(5, 'Telefon', pc.telefon) ]), rand('', bifa('Persoană readmisă')) ])
+      ])
+    ]);
+  }
+
+  function piaMasura(m, nr) {
+    var infirmat = m.confirmed === false;
+    return el('div.pia__masura', [
+      el('div.pia__cap', [
+        el('b', 'Măsura ' + nr + ':'), el('span.pia__nume', text(numeMasura(m))), infirmat ? el('b', 'Infirmat') : null,
+        el('b', 'Obiectivul:'), bifa('O1'), bifa('O2'), bifa('O3')
+      ]),
+      rand('Tip măsură:', bife(TIPURI, m.type)),
+      rand('Tip Management de caz:', bife([ [ 'Personal' ], [ 'Familial' ] ], infirmat ? '' : m.tipManagement)),
+      grila([
+        camp(6, 'Prestator', m.type === 'Referire la servicii sociale' ? m.locationName : ''),
+        camp(6, 'Responsabil de activitatea PIA', infirmat || !m.type ? '' : m.responsabilManager === false ? m.responsabil : 'Manager de caz'),
+        camp(4, 'Perioada de la', infirmat ? '' : data(m.deLa)), camp(4, 'Perioada până la', infirmat || m.nedeterminata ? '' : data(m.panaLa)),
+        el('div.pia__langa', { style: 'grid-column: span 4' }, bifa('Pe durata vieții', !infirmat && m.nedeterminata)),
+        camp(12, 'Comentarii', infirmat ? '' : m.comentarii, true)
+      ])
+    ]);
+  }
+
+  function piaFormular(c, ctx) {
+    var pia = c.pia || {};
+    return [
+      /* subsolul fiecărei pagini; Caz ID e al cazului tipărit */
+      el('style', '@page { margin-bottom: 18mm; @bottom-left { content: ' + JSON.stringify('Plan individualizat de asistență (PIA)   Caz ID ' + c.id) +
+        '; font: 7.5pt Onest, sans-serif; color: #555; } @bottom-right { content: "Pagina " counter(page) " din " counter(pages); font: 7.5pt Onest, sans-serif; color: #555; } }'),
+      el('div.pia__antet', [ el('div', [ 'Caz ID ', el('b', c.id), el('span.pia__etapa', 'Elaborare PIA') ]), el('h1', 'Plan individualizat de asistență (PIA)') ]),
+      piaBeneficiar(c, ctx.gospodarie),
+      caseta('Detalii planului individualizat de asistență', grila([
+        camp(6, 'Data completării', data(pia.data)), camp(6, 'Data următoarei monitorizări'),
+        c.interventieCriza ? camp(12, 'Intervenție de criză', pia.masuriIntreprinse, true) : null
+      ]))
+    ].concat(goale(pia.risks || [], 1).map(function (r, i) {
+      var masuri = r.interventionMeasures || [];
+      return caseta('Vulnerabilitatea ' + (i + 1), [
+        rand('', bife(VULNERABILITATI, r.den)),
+        el('h3', 'Obiective'),
+        el('div.pia__obiective', [ 'O1', 'O2', 'O3' ].map(function (o) { return el('div', [ el('b', o), el('div.pia__v') ]); }))
+      ].concat((masuri.length ? masuri : goale([], 3)).map(function (m, k) { return piaMasura(m, (i + 1) + '.' + (k + 1)); })));
+    }), [
+      caseta('Monitorizarea și revizuirea', [
+        grila([ camp(6, 'Frecvența monitorizării (pct. 140, 147, 153 și 158)'), camp(3, 'Data următoarei monitorizări'), camp(3, 'Data revizuirii planificate (pct. 160.1)') ]),
+        rand('Modalitatea:', [ 'Vizită la domiciliu', 'Întâlnire la sediu', 'Telefonic sau online', 'Informații de la prestatorii de servicii' ].map(function (x) { return bifa(x); })),
+        grila([ camp(12, 'Rezultatul final urmărit, care permite evaluarea finală și, după caz, închiderea cazului', '', true) ])
+      ]),
+      caseta('Echipa multidisciplinară (după caz)', el('table.raport__tabel', [
+        el('thead', el('tr', [ 'Nr.', 'Nume, prenume', 'Funcția', 'Instituția', 'Date de contact (după caz)', 'Semnătura' ].map(function (x) { return el('th', x); }))),
+        el('tbody', [ '1.', '2.', '3.' ].map(function (nr) {
+          return el('tr.raport__rand--loc', [ nr, '', '', '', '', '' ].map(function (x) { return el('td', x); }));
+        }))
+      ])),
+      caseta('Concluzia managerului de caz', [
+        el('h3', 'Implementarea PIA'),
+        el('div.pia__lista', [ 'Prin măsuri realizate la nivel comunitar (Nivelul I)', 'Cu referire în servicii sociale (Nivelul II) (pct. 8.2 și 134)', 'Cu coordonare interinstituțională prin EMD' ].map(function (x) { return bifa(x); })),
+        grila([ camp(12, 'Argumentarea (prioritățile, durata estimată, riscurile pentru implementare și modul în care s-a ținut cont de opinia beneficiarului)', '', true) ])
+      ]),
+      caseta('Opinia beneficiarului și semnături', [
+        grila([ camp(12, 'Opinia beneficiarului/reprezentantului legal (pentru copil – și opinia copilului, în funcție de vârstă și maturitate – Legea nr. 370/2023)', '', true) ]),
+        el('div.pia__doua', [
+          el('div', [ el('h3', 'Beneficiarul/reprezentantul legal') ].concat(el('div.pia__lista', [
+            'A luat cunoștință de PIA și este de acord cu el', 'A luat cunoștință de PIA, cu observații (consemnate mai sus – pct. 124)',
+            'Refuză anumite măsuri (consemnate mai sus) (refuzul nu limitează accesul la celelalte măsuri – pct. 119.2 și 126)',
+            'Refuză sau nu poate semna (pct. 14.8 și 125)', 'Confirm că am participat la elaborarea PIA și cunosc conținutul lui'
+          ].map(function (x) { return bifa(x); })))),
+          el('div', [ el('h3', 'Copia PIA') ].concat(el('div.pia__lista', [
+            'A fost înmânată beneficiarului', 'Nu se înmânează din motive de siguranță; informațiile se păstrează în dosar și în eSocial (pct. 123)',
+            'A fost transmisă printr-o modalitate electronică sigură, convenită cu beneficiarul', 'Beneficiarul a refuzat primirea copiei'
+          ].map(function (x) { return bifa(x); }))))
+        ]),
+        el('div.pia__semnaturi', grila([
+          camp(6, 'Beneficiarul/reprezentantul legal/persoana împuternicită'), camp(6, 'Semnătura'),
+          camp(6, 'Managerul de caz', (DB.user(c.manager) || {}).nume), camp(3, 'Semnătura'), camp(3, 'Data')
+        ]))
+      ])
+    ]);
+  }
+
   function caz(c, ctx) {
+    if (ctx.etapa === 'PiaPreparation') return foaie(piaFormular(c, ctx));
     var b = DB.beneficiar(c.idnp) || { idnp: c.idnp };
     var curenta = DB.etapeCaz.map(function (e) { return e.key; }).indexOf(DB.etapaKey(c));
     tipareste('Raport de caz', { den: 'Antetul Cazului', continut: perechi([

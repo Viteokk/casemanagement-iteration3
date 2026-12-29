@@ -79,6 +79,28 @@ const common = (n, r, p, title, h2) => {
   if (p) check(n + ': A4, no footer, no page ends with a stage heading', /A4/.test(p.size) && p.pages.every(t => !/Pagina \d+/.test(t) && !HEADINGS.includes(t.trim().split('\n').pop().trim()) && !/^G-\d+ · /.test(t.trim().split('\n').pop().trim())), [p.size, p.pages.map(t => t.trim().split('\n').pop())]);
 };
 
+// the PIA stage print is the "Plan individualizat de asistență (PIA)" form: boxed fields, tick boxes, portrait
+const PIA_VULN = ['Venituri mici', 'Dizabilitate și/sau etate', 'Copil cu dizabilități', 'Copil în situație defavorizată', 'Violență în familie', 'Victima infracțiunilor', 'Refugiat'];
+const PIA_TYPES = ['Referire la servicii sociale', 'Prestații sociale', 'Consiliere', 'Coordonare între instituții și servicii', 'Referire la alte servicii'];
+const pia = () => evaluate(`await tab('Elaborare PIA'); const o=await report('Tipărire etapă'); const r=document.getElementById('raport-tiparit'); const T=x=>norm(x.textContent);
+  const F=x=>[...x.querySelectorAll('.pia__camp')].map(y=>[T(y.children[0]),T(y.children[1])]); const B=x=>[...x.querySelectorAll('.pia__bifa')].map(y=>[T(y.children[1]),y.classList.contains('is-da')&&T(y.children[0])==='×']);
+  o.head=T(r.querySelector('.pia__antet')); o.fields=F(r);
+  o.boxes=[...r.querySelectorAll('.pia__caseta')].map(s=>({t:T(s.querySelector('h2')),ticks:B(s),goals:s.querySelectorAll('.pia__obiective > div').length,rows:s.querySelectorAll('tbody tr').length,
+    m:[...s.querySelectorAll('.pia__masura')].map(x=>({cap:T(x.querySelector('.pia__cap')),f:F(x),b:B(x)}))})); return o;`);
+const field = (o, k) => (o.fields.find(f => f[0] === k) || [])[1];
+const mField = (m, k) => (m.f.find(f => f[0] === k) || [])[1];
+const ticked = b => b.filter(x => x[1]).map(x => x[0]).join('|');
+const piaCommon = (n, r, p, id, risks) => {
+  check(n + ': browser dialog opens once, no modal, no controls', r.prints === 1 && !r.modal && r.extra === 0 && r.dash === 0, [r.prints, r.modal, r.extra, r.dash]);
+  check(n + ': case id, stage and title in the header', r.head === `Caz ID ${id}Elaborare PIAPlan individualizat de asistență (PIA)`, r.head);
+  check(n + ': sections of the model, in its order', r.boxes.map(b => b.t).join('|') === ['Detalii despre beneficiar', 'Detalii planului individualizat de asistență', ...Array.from({ length: risks }, (_, i) => 'Vulnerabilitatea ' + (i + 1)), 'Monitorizarea și revizuirea', 'Echipa multidisciplinară (după caz)', 'Concluzia managerului de caz', 'Opinia beneficiarului și semnături'].join('|'), r.boxes.map(b => b.t));
+  const v = r.boxes.filter(b => /^Vuln/.test(b.t));
+  check(n + ': vulnerability options, three goals, measure options', v.every(b => PIA_VULN.every((x, i) => b.ticks[i][0] === x) && b.goals === 3 && b.m.every(m => ['O1', 'O2', 'O3', ...PIA_TYPES, 'Personal', 'Familial', 'Pe durata vieții'].every(x => m.b.some(y => y[0] === x)))), v);
+  const end = r.boxes.slice(-4);
+  check(n + ': what the stage does not capture is blank', ['Data următoarei monitorizări', 'Rezultatul final urmărit, care permite evaluarea finală și, după caz, închiderea cazului', 'Semnătura', 'Data'].every(k => field(r, k) === '') && end[1].rows === 3 && end.every(b => !ticked(b.ticks)), [r.fields, end]);
+  if (p) check(n + ': A4 portrait, case id and page number on every page', /^59[45][.\d]* x 84[12]/.test(p.size) && p.pages.every((t, i) => t.includes('Caz ID ' + id) && t.includes(`Pagina ${i + 1} din ${p.pages.length}`)), [p.size, p.pages.map(t => t.trim().split('\n').pop())]);
+};
+
 const L1 = ['Inițiere caz', 'Evaluare inițială', 'Evaluare complexă', 'Elaborare PIA', 'Monitorizare și revizuire PIA', 'Închiderea cazului'];
 const HEAD1 = 'Caz ID|Creat|Manager de Caz|Persoană|IDNP/BP/EC';
 const slug = s => s.normalize('NFD').replace(/[^\w ]/g, '').toLowerCase().replace(/ /g, '-');
@@ -112,6 +134,7 @@ try {
   };
   let r, p, stages = '';
   for (const s of L1) {
+    if (s === 'Elaborare PIA') { stages += '|' + EMPTY[s][1]; continue; }
     r = await evaluate(`await tab(${JSON.stringify(s)}); return await report('Tipărire etapă');`);
     p = await pdf('nivel1-gol-' + slug(s));
     const n = 'L1 stage empty, ' + s;
@@ -125,8 +148,18 @@ try {
     if (s === 'Evaluare complexă') check(n + ': risk with its state', r.h4.join() === 'Violență în familieConfirmat', r.h4);
     if (/^Monitorizare/.test(s)) check(n + ': no revision yet, line for the missing provider', r.p.includes('Nu s-a efectuat nicio monitorizare și revizuire') && line(r, 'Prestator'), [r.p, r.pairs]);
   }
-  r = await evaluate(`DB.caz('7HQ2M4XKPVDNL').interventieCriza=false; await tab('Elaborare PIA'); return await report('Tipărire etapă');`);
-  check('L1 stage empty: a field hidden by its condition is not printed', val(r, 'Intervenție de criză') === undefined, r.pairs);
+  r = await pia();
+  p = await pdf('nivel1-gol-elaborare-pia');
+  piaCommon('PIA form empty', r, p, '7HQ2M4XKPVDNL', 1);
+  check('PIA form empty: beneficiary from the register', field(r, 'Beneficiarul: nume, prenume') === 'Ceban Maria' && field(r, 'Strada') === 'Sarmizegetusa' && field(r, 'Gospodăria: cod') === 'G-000412' && ticked(r.boxes[0].ticks) === 'Accentuat', [r.fields, r.boxes[0].ticks]);
+  check('PIA form empty: a vulnerability outside the list is added ticked, provider printed, period blank', ticked(r.boxes[2].ticks).startsWith('Sărăcie extremă|') && r.boxes[2].m.length === 1 && mField(r.boxes[2].m[0], 'Prestator') === 'ASC Botanica' && mField(r.boxes[2].m[0], 'Perioada de la') === '', r.boxes[2]);
+  check('PIA form empty: crisis intervention has its field', field(r, 'Intervenție de criză') === '', r.fields);
+  r = await evaluate(`DB.caz('7HQ2M4XKPVDNL').pia.__r=DB.caz('7HQ2M4XKPVDNL').pia.risks; DB.caz('7HQ2M4XKPVDNL').pia.risks=[]; DB.caz('7HQ2M4XKPVDNL').interventieCriza=false; await tab('Elaborare PIA'); return 1;`);
+  r = await pia();
+  piaCommon('PIA form with no risk', r, null, '7HQ2M4XKPVDNL', 1);
+  check('PIA form with no risk: one blank vulnerability with three blank measures, no crisis field', ticked(r.boxes[2].ticks) === '' && r.boxes[2].m.length === 3 && r.boxes[2].m.every(m => m.f.every(f => f[1] === '')) && field(r, 'Intervenție de criză') === undefined, r.boxes[2]);
+  r = await evaluate(`const x=DB.caz('7HQ2M4XKPVDNL'); x.pia.risks=x.pia.__r; delete x.pia.__r; await tab('Elaborare PIA'); return await report('Tipărire');`);
+  check('L1 full: a field hidden by its condition is not printed', val(r, 'Intervenție de criză') === undefined, r.pairs);
   r = await evaluate(`DB.caz('7HQ2M4XKPVDNL').interventieCriza=true; return await report('Tipărire');`);
   p = await pdf('nivel1-gol-complet');
   common('L1 full empty', r, p, 'Raport de caz', ['Antetul Cazului', ...L1.slice(0, 5)]);
@@ -155,6 +188,21 @@ try {
     'Închiderea cazului': ['25.09.2026', 'Obiective PIA realizare', 'Caz soluționat.']
   };
   for (const s of L1) {
+    if (s === 'Elaborare PIA') {
+      const M = 'Tip măsură|Tip Management de caz|Perioada|Comentarii', M2 = 'Tip măsură|Prestator|Tip Management de caz|Perioada|Comentarii';
+      stages += '|' + ['Data completării|Intervenție de criză', M, M2, M, 'Tip măsură|Prestator'].join('|');
+      r = await pia();
+      p = await pdf('nivel1-completat-elaborare-pia');
+      piaCommon('PIA form filled', r, p, '7HQ2M4XKPVDNL', 2);
+      const [a, b] = r.boxes.slice(2, 4), [m1, m2] = a.m;
+      check('PIA form filled: plan date and crisis measures', field(r, 'Data completării') === '24.07.2026' && field(r, 'Intervenție de criză') === 'Cazare temporară.', r.fields);
+      check('PIA form filled: each vulnerability ticked', ticked(a.ticks).startsWith('Violență în familie|') && ticked(b.ticks).startsWith('Sărăcie extremă|'), [a.ticks, b.ticks]);
+      check('PIA form filled: measure values and ticks', ticked(m1.b) === 'Prestații sociale|Familial' && mField(m1, 'Prestator') === '' && mField(m1, 'Perioada de la') === '01.07.2026' && mField(m1, 'Perioada până la') === '31.12.2026' && mField(m1, 'Comentarii') === 'Vizită lunară.' && mField(m1, 'Responsabil de activitatea PIA') === 'Beneficiar', m1);
+      check('PIA form filled: provider and lifelong measure', ticked(m2.b) === 'Referire la servicii sociale|Familial|Pe durata vieții' && mField(m2, 'Prestator') === 'STAS Chișinău' && mField(m2, 'Perioada până la') === '', m2);
+      check('PIA form filled: a rejected measure is marked and short', /Infirmat/.test(b.m[1].cap) && ticked(b.m[1].b) === 'Referire la servicii sociale' && mField(b.m[1], 'Perioada de la') === '', b.m[1]);
+      check('PIA form filled: the case manager is named', !!field(r, 'Managerul de caz'), r.fields);
+      continue;
+    }
     r = await evaluate(`await tab(${JSON.stringify(s)}); return await report('Tipărire etapă');`);
     p = await pdf('nivel1-completat-' + slug(s));
     const n = 'L1 stage filled, ' + s;
@@ -182,7 +230,7 @@ try {
     c.formulare={[t.cheieRasp||t.id]:{raspunsuri:{[q.id]:[opt.text]}}}; await tab('Evaluare inițială'); const o=await report('Tipărire etapă'); o.q=q.text; o.v=opt.text; return o;`);
   await pdf('nivel1-sub-alegere-goala');
   check('Partly filled form: a ticked option with no sub-choice has a line after it', r.pairs.some(q => q[0] === r.q && q[1] === r.v + ': ' && q[2] === 1), [r.q, r.v, r.pairs.filter(q => q[0] === r.q)]);
-  r = await evaluate(`const m=DB.caz('7HQ2M4XKPVDNL').pia.risks[0].interventionMeasures[0]; m.panaLa=''; await tab('Elaborare PIA'); return await report('Tipărire etapă');`);
+  r = await evaluate(`const m=DB.caz('7HQ2M4XKPVDNL').pia.risks[0].interventionMeasures[0]; m.panaLa=''; await tab('Elaborare PIA'); return await report('Tipărire');`);
   check('Period without an end: a line after the start date', r.pairs.some(q => q[0] === 'Perioada' && q[1] === '01.07.2026 - ' && q[2] === 1), r.pairs);
   await send('Emulation.setEmulatedMedia', { media: 'print' });
   r = await evaluate(`await tab('Evaluare inițială'); await report('Tipărire etapă'); const css=(s,k)=>[...new Set([...document.querySelectorAll('#raport-tiparit '+s)].map(x=>getComputedStyle(x)[k]))].join();
