@@ -115,6 +115,43 @@ var DBPlatforma = (function () {
       organizatie: 'ASC Bălți nr.1', areOrganizatie: true, statut: 'Inactiv',
       roluri: [ { modul: 'CM', rol: 'Manager de Caz' } ],
       ultimaAutentificare: ''
+    },
+    /* managerii de caz din Case Management; `utilizator` = contul lor din DB.utilizatori */
+    {
+      id: 'p8', utilizator: 'u1', idnp: '2000000000018', nume: 'Ana Cebotari',
+      email: 'ana.cebotari@exemplu.md', telefon: '+373 69 200 101',
+      titlu: 'Asistent social', adresa: 'mun. Chișinău, str. Independenței 10',
+      dataNasterii: '1986-03-21', sex: 'F',
+      organizatie: 'ASC Botanica', areOrganizatie: true, statut: 'Activ',
+      roluri: [ { modul: 'CM', rol: 'Manager de Caz' } ],
+      ultimaAutentificare: '2026-08-26 08:30'
+    },
+    {
+      id: 'p9', utilizator: 'u2', idnp: '2000000000029', nume: 'Igor Rusu',
+      email: 'igor.rusu@exemplu.md', telefon: '+373 69 200 102',
+      titlu: 'Specialist protecția drepturilor copilului', adresa: 'mun. Chișinău, bd. Dacia 25',
+      dataNasterii: '1983-06-14', sex: 'M',
+      organizatie: 'ASC Botanica', areOrganizatie: true, statut: 'Activ',
+      roluri: [ { modul: 'CM', rol: 'Manager de Caz' } ],
+      ultimaAutentificare: '2026-08-26 08:30'
+    },
+    {
+      id: 'p10', utilizator: 'u3', idnp: '2000000000030', nume: 'Elena Bivol',
+      email: 'elena.bivol@exemplu.md', telefon: '+373 69 200 103',
+      titlu: 'Specialist protecția drepturilor copilului', adresa: 'mun. Chișinău, str. Kiev 7',
+      dataNasterii: '1991-12-02', sex: 'F',
+      organizatie: 'ASC Râșcani', areOrganizatie: true, statut: 'Activ',
+      roluri: [ { modul: 'CM', rol: 'Manager de Caz' } ],
+      ultimaAutentificare: '2026-08-26 08:30'
+    },
+    {
+      id: 'p11', utilizator: 'u4', idnp: '2000000000041', nume: 'Vadim Ciobanu',
+      email: 'vadim.ciobanu@exemplu.md', telefon: '+373 69 200 104',
+      titlu: 'Asistent social', adresa: 'mun. Bălți, str. Independenței 33',
+      dataNasterii: '1979-10-08', sex: 'M',
+      organizatie: 'ASC Bălți nr.1', areOrganizatie: true, statut: 'Activ',
+      roluri: [ { modul: 'CM', rol: 'Manager de Caz' } ],
+      ultimaAutentificare: '2026-08-26 08:30'
     }
   ];
 
@@ -213,6 +250,13 @@ var DBPlatforma = (function () {
     return activitate.filter(function (a) { return u && a.obiect === 'Utilizator ' + u.nume; })
       .sort(function (x, y) { return x.data < y.data ? 1 : -1; });
   }
+  /* funcția din cartela unui manager de caz, după contul lui din DB.utilizatori ('' pentru celelalte roluri) */
+  function functiaManagerului(utilizator) {
+    var u = utilizatori.filter(function (x) {
+      return x.utilizator === utilizator && x.roluri.some(function (r) { return r.modul === 'CM' && r.rol === 'Manager de Caz'; });
+    })[0];
+    return (u && u.titlu) || '';
+  }
   function modul(cod) {
     for (var i = 0; i < module.length; i++) if (module[i].cod === cod) return module[i];
     return { cod: cod, den: cod, roluri: [] };
@@ -221,6 +265,7 @@ var DBPlatforma = (function () {
   return {
     module: module, permisiuniRol: permisiuniRol, organizatii: organizatii,
     utilizatori: utilizatori, activitate: activitate,
-    user: user, activitateaLui: activitateaLui, modificariAsupra: modificariAsupra, modul: modul
+    user: user, activitateaLui: activitateaLui, modificariAsupra: modificariAsupra, modul: modul,
+    functiaManagerului: functiaManagerului
   };
 })();
