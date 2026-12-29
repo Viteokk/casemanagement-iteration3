@@ -1,0 +1,3659 @@
+[
+ {
+  "id": "ec-cd",
+  "document": "Formular nr. 7",
+  "name": "Evaluare complexă pentru vulnerabilitatea copil cu dizabilitate",
+  "risc": [
+   "Copil cu dizabilități"
+  ],
+  "vuln": "Copil cu dizabilitate",
+  "opinion": "Opinia beneficiarului/ reprezentantului/ responsabilului legal",
+  "sections": [
+   {
+    "title": "Autoîngrijire (în raport cu vârsta copilului)",
+    "questions": [
+     {
+      "type": "Alegere multipla",
+      "text": "Cum se alimentează copilul?",
+      "options": [
+       "Independent, corespunzător vârstei",
+       "Cu sprijin parțial al adultului (pregătirea hranei, supraveghere)",
+       "Necesită asistare completă",
+       "Necesită alimentație adaptată (piure, lichide dense etc.)"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Cum își asigură copilul igiena personală?",
+      "options": [
+       "Independent, corespunzător vârstei",
+       "Necesită ghidare verbală, supraveghere sau încurajare",
+       "Necesită ajutor parțial",
+       "Necesită asistare completă"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Cum utilizează copilul toaleta?",
+      "options": [
+       "Independent, corespunzător vârstei",
+       "Cu sprijin sau mijloace tehnice de asistare",
+       "Necesită asistare completă",
+       "Utilizează produse pentru incontinență (absorbante, scutece, cateter, altele)"
+      ]
+     },
+     {
+      "type": "Text deschis",
+      "text": "Altele",
+      "when": [
+       "Cum utilizează copilul toaleta?",
+       "Utilizează produse pentru incontinență (absorbante, scutece, cateter, altele)"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Cum se deplasează copilul?",
+      "options": [
+       "Se deplasează independent, corespunzător vârstei",
+       "Utilizează dispozitive asistive sau tehnologii de suport",
+       "Necesită sprijinul unei persoane pentru deplasare",
+       "Utilizează scaun rulant sau alte mijloace de mobilitate",
+       "Este imobilizat și necesită îngrijire și supraveghere permanentă"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Cum realizează copilul activitățile zilnice?",
+      "options": [
+       "Le realizează corespunzător vârstei",
+       "Realizează unele activități cu sprijinul adultului",
+       "Necesită suport permanent",
+       "Necesită supraveghere pentru siguranță"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Dezvoltare, sănătate și comportament (se consemnează manifestările observabile, fără diagnostic)",
+    "questions": [
+     {
+      "type": "Alegere multipla",
+      "text": "Ce dificultăți de dezvoltare și funcționare are copilul?",
+      "options": [
+       "Fizice/locomotorii",
+       "Senzoriale (auz, văz, vorbire)",
+       "Cognitive, intelectuale sau de dezvoltare",
+       "De comunicare și exprimare",
+       "De relaționare și adaptare socială"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Există manifestări care pot amplifica vulnerabilitatea?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Se bifează",
+      "options": [
+       "Comportament de autovătămare (se lovește, se mușcă, se zgârie etc.)",
+       "Comportament agresiv fizic sau verbal față de alte persoane",
+       "Episoade greu de gestionat (crize de furie, reacții emoționale intense, distrugerea obiectelor)",
+       "Comportament social neadaptat (nerespectarea limitelor, dezbrăcare în public)"
+      ],
+      "when": [
+       "Există manifestări care pot amplifica vulnerabilitatea?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Există riscuri legate de alcool și substanțe?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Se bifează",
+      "options": [
+       "Semne de consum de alcool",
+       "Semne de consum de substanțe interzise sau psihoactive",
+       "Acces la alcool sau substanțe în mediul de viață",
+       "Expunere la consumul problematic al membrilor familiei/îngrijitorilor"
+      ],
+      "when": [
+       "Există riscuri legate de alcool și substanțe?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Ce dificultăți emoționale prezintă copilul?",
+      "options": [
+       "Anxietate, frică, stres sau alte dificultăți emoționale",
+       "Dificultăți de adaptare la schimbări sau situații noi"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Educația",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Copilul frecventează creșa/grădinița? (pentru copilul de vârstă antepreșcolară sau preșcolară)",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul este înscris la școală? (pentru copilul de vârstă școlară)",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Se bifează nivelul",
+      "options": [
+       "Primar",
+       "Gimnazial",
+       "Liceal",
+       "Altă formă"
+      ],
+      "when": [
+       "Copilul este înscris la școală? (pentru copilul de vârstă școlară)",
+       "Da"
+      ]
+     },
+     {
+      "type": "Text deschis",
+      "text": "Altă formă",
+      "when": [
+       "Se bifează nivelul",
+       "Altă formă"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul poate frecventa instituția de învățământ?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Se bifează cauza",
+      "options": [
+       "Dizabilitate locomotorie",
+       "Dizabilitate senzorială (auz, văz)",
+       "Dizabilitate intelectuală sau psihosocială",
+       "Alte bariere"
+      ],
+      "when": [
+       "Copilul poate frecventa instituția de învățământ?",
+       "Nu"
+      ]
+     },
+     {
+      "type": "Text deschis",
+      "text": "Alte bariere",
+      "when": [
+       "Se bifează cauza",
+       "Alte bariere"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul beneficiază de educație incluzivă?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul beneficiază de Plan educațional individualizat (PEI)?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul beneficiază de suport educațional?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Se bifează",
+      "options": [
+       "Cadru didactic de sprijin",
+       "Psiholog",
+       "Logoped",
+       "Alte servicii"
+      ],
+      "when": [
+       "Copilul beneficiază de suport educațional?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Text deschis",
+      "text": "Alte servicii",
+      "when": [
+       "Se bifează",
+       "Alte servicii"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul are dificultăți de învățare (citit, scris, calcul, atenție, memorare)?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul necesită adaptarea procesului educațional?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul are dificultăți de participare la activitățile educaționale?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul este în risc de excluziune sau abandon școlar?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Ce dificultăți de acces există în instituția de învățământ?",
+      "options": [
+       "Acces fizic dificil (lipsa rampelor, săli sau grup sanitar neadaptate)",
+       "Deplasare dificilă din cauza lipsei transportului adaptat sau a distanței",
+       "Necesită transport și însoțire",
+       "Bariere de comunicare sau de acces la informație",
+       "Necesită materiale educaționale adaptate"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Familia și rețeaua de suport",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Părinții/reprezentantul legal asigură îngrijirea și sprijinul necesar?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Familia necesită sprijin și instruire privind îngrijirea copilului?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Familia are o rețea de suport familial sau comunitar adecvată?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Îngrijitorul principal este absent, bolnav sau în imposibilitatea de a-și exercita rolul?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Există o persoană care poate prelua temporar îngrijirea copilului?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Familia are nevoie de serviciul „Respiro”?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Părintele/îngrijitorul prezintă semne de epuizare din cauza îngrijirii copilului?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Părintele/îngrijitorul întâmpină dificultăți în a îmbina îngrijirea copilului cu activitatea profesională?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul este expus riscului de neglijare, abuz, exploatare sau discriminare?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ],
+      "tooltip": "Dacă DA, se sesizează imediat autoritatea tutelară locală – Legea nr. 140/2013, HG nr. 270/2014"
+     }
+    ]
+   },
+   {
+    "title": "Locuința",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Care este tipul locuinței?",
+      "options": [
+       "Proprie",
+       "Închiriată",
+       "Socială",
+       "La rude sau terți",
+       "Fără locuință"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Care este starea locuinței?",
+      "options": [
+       "Bună",
+       "Satisfăcătoare",
+       "Precară",
+       "Avariată",
+       "Improprie pentru locuit"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Locuința are acces la serviciile comunale?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Se bifează",
+      "options": [
+       "Apă potabilă",
+       "Energie electrică",
+       "Încălzire",
+       "Canalizare"
+      ],
+      "when": [
+       "Locuința are acces la serviciile comunale?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Locuința permite deplasarea copilului?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Care este nivelul de dotare a locuinței?",
+      "options": [
+       "Adecvată (mobilier și electrocasnice de bază)",
+       "Parțială",
+       "Insuficientă"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Locuința necesită adaptări pentru siguranță și autonomie?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul are acces limitat la spațiile din locuință de care are nevoie (baie, bucătărie, cameră)?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Comunicarea și accesul la servicii",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Există bariere de comunicare?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Se bifează",
+      "options": [
+       "Lipsa interpretului (limbaj mimico-gestual sau altă formă)",
+       "Acces limitat la informații în format accesibil (Braille, ușor de citit, audio etc.)"
+      ],
+      "when": [
+       "Există bariere de comunicare?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul are acces limitat la servicii medicale, sociale, educaționale sau de recuperare din cauza unor bariere fizice, financiare sau informaționale?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul necesită măsuri de protecție împotriva discriminării și de garantare a drepturilor?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Necesități identificate",
+    "questions": [
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Dispozitive asistive și tehnologii de suport",
+       "Accesul și participarea la educație (înscriere, frecventare, transport, accesibilitate fizică)",
+       "Recuperare, reabilitare și terapii (kinetoterapie, logopedie, terapie ocupațională etc.)",
+       "Incluziunea și suportul educațional individualizat (PEI, adaptări curriculare)",
+       "Pregătirea pentru protezare/adaptarea la proteză",
+       "Suport educațional (cadru didactic de sprijin, psiholog, logoped)",
+       "Adaptarea locuinței și a mediului de viață",
+       "Activități sociale, recreative și comunitare",
+       "Îmbunătățirea condițiilor de trai și acces la serviciile comunale",
+       "Prevenirea izolării și menținerea relațiilor familiale",
+       "Sprijin pentru activitățile zilnice și autonomie personală",
+       "Acces la prestații și servicii sociale",
+       "Îngrijire și supraveghere permanentă sau periodică",
+       "Sprijin material/financiar pentru familie",
+       "Servicii medicale, investigații și consultații",
+       "Sprijinul și instruirea familiei/îngrijitorului",
+       "Sănătate mintală și suport psihologic pentru copil și familie",
+       "Protecția împotriva neglijării, abuzului, exploatării și discriminării",
+       "Dezvoltarea comunicării, relaționării și adaptării sociale"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Măsuri de asistență recomandate",
+    "questions": [
+     {
+      "type": "Alegere multipla",
+      "text": "Se propune",
+      "options": [
+       "Consilierea informațională a copilului (după vârstă) și a familiei",
+       "Referirea către autoritatea administrației publice locale",
+       "Consiliere pentru autonomie, abilități de viață și integrare socială",
+       "Asistență juridică garantată de stat, după caz (indiferent de venit pentru dizabilitate severă sau accentuată și pentru copilul victimă a unei infracțiuni – art. 19 alin. (1¹) și art. 20 lit. j) din Legea nr. 198/2007)",
+       "Consiliere psihologică și suport psihosocial pentru copil și familie",
+       "Servicii de interpretare în limbajul mimico-gestual",
+       "Planificarea tranziției către serviciile pentru adulți, la apropierea vârstei de 18 ani (pct. 165.3)",
+       "Serviciul „Protezare și ortopedie”",
+       "Servicii medicale, de recuperare și reabilitare",
+       "Serviciul „Echipa mobilă”",
+       "Servicii de sănătate mintală, după caz",
+       "Serviciul „Asistență personală” (numai pentru dizabilitate severă – pct. 117.2)",
+       "Facilitarea accesului la educație",
+       "Serviciul „Respiro”",
+       "Facilitarea elaborării și implementării PEI",
+       "Centru de zi pentru copii cu dizabilități",
+       "Referirea către servicii de suport educațional",
+       "Serviciul „Casă comunitară”",
+       "Facilitarea accesului la prestații sociale",
+       "Serviciul „Spălătorie socială”",
+       "Sprijin pentru părinți/reprezentantul legal",
+       "Serviciul de sprijin alimentar",
+       "Alte măsuri"
+      ]
+     },
+     {
+      "type": "Text deschis",
+      "text": "Alte măsuri",
+      "when": [
+       "Se propune",
+       "Alte măsuri"
+      ]
+     }
+    ]
+   }
+  ],
+  "conclusions": [],
+  "alte": [
+   "Venituri mici",
+   "Dizabilitate și/sau etate",
+   "Copil în situație defavorizată",
+   "Refugiat",
+   "Copil în situație de risc",
+   "Violență în familie",
+   "Victima infracțiunilor"
+  ]
+ },
+ {
+  "id": "ec-csd",
+  "document": "Formular nr. 8",
+  "name": "Evaluare complexă pentru vulnerabilitatea copil în situație de dificultate",
+  "risc": [
+   "Copil în situație defavorizată",
+   "Copil în situație de risc"
+  ],
+  "vuln": "Copil în situație de dificultate",
+  "opinion": "Opinia reprezentantului/responsabilului legal / persoanei în grija căruia se află copilul",
+  "sections": [
+   {
+    "title": "Detalii evaluare complexă",
+    "questions": [
+     {
+      "type": "Numeric",
+      "text": "Numărul copiilor (0–17 ani) din familie"
+     }
+    ]
+   },
+   {
+    "title": "1. Siguranța – protecția copilului de pericole, abuz și neglijare",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Copilul este victimă sau martor al violenței în familie ori există sesizări privind violența în familie?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ],
+      "tooltip": "Dacă DA, se sesizează imediat autoritatea tutelară locală, chiar dacă părintele-victimă refuză colaborarea; copilul martor este considerat victimă – art. 2 din Legea nr. 45/2007"
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Sursele de pericol sunt lăsate necontrolate (sobă, plită, rețea electrică, fântână, veceu, medicamente, chimicale, animale, instrumente etc.)?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul este discriminat de copii sau adulți la școală, grădiniță sau în comunitate?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul este lăsat fără îngrijirea și supravegherea corespunzătoare a unui părinte/îngrijitor?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ],
+      "tooltip": "Dacă DA, se sesizează imediat autoritatea tutelară locală"
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Prevenirea expunerii copilului la violență în familie și a traumelor indirecte",
+       "Informarea părinților privind securizarea surselor de pericol",
+       "Protecție împotriva violenței și discriminării, suport psihologic și monitorizare în mediul educațional/comunitar",
+       "Sprijin emoțional pentru părintele/îngrijitorul unic",
+       "Acoperirea nevoilor de bază ale copilului"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "2. Sănătatea – dezvoltarea fizică și psihică armonioasă",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Locuința este adecvată pentru creșterea copilului (energie electrică, încălzire, condiții pentru masă, somn și igienă)?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul are o alimentație deficitară (mai puțin de 2 mese pe zi)?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ],
+      "tooltip": "Dacă există semne de malnutriție, se sesizează autoritatea tutelară locală – pct. 86.2.1"
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul este înregistrat la medicul de familie?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul necesită tratament permanent, pe care familia îl asigură cu întreruperi sau pe care copilul îl respectă neregulat?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Părinții/îngrijitorii neglijează igiena copilului, curățenia locuinței și a hainelor?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ],
+      "tooltip": "Dacă este amenințată sănătatea copilului, se sesizează autoritatea tutelară locală – pct. 86.2.1"
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Părinții/îngrijitorii neglijează supravegherea medicală regulată a copilului?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ],
+      "tooltip": "Dacă lipsesc îngrijirile necesare, se sesizează autoritatea tutelară locală – pct. 86.2.1"
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Îmbunătățirea condițiilor de locuit",
+       "Înregistrarea la medicul de familie",
+       "Respectarea permanentă a tratamentului",
+       "Dezvoltarea abilităților părinților de îngrijire, supraveghere și igienă",
+       "Formarea deprinderilor de igienă la copil"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "3. Realizări – învățarea și dezvoltarea, potrivit vârstei și potențialului copilului",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Copilul este înmatriculat într-o instituție de învățământ?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ],
+      "tooltip": "Dacă NU și copilul are vârsta școlarizării obligatorii, se informează autoritățile din domeniul educației și se sesizează autoritatea tutelară locală – pct. 86.2.1"
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul are dificultăți de învățare (citit, scris, calcul, atenție, memorare)?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul lipsește frecvent de la școală din cauza lipsei hainelor sau rechizitelor ori este în risc de abandon școlar?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Locuința are condiții pentru teme, învățare și joacă?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul are prea puțin timp pentru învățare, joc și odihnă din cauza treburilor casnice?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul petrece prea mult timp la telefon, calculator sau televizor și are prea puțin timp pentru teme, lectură și somn?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Părinții/îngrijitorii sprijină copilul la teme și în dezvoltarea abilităților?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Înscrierea într-o instituție de învățământ potrivită vârstei",
+       "Suport pentru depășirea dificultăților de învățare",
+       "Suport educațional pentru recuperarea perioadei de neșcolarizare",
+       "Îmbrăcăminte, încălțăminte și rechizite",
+       "Spațiu adecvat pentru învățare și joacă",
+       "Sprijin pentru părinți, ca să ajute copilul la învățătură",
+       "Stabilirea unui program zilnic al copilului"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "4. Îngrijire cu afecțiune – dragoste, susținere și încurajare din partea adulților",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Copilul are dificultăți de atașament față de părinți/îngrijitori?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul primește afecțiune suficientă din partea părinților/îngrijitorilor?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul are dificultăți de comunicare și încredere în relația cu părinții/îngrijitorii?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "O relație stabilă și apropiată cu un adult de încredere",
+       "Sprijin pentru părinți, ca să ofere copilului afecțiune și siguranță"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "5. Activism – participarea la activități de dezvoltare și de timp liber",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Copilul are acces limitat la activități de timp liber (sport, dans, muzică etc.)?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Părinții/îngrijitorii acordă atenție suficientă activităților de timp liber ale copilului?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Sprijin pentru părinți, ca să încurajeze copilul să participe la activități",
+       "Identificarea intereselor copilului și implicarea în activități"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "6. Respect – tratarea copilului cu demnitate și luarea în considerare a opiniei lui",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Opinia copilului este ignorată de părinți/îngrijitori?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul are dificultăți în a-și exprima opinia sau este descurajat să o facă?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Părinții/îngrijitorii încalcă intimitatea și spațiul personal al copilului?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Sprijin pentru părinți, ca să asculte și să respecte opinia copilului"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "7. Responsabilitatea – asumarea sarcinilor potrivite vârstei, cu sprijinul adulților",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Copilul are dificultăți în a-și asuma sarcini potrivite vârstei acasă sau la școală?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul încalcă frecvent regulile familiei sau ale instituției de învățământ?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul are dificultăți în a-și controla emoțiile și comportamentul în situații dificile?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul are dificultăți în a înțelege consecințele acțiunilor sale?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul are dificultăți în a manifesta inițiativă și a-și finaliza sarcinile?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Implicare în activități zilnice cu roluri clare",
+       "Reguli clare și consecvente",
+       "Dezvoltarea autocontrolului și educație emoțională",
+       "Ghidare și încurajare pozitivă din partea adulților",
+       "Dezvoltarea perseverenței și a responsabilității"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "8. Incluziunea – acceptarea copilului în colectiv și în comunitate",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Copilul este respins sau izolat de colegi ori adulți?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul participă rar la activitățile școlare și comunitare?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul se simte neapreciat sau nerespectat în grup?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Participarea copilului este limitată din cauza lipsei de resurse (bani, transport, haine, rechizite)?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copilul este expus excluderii sau marginalizării?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Mediu sigur și nediscriminatoriu",
+       "Oportunități egale de participare",
+       "Susținere emoțională și apreciere",
+       "Eliminarea barierelor economice, fizice sau sociale",
+       "Prevenirea discriminării",
+       "Promovarea participării și a exprimării libere"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Măsuri recomandate",
+    "questions": [
+     {
+      "type": "Alegere multipla",
+      "text": "Se propune",
+      "options": [
+       "Sesizarea autorității tutelare locale (Legea nr. 140/2013, HG nr. 270/2014)",
+       "Informarea autorităților din educație privind școlarizarea copilului",
+       "Asistență juridică garantată de stat pentru copilul victimă a unei infracțiuni, indiferent de venit; la solicitarea copilului sau a autorității tutelare, fără acordul părinților (art. 19 alin. (1¹) și (1²) din Legea nr. 198/2007)",
+       "Centru de zi pentru copii",
+       "Măsuri de siguranță pentru copil",
+       "Serviciul social de sprijin pentru familiile cu copii",
+       "Consiliere psihologică pentru copil",
+       "Asistență medicală primară",
+       "Monitorizarea stării emoționale și a comportamentului copilului",
+       "Monitorizarea tratamentului de către medicul de familie",
+       "Instruirea părinților privind pericolele din gospodărie",
+       "Suport psihologic pentru respectarea tratamentului",
+       "Înlăturarea sau securizarea surselor de pericol (fântână, veceu etc.)",
+       "Educație parentală",
+       "Limitarea contactului copilului cu potențiali agresori",
+       "Suport educațional pentru copil",
+       "Sprijin pentru integrarea în colectiv",
+       "Consiliere psihologică pentru părinți/îngrijitori",
+       "Informarea instituției de învățământ privind prevenirea violenței și discriminării",
+       "Consiliere familială",
+       "Facilitarea accesului la prestații sociale și ajutor material",
+       "Alte măsuri"
+      ]
+     },
+     {
+      "type": "Text deschis",
+      "text": "Alte măsuri",
+      "when": [
+       "Se propune",
+       "Alte măsuri"
+      ]
+     }
+    ]
+   }
+  ],
+  "conclusions": [
+   {
+    "type": "Alegere multipla",
+    "text": "Circumstanțele constatate (pct. 86.2)",
+    "options": [
+     "Acces limitat sau inexistent la educație",
+     "Lipsa accesului la servicii de sănătate",
+     "Condiții de locuit insalubre",
+     "Nutriție deficitară",
+     "Venitul familiei mai mic decât salariul minim pe țară per adult",
+     "Familia beneficiază de servicii sau prestații sociale",
+     "Altă circumstanță care afectează bunăstarea copilului"
+    ],
+    "when": [
+     "*",
+     "Confirmat"
+    ]
+   },
+   {
+    "type": "Text deschis",
+    "text": "Altă circumstanță care afectează bunăstarea copilului",
+    "when": [
+     "Circumstanțele constatate (pct. 86.2)",
+     "Altă circumstanță care afectează bunăstarea copilului"
+    ]
+   }
+  ],
+  "alte": [
+   "Venituri mici",
+   "Dizabilitate și/sau etate",
+   "Copil cu dizabilități",
+   "Refugiat",
+   "Copil în situație de risc",
+   "Violență în familie",
+   "Victima infracțiunilor"
+  ]
+ },
+ {
+  "id": "ec-de",
+  "document": "Formular nr. 6",
+  "name": "Evaluare complexă pentru vulnerabilitatea dizabilitate și/sau etate",
+  "risc": [
+   "Dizabilitate și etate"
+  ],
+  "vuln": "Dizabilitate și/sau etate",
+  "opinion": "Opinia beneficiarului/ reprezentantului/ responsabilului legal",
+  "sections": [
+   {
+    "title": "Autoîngrijire",
+    "questions": [
+     {
+      "type": "Alegere multipla",
+      "text": "Cum se alimentează persoana?",
+      "options": [
+       "Independent (își pregătește și consumă singur hrana)",
+       "Parțial independent (mănâncă singur, dar are nevoie de ajutor la pregătirea hranei)",
+       "Numai cu ajutorul altei persoane",
+       "Necesită alimentație adaptată (piure, lichide etc.)"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Cum își asigură persoana igiena personală?",
+      "options": [
+       "Independent (se spală și se îmbracă singur)",
+       "Cu ajutor parțial sau cu mijloace tehnice de asistare",
+       "Numai cu ajutorul altei persoane",
+       "Necesită încurajare sau ghidare verbală"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Cum utilizează persoana toaleta?",
+      "options": [
+       "Independent",
+       "Cu mijloace tehnice de asistare (scaun de toaletă, cadru de sprijin)",
+       "Numai cu asistarea completă a altei persoane",
+       "Utilizează produse pentru incontinență (absorbante, scutece, cateter, altele)",
+       "Necesită asistare completă pentru igienă după utilizarea toaletei"
+      ]
+     },
+     {
+      "type": "Text deschis",
+      "text": "Altele",
+      "when": [
+       "Cum utilizează persoana toaleta?",
+       "Utilizează produse pentru incontinență (absorbante, scutece, cateter, altele)"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Cum se deplasează persoana?",
+      "options": [
+       "Se deplasează independent, în locuință și în afara ei",
+       "Se deplasează cu mijloace tehnice de asistare",
+       "Se deplasează în scaun rulant, numai asistat de altă persoană",
+       "Este imobilizat(ă) la pat"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Cum realizează persoana activitățile de rutină (gătit, curățenie, cumpărături, administrarea banilor și a medicamentelor)?",
+      "options": [
+       "Le realizează independent pe toate",
+       "Le realizează independent doar pe unele",
+       "Nu le poate realiza independent"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Limitări de funcționalitate și sănătate (se consemnează manifestările observabile, fără diagnostic)",
+    "questions": [
+     {
+      "type": "Alegere multipla",
+      "text": "Ce limitări se constată?",
+      "options": [
+       "Fizice (locomotorii)",
+       "Senzoriale (auz, văz)",
+       "Intelectuale sau psihosociale",
+       "Legate de sănătatea mintală"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Există manifestări care pot amplifica vulnerabilitatea?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Se bifează",
+      "options": [
+       "Tentative de suicid sau comportament de autovătămare",
+       "Comportament agresiv fizic sau verbal",
+       "Episoade de comportament necontrolat (crize de furie, plâns sau râs neadecvat, distrugerea obiectelor)",
+       "Comportament social inadecvat (dezbrăcare sau expunere în public)"
+      ],
+      "when": [
+       "Există manifestări care pot amplifica vulnerabilitatea?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Există semne de consum abuziv?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Se bifează",
+      "options": [
+       "Alcool",
+       "Substanțe interzise"
+      ],
+      "when": [
+       "Există semne de consum abuziv?",
+       "Da"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Starea emoțională",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Persoana prezintă stări de stres, anxietate sau îngrijorare excesivă?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana prezintă tristețe persistentă, lipsă de interes sau de energie care îi afectează funcționarea zilnică?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana are motivație și inițiativă în activitățile zilnice?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana își poate exprima emoțiile și trăirile?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana se poate adapta la schimbări și poate gestiona situațiile stresante?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Venituri și rețeaua de suport",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Persoana are venituri personale?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Se bifează sursa",
+      "options": [
+       "Salariu",
+       "Pensie de dizabilitate",
+       "Pensie pentru limită de vârstă",
+       "Alocație socială",
+       "Alocație de îngrijire, însoțire și supraveghere",
+       "Compensația pentru serviciile de transport (pct. 117.3)",
+       "Venit ocazional"
+      ],
+      "when": [
+       "Persoana are venituri personale?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana primește sprijin material sau financiar?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Se bifează sursa",
+      "options": [
+       "Familia apropiată",
+       "Nepoți",
+       "Familia extinsă",
+       "Prieteni",
+       "Vecini",
+       "Altă situație"
+      ],
+      "when": [
+       "Persoana primește sprijin material sau financiar?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Text deschis",
+      "text": "Altă situație",
+      "when": [
+       "Se bifează sursa",
+       "Altă situație"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Locuința",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Persoana are acces la locuință?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Se bifează tipul",
+      "options": [
+       "Proprie",
+       "Închiriată",
+       "Socială",
+       "La rude sau terți"
+      ],
+      "when": [
+       "Persoana are acces la locuință?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Starea locuinței este satisfăcătoare?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Locuința este conectată la serviciile comunale?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Se bifează",
+      "options": [
+       "Apă și canalizare",
+       "Energie electrică",
+       "Gaze",
+       "Încălzire centralizată",
+       "Încălzire pe gaz",
+       "Încălzire pe lemne"
+      ],
+      "when": [
+       "Locuința este conectată la serviciile comunale?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Locuința permite deplasarea independentă (spațiu suficient, fără praguri, adaptată dispozitivelor de asistare)?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Baia și toaleta pot fi folosite independent?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Bucătăria poate fi folosită independent?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Spațiul de odihnă este accesibil și poate fi folosit independent?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Familia, comunicarea și accesul la servicii",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Persoana locuiește cu membrii familiei?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Se bifează",
+      "options": [
+       "Părinți",
+       "Soț/soție sau partener",
+       "Copii",
+       "Nepoți",
+       "Alte persoane"
+      ],
+      "when": [
+       "Persoana locuiește cu membrii familiei?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana locuiește singură?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ],
+      "when": [
+       "Persoana locuiește cu membrii familiei?",
+       "Nu"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Există bariere de comunicare?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Se bifează",
+      "options": [
+       "Lipsa interpretului (limbaj mimico-gestual sau altă formă)",
+       "Acces limitat la informații în format accesibil (Braille, ușor de citit, audio etc.)"
+      ],
+      "when": [
+       "Există bariere de comunicare?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Există bariere de acces?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Se bifează",
+      "options": [
+       "Acces limitat la instituții publice și private din cauza infrastructurii neadaptate sau a mobilității reduse",
+       "Acces limitat la transport public adaptat"
+      ],
+      "when": [
+       "Există bariere de acces?",
+       "Da"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Drepturi și securitate",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Persoana deține acte de identitate valabile?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana își cunoaște drepturile și serviciile disponibile?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Există riscul ca persoana să fie neglijată, abuzată, exploatată sau discriminată?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ],
+      "tooltip": "Dacă DA, se evaluează riscul și se stabilesc măsuri urgente de protecție – pct. 71.1"
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana necesită sprijin în luarea deciziilor?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Necesități identificate",
+    "questions": [
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Dispozitive asistive și tehnologii de suport",
+       "Consolidarea motivației și a autonomiei",
+       "Pregătirea pentru protezare",
+       "Servicii de sănătate mintală și suport psihosocial",
+       "Adaptarea după protezare",
+       "Servicii medicale, investigații și consultații",
+       "Servicii de recuperare, reabilitare și terapii specializate",
+       "Educație și formare profesională continuă",
+       "Adaptarea locuinței pentru siguranță și autonomie",
+       "Activități sociale, comunitare și educaționale",
+       "Îmbunătățirea condițiilor de trai și acces la serviciile comunale",
+       "Suport psihologic",
+       "Sprijin pentru activitățile de rutină",
+       "Restabilirea relațiilor familiale și comunitare",
+       "Îngrijire și supraveghere permanentă",
+       "Instruirea familiei/îngrijitorului",
+       "Informare și acces la prestații și servicii sociale",
+       "Protecție împotriva neglijării, abuzului, exploatării și discriminării",
+       "Reabilitare profesională și integrare pe piața muncii",
+       "Asistență juridică și măsuri de ocrotire, după caz"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Măsuri de asistență recomandate",
+    "questions": [
+     {
+      "type": "Alegere multipla",
+      "text": "Se propune",
+      "options": [
+       "Consilierea informațională a persoanei și a familiei",
+       "Serviciul „Echipa mobilă”",
+       "Consiliere pentru autonomie și integrare socială",
+       "Serviciul „Asistență personală” (numai pentru dizabilitate severă – pct. 117.2)",
+       "Consiliere psihologică",
+       "Serviciul „Locuință protejată”",
+       "Serviciul „Protezare și ortopedie”",
+       "Serviciul „Plasament familial pentru adulți”",
+       "Referirea către sistemul medical și de recuperare",
+       "Serviciul „Respiro”",
+       "Referirea către sistemul educațional",
+       "Centru de zi pentru persoane cu dizabilități",
+       "Referirea către ANOFM (reabilitare profesională, măsuri ocupaționale). Capacitatea de muncă redusă nu împiedică înregistrarea ca șomer (art. 34 alin. (2) din Legea nr. 60/2012)",
+       "Centru de zi pentru persoane vârstnice",
+       "Referirea pentru angajarea unei rude ca „asistent personal” (numai pentru dizabilitate severă – pct. 117.2)",
+       "Serviciul „Casă comunitară”",
+       "Facilitarea accesului la prestații sociale",
+       "Serviciul de îngrijire socială la domiciliu",
+       "Facilitarea măsurilor de ocrotire judiciară sau contractuale",
+       "Centrul de plasament pentru persoane vârstnice și persoane cu dizabilități",
+       "Asistență juridică garantată de stat (indiferent de venit pentru dizabilitate severă sau accentuată – art. 20 lit. j) din Legea nr. 198/2007)",
+       "Serviciul „Spălătorie socială”",
+       "Servicii de interpretare în limbajul mimico-gestual",
+       "Serviciul de sprijin alimentar",
+       "Alte măsuri"
+      ]
+     },
+     {
+      "type": "Text deschis",
+      "text": "Alte măsuri",
+      "when": [
+       "Se propune",
+       "Alte măsuri"
+      ]
+     }
+    ]
+   }
+  ],
+  "conclusions": [],
+  "alte": [
+   "Venituri mici",
+   "Copil cu dizabilități",
+   "Copil în situație defavorizată",
+   "Refugiat",
+   "Copil în situație de risc",
+   "Violență în familie",
+   "Victima infracțiunilor"
+  ]
+ },
+ {
+  "id": "ec-vf",
+  "document": "Formular nr. 10",
+  "name": "Evaluare complexă pentru vulnerabilitatea violență în familie",
+  "risc": [
+   "Violență în familie"
+  ],
+  "vuln": "Violență în familie",
+  "opinion": "Opinia beneficiarului/ reprezentantului/ responsabilului legal",
+  "sections": [
+   {
+    "title": "Riscul",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Nivelul actual al riscului (conform Formularului nr. 4)",
+      "options": [
+       "Scăzut",
+       "Mediu",
+       "Înalt"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Modificări față de evaluarea anterioară a riscului",
+      "options": [
+       "Nu",
+       "Da"
+      ]
+     },
+     {
+      "type": "Text deschis",
+      "text": "Modificările",
+      "when": [
+       "Modificări față de evaluarea anterioară a riscului",
+       "Da"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "1. Sănătatea fizică și emoțională",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Victima are leziuni vizibile sau declară dureri în urma agresiunii?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima declară agravarea unei afecțiuni cronice sau că se simte rău?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima este imobilizată la pat sau are dificultăți majore de deplasare?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima plânge frecvent, este retrasă, speriată, furioasă sau disperată?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima are gânduri suicidale?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ],
+      "tooltip": "Dacă DA, se solicită de urgență intervenție specializată"
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima dorește investigații medicale?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Îngrijiri medicale de urgență",
+       "Examinare medico-legală",
+       "Investigații medicale",
+       "Tratament ambulatoriu sau în staționar",
+       "Plasament de urgență într-un serviciu specializat",
+       "Asistență și consiliere psihologică"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "2. Dependența financiară față de agresor",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Victima este angajată în câmpul muncii?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima are calificare profesională sau experiență de muncă?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Agresorul administrează veniturile victimei sau folosește controlul financiar pentru intimidare?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Agresorul interzice sau limitează angajarea victimei?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima este garant la credite ale familiei (ipotecă, leasing etc.)?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Agresorul este solicitantul ajutorului social pentru familie?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Agresorul este unicul generator de venit sau achită tratamentul/îngrijirea victimei?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima are sprijin financiar alternativ (rude, prieteni)?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Adăpost sau locuință temporară",
+       "Ajutor material (produse, medicamente)",
+       "Acces la prestații sociale",
+       "Formare profesională sau recalificare",
+       "Angajare în câmpul muncii",
+       "Consiliere juridică (drepturi, partajarea bunurilor, măsuri de protecție)",
+       "Acces la medicamente compensate",
+       "Consiliere pentru autonomie economică",
+       "Perfectarea sau restabilirea actelor personale",
+       "Locuință pe termen mediu sau lung"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "3. Dependența emoțională față de agresor",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Victima manifestă atașament față de agresor sau frica de a fi părăsită?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima speră că agresorul își va schimba comportamentul?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima se învinovățește pentru violență?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima poate lua decizii fără acordul agresorului?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Suport psihologic (frică, vinovăție, manipulare)",
+       "Informare despre ciclul violenței",
+       "Dezvoltarea stimei de sine",
+       "Grupuri de suport"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "4. Frica de represalii (indicatorii de risc din Formularul nr. 4 se preiau, nu se repetă)",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Victima se teme de răzbunarea agresorului dacă solicită ajutor sau depune plângere?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima are încredere că măsurile de protecție vor fi respectate?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Agresorul are acces la locuința victimei sau cunoaște unde se află aceasta?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Informare despre drepturi și măsurile de protecție",
+       "Abilități de autoprotecție",
+       "Plasament într-un centru sau la familia extinsă, dacă este sigură",
+       "Obținerea ordinului de restricție de urgență sau a ordonanței de protecție",
+       "Însoțire la poliție, instanță, servicii medicale"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "5. Copiii și responsabilitățile parentale",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Victima are copii minori?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Numeric",
+      "text": "Număr",
+      "when": [
+       "Victima are copii minori?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copiii au fost victime sau martori ai violenței?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ],
+      "tooltip": "Dacă DA, se sesizează autoritatea tutelară locală – pct. 71.2"
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copiii manifestă semne de traumă, anxietate sau dificultăți de comportament?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Agresorul folosește copiii pentru manipulare, control sau amenințare?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Copiii depind material sau emoțional de agresor?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Există conflicte privind domiciliul copiilor sau contactul cu aceștia?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima se teme că va pierde copiii sau că aceștia vor fi traumatizați suplimentar?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima rămâne în relație pentru a păstra familia împreună sau din cauza presiunii copiilor ori a rudelor?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima are sprijin pentru îngrijirea și supravegherea copiilor?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Informare despre drepturile părintești",
+       "Dezvoltarea abilităților parentale și gestionarea crizelor",
+       "Suport psihologic pentru copii",
+       "Sprijin pentru îngrijirea copiilor"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "6. Presiuni sociale, culturale și familiale",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Familia extinsă sau comunitatea presează victima să rămână în relație?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Normele culturale sau religioase influențează decizia victimei?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima se teme de stigmatizare, de pierderea reputației sau de izolare?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima este învinovățită sau descurajată să ceară ajutor?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "O persoană de sprijin sigură",
+       "Reintegrare socială și comunitară"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "7. Încrederea în autorități",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Victima a avut experiențe negative cu poliția sau justiția?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Au existat sesizări anterioare la poliție privind violența?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima consideră că violența este minimalizată de cei din jur sau de instituții?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima se teme de proceduri complicate sau de încălcarea confidențialității?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima își cunoaște drepturile și măsurile de protecție?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima are dificultăți de acces la serviciile și instituțiile relevante?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Informare despre procedurile de sesizare și garanțiile de confidențialitate"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "8. Locuința",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Victima are locuință proprie sau alternativă (inclusiv la rude, prieteni)?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Agresorul este unicul proprietar al locuinței sau limitează accesul victimei la ea?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima se teme să revină la domiciliu?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima are resurse pentru chirie?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Relocare în condiții de siguranță",
+       "Suport pentru chirie",
+       "Consiliere juridică privind drepturile locative (ordonanța de protecție poate obliga agresorul să părăsească locuința, indiferent de proprietar)"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "9. Normalizarea violenței (violența este privită ca ceva firesc)",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Victima percepe violența ca normală, o minimalizează sau justifică agresorul?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima are dificultăți în a recunoaște comportamentele abuzive?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima consideră că este responsabilă pentru comportamentul agresorului?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima evită să discute sau să raporteze violența?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima are dificultăți în a cere ajutor sau a ieși din relația abuzivă?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima a mai trăit violență în familie în trecut?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Victima a fost anterior victimă a traficului de ființe umane?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ],
+      "tooltip": "Dacă DA, se bifează la „Alte vulnerabilități identificate”"
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Informare despre formele și impactul violenței",
+       "Consiliere psihologică pentru depășirea efectelor violenței",
+       "Recunoașterea comportamentelor abuzive și a riscurilor",
+       "Abilități de protecție și de luare a deciziilor",
+       "Elaborarea sau revizuirea planului de siguranță"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Progresul de la evaluarea inițială (la reevaluare)",
+    "questions": [
+     {
+      "type": "Alegere multipla",
+      "text": "Se bifează",
+      "options": [
+       "Siguranța victimei s-a îmbunătățit",
+       "Accesul la servicii a crescut",
+       "Sprijinul social s-a consolidat",
+       "Autonomia a crescut",
+       "Situația a rămas, în mare, neschimbată",
+       "Situația s-a agravat"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Măsuri de asistență recomandate",
+    "questions": [
+     {
+      "type": "Alegere multipla",
+      "text": "Se propune",
+      "options": [
+       "Consilierea informațională",
+       "Referirea către servicii specializate ale organizațiilor societății civile",
+       "Revizuirea Planului de siguranță",
+       "Referirea către servicii pentru protecția copilului",
+       "Sprijin pentru măsurile de protecție: sesizarea poliției pentru ordinul de restricție de urgență; cererea de ordonanță de protecție, depusă de victimă sau, la solicitarea ei, de STAS (Legea nr. 45/2007)",
+       "Sprijin pentru asistența juridică garantată de stat, indiferent de venit, inclusiv de urgență la depunerea plângerii sau a cererii de ordonanță de protecție (art. 19 alin. (1) lit. b¹) și alin. (1¹) din Legea nr. 198/2007)",
+       "Sesizarea autorității tutelare locale privind copiii victime sau martori (pct. 71.2)",
+       "Facilitarea accesului la prestații sociale și ajutor material",
+       "Referirea către centrul de asistență și protecție a victimelor violenței în familie (cu plasament)",
+       "Referirea către subdiviziunea teritorială pentru ocuparea forței de muncă (formare, recalificare, angajare)",
+       "Referirea către centrul de asistență și protecție a victimelor violenței în familie (fără plasament)",
+       "Însoțirea în relația cu instituțiile",
+       "Referirea către servicii medicale",
+       "Alte măsuri",
+       "Referirea către consiliere psihologică"
+      ]
+     },
+     {
+      "type": "Text deschis",
+      "text": "Alte măsuri",
+      "when": [
+       "Se propune",
+       "Alte măsuri"
+      ]
+     }
+    ]
+   }
+  ],
+  "conclusions": [
+   {
+    "type": "Alegere unica",
+    "text": "Vulnerabilitatea „Victima infracțiunilor” (dacă a fost evaluată prin acest formular – pct. 86.1)",
+    "options": [
+     "Confirmat",
+     "Infirmat"
+    ]
+   }
+  ],
+  "alte": [
+   "Venituri mici",
+   "Dizabilitate și/sau etate",
+   "Copil cu dizabilități",
+   "Copil în situație defavorizată",
+   "Refugiat",
+   "Copil în situație de risc",
+   "Victima infracțiunilor"
+  ]
+ },
+ {
+  "id": "ec-vm",
+  "document": "Formular nr. 9",
+  "name": "Evaluare complexă pentru vulnerabilitatea venituri mici",
+  "risc": [
+   "Venituri Mici"
+  ],
+  "vuln": "Venituri mici",
+  "opinion": "Opinia beneficiarului/ reprezentantului/ responsabilului legal",
+  "sections": [
+   {
+    "title": "Familia și veniturile declarate",
+    "questions": [
+     {
+      "type": "Numeric",
+      "text": "Numărul membrilor familiei"
+     },
+     {
+      "type": "Numeric",
+      "text": "Venitul lunar declarat al beneficiarului (lei)"
+     },
+     {
+      "type": "Numeric",
+      "text": "Venitul celorlalți membri ai familiei (lei)"
+     }
+    ]
+   },
+   {
+    "title": "1. Familia, veniturile și cheltuielile",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Care este structura familiei?",
+      "options": [
+       "Ambii părinți, cu copii minori",
+       "Familie monoparentală, cu copii minori",
+       "Fără copii minori"
+      ]
+     },
+     {
+      "type": "Numeric",
+      "text": "Numărul copiilor minori",
+      "when": [
+       "Care este structura familiei?",
+       "Ambii părinți, cu copii minori"
+      ]
+     },
+     {
+      "type": "Numeric",
+      "text": "Numărul copiilor minori",
+      "when": [
+       "Care este structura familiei?",
+       "Familie monoparentală, cu copii minori"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Veniturile acoperă nevoile de bază (hrană, îmbrăcăminte, igienă)?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Veniturile acoperă cheltuielile pentru educația copiilor (după caz)?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Veniturile acoperă cheltuielile pentru locuință și serviciile comunale?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Veniturile acoperă cheltuielile pentru sănătate (medicamente)?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Familia are datorii pentru serviciile comunale?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Se bifează",
+      "options": [
+       "Energie electrică",
+       "Gaze",
+       "Apă",
+       "Încălzire"
+      ],
+      "when": [
+       "Familia are datorii pentru serviciile comunale?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Familia rambursează credite (bancare sau nebancare)?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Familia restituie sume de ajutor social primite nejustificat?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Familia primește prestații sociale la data evaluării?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Se bifează",
+      "options": [
+       "Ajutor social",
+       "Ajutor pentru perioada rece a anului",
+       "Compensație pentru reducerea vulnerabilității energetice",
+       "Alte prestații"
+      ],
+      "when": [
+       "Familia primește prestații sociale la data evaluării?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Text deschis",
+      "text": "Alte prestații",
+      "when": [
+       "Se bifează",
+       "Alte prestații"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "În familie sunt adulți apți de muncă care au numai venituri ocazionale sau instabile?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Numeric",
+      "text": "Număr",
+      "when": [
+       "În familie sunt adulți apți de muncă care au numai venituri ocazionale sau instabile?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "În familie sunt adulți apți de muncă care nu au niciun venit?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Numeric",
+      "text": "Număr",
+      "when": [
+       "În familie sunt adulți apți de muncă care nu au niciun venit?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Informare și suport pentru solicitarea ajutorului social și a ajutorului pentru perioada rece a anului",
+       "Ajutor material pentru nevoile de bază",
+       "Suport pentru gestionarea datoriilor și a bugetului familiei"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "2. Ocuparea și integrarea în muncă a beneficiarului",
+    "questions": [
+     {
+      "type": "Alegere multipla",
+      "text": "Care este sursa de venit a beneficiarului?",
+      "options": [
+       "Salariu",
+       "Pensie",
+       "Bursă",
+       "Venit din chirie",
+       "Venituri ocazionale (muncă cu ziua)",
+       "Remitențe",
+       "Alta"
+      ]
+     },
+     {
+      "type": "Text deschis",
+      "text": "Alta",
+      "when": [
+       "Care este sursa de venit a beneficiarului?",
+       "Alta"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Beneficiarul este înregistrat la subdiviziunea teritorială pentru ocuparea forței de muncă?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Beneficiarul îngrijește persoane cu dizabilități, fără a fi angajat ca asistent personal?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Numeric",
+      "text": "Număr",
+      "when": [
+       "Beneficiarul îngrijește persoane cu dizabilități, fără a fi angajat ca asistent personal?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Beneficiarul are o calificare confirmată prin act de studii?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Beneficiarul are competențe obținute din experiență, neconfirmate prin act?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Informare despre măsurile de ocupare a forței de muncă",
+       "Suport pentru angajare",
+       "Informare și suport pentru angajarea ca asistent personal",
+       "Suport pentru obținerea statutului „Îngrijitor în familie”",
+       "Calificare sau recalificare profesională",
+       "Validarea competențelor obținute în contexte nonformale și informale"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "3. Sănătatea (se consemnează limitările observabile, fără diagnostic)",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Beneficiarul sau un membru al familiei prezintă limitări de funcționare, dar nu are grad de dizabilitate determinat?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ],
+      "tooltip": "Dacă DA, se aplică pct. 119"
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Termenul gradului de dizabilitate al beneficiarului sau al unui membru al familiei a expirat?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ],
+      "tooltip": "Dacă DA, se aplică pct. 119"
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Există o incapacitate temporară de muncă?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Se bifează",
+      "options": [
+       "Boală",
+       "Traumatism sau intervenție chirurgicală",
+       "Sarcină sau perioada postnatală",
+       "Altă cauză"
+      ],
+      "when": [
+       "Există o incapacitate temporară de muncă?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Text deschis",
+      "text": "Altă cauză",
+      "when": [
+       "Se bifează",
+       "Altă cauză"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Beneficiarul are probleme de sănătate care îi limitează munca sau accesul la servicii?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Beneficiarul prezintă semne de consum abuziv de alcool sau substanțe?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Beneficiarul este înregistrat la medicul de familie?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Informare și facilitarea perfectării dosarului pentru determinarea dizabilității (pct. 119)",
+       "Înregistrarea la medicul de familie",
+       "Servicii de tratament și reabilitare a dependențelor",
+       "Informare despre serviciile sociale specializate (inclusiv pentru persoanele care trăiesc cu HIV și familiile lor)"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "4. Locuința și gospodăria",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Care este tipul locuinței?",
+      "options": [
+       "Proprietate",
+       "Închiriată",
+       "Socială",
+       "La rude sau terți",
+       "Fără locuință"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Locuința corespunde cerințelor minime de trai?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Locuința este conectată la serviciile comunale?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Se bifează",
+      "options": [
+       "Energie electrică",
+       "Gaze",
+       "Apă"
+      ],
+      "when": [
+       "Locuința este conectată la serviciile comunale?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Locuința are încălzire funcțională?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Se bifează tipul",
+      "options": [
+       "Centralizată",
+       "Pe combustibil solid",
+       "Pe gaze"
+      ],
+      "when": [
+       "Locuința are încălzire funcțională?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Locuința are spațiu de odihnă pentru fiecare membru al familiei?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Locuința are condiții pentru prepararea și păstrarea hranei (inclusiv frigider)?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Familia are teren sau grădină pentru cultivarea legumelor și fructelor?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Familia are spații pentru creșterea animalelor sau păsărilor domestice?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Adăpost temporar",
+       "Îmbunătățirea condițiilor de locuit",
+       "Conectarea la serviciile comunale",
+       "Acces la locuință socială"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "5. Alimentația",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Membrii familiei au cel puțin două mese pe zi?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Au fost zile în care membrii familiei au rămas fără hrană?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Familia cultivă legume și fructe pentru consum propriu?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Familia crește animale sau păsări pentru consum propriu?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Familia primește produse alimentare?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Se bifează sursa",
+      "options": [
+       "Rude sau vecini",
+       "Organizații necomerciale",
+       "Autoritatea publică locală"
+      ],
+      "when": [
+       "Familia primește produse alimentare?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Îmbunătățirea alimentației",
+       "Suport pentru cultivarea legumelor și fructelor",
+       "Suport pentru creșterea animalelor și păsărilor"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Măsuri de asistență recomandate",
+    "questions": [
+     {
+      "type": "Alegere multipla",
+      "text": "Se propune",
+      "options": [
+       "Consilierea informațională a beneficiarului și a familiei",
+       "Facilitarea perfectării dosarului pentru determinarea dizabilității (pct. 119; cu acordul beneficiarului)",
+       "Facilitarea solicitării ajutorului social și a ajutorului pentru perioada rece a anului",
+       "Referirea către medicul de familie",
+       "Facilitarea acordării ajutorului material (bugetul local, fondurile de susținere socială a populației)",
+       "Referirea către servicii de tratament al dependențelor",
+       "Referirea către subdiviziunea teritorială pentru ocuparea forței de muncă",
+       "Facilitarea accesului la locuință socială sau adăpost temporar",
+       "Referirea pentru formare profesională sau validarea competențelor",
+       "Informarea despre asistența juridică garantată de stat (beneficiarii de ajutor social din ultimele 6 luni – indiferent de venit; alte persoane – dacă venitul este mai mic decât salariul minim lunar pe țară; art. 20 lit. e) și art. 21 din Legea nr. 198/2007)",
+       "Referirea pentru angajarea ca asistent personal",
+       "Serviciul „Spălătorie socială”",
+       "Facilitarea obținerii statutului „Îngrijitor în familie”",
+       "Serviciul de sprijin alimentar (cantina socială, pachete alimentare)",
+       "Serviciul social de sprijin pentru familiile cu copii (după caz)",
+       "Alte măsuri"
+      ]
+     },
+     {
+      "type": "Text deschis",
+      "text": "Alte măsuri",
+      "when": [
+       "Se propune",
+       "Alte măsuri"
+      ]
+     }
+    ]
+   }
+  ],
+  "conclusions": [
+   {
+    "type": "Alegere multipla",
+    "text": "Determinarea sau redeterminarea gradului de dizabilitate",
+    "options": [
+     "Beneficiarul nu dorește determinarea sau redeterminarea gradului de dizabilitate"
+    ]
+   }
+  ],
+  "alte": [
+   "Dizabilitate și/sau etate",
+   "Copil cu dizabilități",
+   "Copil în situație defavorizată",
+   "Refugiat",
+   "Copil în situație de risc",
+   "Violență în familie",
+   "Victima infracțiunilor"
+  ]
+ },
+ {
+  "id": "ec-ref",
+  "document": "Formular nr. 12",
+  "name": "Evaluare complexă pentru vulnerabilitatea refugiat",
+  "risc": [
+   "Refugiat"
+  ],
+  "vuln": "Refugiat",
+  "opinion": "Opinia beneficiarului/ reprezentantului/ responsabilului legal",
+  "sections": [
+   {
+    "title": "Date specifice – Refugiat",
+    "questions": [
+     {
+      "type": "Text deschis",
+      "text": "Țara (regiunea) de origine"
+     },
+     {
+      "type": "Numeric",
+      "text": "Numărul membrilor familiei"
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Beneficiarul are și cetățenia Republicii Moldova",
+      "options": [
+       "Nu",
+       "Da"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Statutul în Republica Moldova (Legea nr. 270/2008 privind azilul)",
+      "options": [
+       "Beneficiar de protecție temporară",
+       "Refugiat",
+       "Beneficiar de protecție umanitară",
+       "Solicitant de azil",
+       "Altă situație"
+      ]
+     },
+     {
+      "type": "Text deschis",
+      "text": "Altă situație",
+      "when": [
+       "Statutul în Republica Moldova (Legea nr. 270/2008 privind azilul)",
+       "Altă situație"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Documentul care confirmă șederea",
+      "options": [
+       "Document de identitate al beneficiarului de protecție temporară",
+       "Carte de rezidență (refugiat sau beneficiar de protecție umanitară)",
+       "Document de identitate temporar al solicitantului de azil (valabil 30 de zile, cu prelungire)",
+       "Pașaport sau act de identitate din țara de origine",
+       "Alt document"
+      ]
+     },
+     {
+      "type": "Text deschis",
+      "text": "Alt document",
+      "when": [
+       "Documentul care confirmă șederea",
+       "Alt document"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "1. Familia",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Familia este separată din cauza conflictului armat sau a unui dezastru și este necesară reunificarea?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Beneficiarul are legătură cu membrii familiei din țara de origine?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "În familie sunt femei însărcinate sau mame cu copii mici?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "În familie sunt copii cu dizabilități sau cerințe educaționale speciale?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Text deschis",
+      "text": "Gradul",
+      "when": [
+       "În familie sunt copii cu dizabilități sau cerințe educaționale speciale?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Există dificultăți în acoperirea nevoilor de bază ale copiilor (hrană, îmbrăcăminte, igienă)?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Beneficiarul are dificultăți în îngrijirea și educația copiilor?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Toți copiii sunt înscriși la grădiniță sau școală?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ],
+      "tooltip": "Dacă un copil de vârstă școlară NU este înscris, se informează autoritățile din domeniul educației și se sesizează autoritatea tutelară locală"
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Beneficiarul îngrijește persoane dependente (copii, vârstnici, persoane cu dizabilități), fără a fi angajat ca asistent personal?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Numeric",
+      "text": "Număr",
+      "when": [
+       "Beneficiarul îngrijește persoane dependente (copii, vârstnici, persoane cu dizabilități), fără a fi angajat ca asistent personal?",
+       "Da"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Beneficiarul are sprijin familial sau comunitar?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "2. Sănătatea fizică",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Persoana are o afecțiune care necesită tratament continuu?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana își poate procura regulat medicamentele necesare?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana are limitări funcționale care îi afectează autonomia?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana necesită îngrijiri medicale specializate sau recuperare?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "3. Sănătatea mintală (fără diagnostic)",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Persoana prezintă stres sever, anxietate sau tristețe persistentă care îi afectează funcționarea zilnică?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana a trăit experiențe traumatice (conflict armat, violență etc.)?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana are dificultăți de adaptare la noul mediu?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana consumă abuziv alcool sau alte substanțe și necesită tratament sau programe de reducere a riscurilor?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "4. Locuința",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Unde locuiește persoana?",
+      "options": [
+       "În locuință proprie în Republica Moldova",
+       "Cu chirie",
+       "La rude",
+       "În familie gazdă",
+       "În centru de plasament temporar",
+       "Altă situație"
+      ]
+     },
+     {
+      "type": "Text deschis",
+      "text": "Altă situație",
+      "when": [
+       "Unde locuiește persoana?",
+       "Altă situație"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana riscă să piardă locuința sau locuiește într-un spațiu nesigur ori instabil?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Condițiile de trai sunt corespunzătoare pentru sănătate și siguranță?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Spațiul locativ este supraaglomerat?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "5. Situația economică",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Veniturile acoperă nevoile de bază (hrană, medicamente, igienă)?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana are surse stabile de venit?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana depinde integral de ajutor umanitar sau de alte forme de asistență?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Care sunt sursele de venit (se indică suma lunară, în lei)?",
+      "options": [
+       "Muncă în țara de origine, inclusiv la distanță (oficială/ocazională)",
+       "Pensii, alocații sau ajutoare din țara de origine",
+       "Muncă în Republica Moldova (oficială/ocazională)",
+       "Prestații sociale din Republica Moldova",
+       "Asistență de la organizații internaționale sau necomerciale"
+      ]
+     },
+     {
+      "type": "Numeric",
+      "text": "Muncă în țara de origine, inclusiv la distanță (oficială/ocazională) – suma lunară, în lei",
+      "when": [
+       "Care sunt sursele de venit (se indică suma lunară, în lei)?",
+       "Muncă în țara de origine, inclusiv la distanță (oficială/ocazională)"
+      ]
+     },
+     {
+      "type": "Numeric",
+      "text": "Pensii, alocații sau ajutoare din țara de origine – suma lunară, în lei",
+      "when": [
+       "Care sunt sursele de venit (se indică suma lunară, în lei)?",
+       "Pensii, alocații sau ajutoare din țara de origine"
+      ]
+     },
+     {
+      "type": "Numeric",
+      "text": "Muncă în Republica Moldova (oficială/ocazională) – suma lunară, în lei",
+      "when": [
+       "Care sunt sursele de venit (se indică suma lunară, în lei)?",
+       "Muncă în Republica Moldova (oficială/ocazională)"
+      ]
+     },
+     {
+      "type": "Numeric",
+      "text": "Prestații sociale din Republica Moldova – suma lunară, în lei",
+      "when": [
+       "Care sunt sursele de venit (se indică suma lunară, în lei)?",
+       "Prestații sociale din Republica Moldova"
+      ]
+     },
+     {
+      "type": "Text deschis",
+      "text": "Denumirea organizației",
+      "when": [
+       "Care sunt sursele de venit (se indică suma lunară, în lei)?",
+       "Asistență de la organizații internaționale sau necomerciale"
+      ]
+     },
+     {
+      "type": "Numeric",
+      "text": "Asistență de la organizații internaționale sau necomerciale – suma lunară, în lei",
+      "when": [
+       "Care sunt sursele de venit (se indică suma lunară, în lei)?",
+       "Asistență de la organizații internaționale sau necomerciale"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Care este venitul lunar al familiei?",
+      "options": [
+       "Până la 4000 lei",
+       "4001–6000 lei",
+       "6001–8000 lei",
+       "Peste 8000 lei"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Familia deține autoturism?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "6. Ocuparea",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Persoana care caută un loc de muncă este înregistrată la subdiviziunea teritorială pentru ocuparea forței de muncă?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere multipla",
+      "text": "Care este calificarea profesională a persoanei?",
+      "options": [
+       "Confirmată prin act de studii (recunoscut/nerecunoscut în Republica Moldova)",
+       "Obținută din experiență, neconfirmată",
+       "Fără calificare"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "7. Protecția și siguranța",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Persoana este expusă riscului de violență, abuz sau exploatare?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ],
+      "tooltip": "Dacă DA, se evaluează riscul – pct. 71"
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana a fost victimă a traficului de ființe umane sau a altor forme de exploatare?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ],
+      "tooltip": "Dacă DA, se bifează la „Alte vulnerabilități identificate”"
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Există îngrijorări privind siguranța persoanei sau a familiei?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "8. Accesul la servicii și integrarea",
+    "questions": [
+     {
+      "type": "Alegere unica",
+      "text": "Persoana are dificultăți de limbă care îi limitează accesul la servicii?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana este suficient informată despre drepturile, obligațiile și serviciile disponibile?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana are dificultăți de acces la serviciile medicale, sociale sau educaționale?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana este izolată social sau are dificultăți de integrare profesională?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     },
+     {
+      "type": "Alegere unica",
+      "text": "Persoana are nevoie de sprijin pentru a trăi independent în comunitate?",
+      "options": [
+       "Da",
+       "Nu",
+       "Nu este aplicabil"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Necesități identificate",
+    "questions": [
+     {
+      "type": "Alegere multipla",
+      "text": "Necesități",
+      "options": [
+       "Acces la servicii de sănătate și la tratament continuu",
+       "Informare despre drepturi, obligații și servicii",
+       "Mijloace asistive și dispozitive pentru autonomie",
+       "Servicii de interpretare și cursuri de limba română",
+       "Suport psihologic pentru depășirea traumei",
+       "Protecție împotriva violenței, abuzului, neglijării sau exploatării",
+       "Tratamentul dependențelor sau programe de reducere a riscurilor",
+       "Reunificarea familiei",
+       "Menținerea locuinței actuale sau plasament temporar",
+       "Înscrierea copiilor la grădiniță sau școală",
+       "Produse alimentare, de igienă și alte bunuri de strictă necesitate",
+       "Suport parental",
+       "Asistență financiară pentru nevoile de bază",
+       "Îngrijiri paliative sau de lungă durată",
+       "O sursă stabilă de venit",
+       "Deprinderi de viață independentă și integrare în comunitate",
+       "Angajare, orientare profesională și recalificare",
+       "Recunoașterea actelor de studii și a calificărilor"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Măsuri de asistență recomandate",
+    "questions": [
+     {
+      "type": "Alegere multipla",
+      "text": "Se propune",
+      "options": [
+       "Consilierea informațională a beneficiarului",
+       "Facilitarea accesului la prestații sociale și ajutor material",
+       "Referirea către Inspectoratul General pentru Migrație (documente, statut, programe și centre de integrare; reunificarea familiei – pentru refugiați și beneficiari de protecție umanitară)",
+       "Referirea către organizații internaționale sau necomerciale (asistență umanitară, financiară, juridică)",
+       "Referirea către medicul de familie",
+       "Servicii de interpretare și cursuri de limba română",
+       "Referirea către servicii de sănătate mintală și consiliere psihologică",
+       "Sprijin pentru asistența juridică garantată de stat (solicitanții de azil și solicitanții statutului de apatrid – indiferent de venit, art. 20 lit. h) din Legea nr. 198/2007)",
+       "Referirea către subdiviziunea teritorială pentru ocuparea forței de muncă",
+       "Referirea către centrul de plasament temporar pentru persoanele strămutate de pe teritoriul altor state (protecție temporară; cererea se depune la STAS)",
+       "Facilitarea înscrierii copiilor la grădiniță sau școală",
+       "Sesizarea autorității tutelare sau referirea către servicii pentru victimele violenței sau ale traficului",
+       "Alte măsuri"
+      ]
+     },
+     {
+      "type": "Text deschis",
+      "text": "Alte măsuri",
+      "when": [
+       "Se propune",
+       "Alte măsuri"
+      ]
+     }
+    ]
+   }
+  ],
+  "conclusions": [],
+  "alte": [
+   "Venituri mici",
+   "Dizabilitate și/sau etate",
+   "Copil cu dizabilități",
+   "Copil în situație defavorizată",
+   "Copil în situație de risc",
+   "Violență în familie",
+   "Victima infracțiunilor"
+  ]
+ }
+]
