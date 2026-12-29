@@ -226,11 +226,6 @@ var ScreenCasePis = (function () {
     var etapaIdx = DB.etapaPisIndex(caz.etapa);
 
     root.appendChild(UI.crumbs([ { text: 'Caz PIS', href: '#/casepis' }, { text: caz.id } ]));
-    var etapaTab = stDet.printTot ? null : DB.etapePis.filter(function (e) { return e.key === stDet.tab; })[0];
-    root.appendChild(el('div.cmp-doar-print.printtitlu', [
-      el('div.printtitlu__den', 'Raport dosar PIS'),
-      etapaTab ? el('div.printtitlu__etapa', etapaTab.den) : null
-    ]));
     root.appendChild(el('div.case-head', [
       el('div.case-head__top', [
         el('div.case-head__id', [
@@ -265,15 +260,7 @@ var ScreenCasePis = (function () {
       }, e.den);
     })));
 
-    /* Raportul complet: toate etapele parcurse, una după alta, doar la tipărire. */
-    if (stDet.printTot) {
-      DB.etapePis.slice(0, etapaIdx + 1).forEach(function (e) {
-        root.appendChild(el('div.printetapa', e.den));
-        root.appendChild(fazaPis(e.key, caz, rerender));
-      });
-    } else {
-      root.appendChild(fazaPis(stDet.tab, caz, rerender));
-    }
+    root.appendChild(fazaPis(stDet.tab, caz, rerender));
   }
 
   function fazaPis(key, caz, rerender) {
@@ -295,10 +282,6 @@ var ScreenCasePis = (function () {
     function scoate() { if (lista) { lista.remove(); lista = null; } }
     var poateSuspenda = caz.statutGeneral === 'Admis';
     var poateReactiva = caz.statutGeneral === 'Suspendat';
-    function imprima(tot) {
-      stDet.printTot = tot; rerender();
-      requestAnimationFrame(function () { window.print(); stDet.printTot = false; rerender(); });
-    }
     box.appendChild(el('button.btn.btn--soft', { onclick: function (e) {
       e.stopPropagation();
       if (lista) { scoate(); return; }
@@ -311,8 +294,8 @@ var ScreenCasePis = (function () {
         } }, '▶ Reactivare serviciu'),
         el('hr'),
         /* Imprimare = raportul complet; Imprimare etapă = doar etapa deschisă în tab. */
-        el('button', { onclick: function () { scoate(); imprima(true); } }, '🖶 Imprimare'),
-        el('button', { onclick: function () { scoate(); imprima(false); } }, '🖶 Imprimare etapă')
+        el('button', { onclick: function () { scoate(); RaportCaz.pis(caz, null); } }, '🖶 Imprimare'),
+        el('button', { onclick: function () { scoate(); RaportCaz.pis(caz, stDet.tab); } }, '🖶 Imprimare etapă')
       ]);
       box.appendChild(lista);
       setTimeout(function () { document.addEventListener('click', function inchide() { scoate(); document.removeEventListener('click', inchide); }); }, 0);
@@ -414,7 +397,7 @@ var ScreenCasePis = (function () {
   function panouPasReferire(caz, pas, rerender) {
     var r = caz.referire;
     var corp = el('div.card__body');
-    var card = el('div.card', [ el('div.card__head', el('h2', pas.den)), corp ]);
+    var card = el('div.card', { 'data-pas-referire': pas.den }, [ el('div.card__head', el('h2', pas.den)), corp ]);
 
     function avanseaza(pasNou, textIstoric) {
       r.pas = pasNou;

@@ -180,21 +180,27 @@ var FormularePas = (function () {
   }
 
   /* ------------------------------------------------------------ randorul constructorului */
+  /* Un formular poate avea părți (section.part): o parte cu o singură secțiune
+     îi dă titlul; una cu mai multe le grupează sub titlul ei (parte). */
+  function parti(t) {
+    var nr = {};
+    t.sections.forEach(function (s) { if (s.part) nr[s.part] = (nr[s.part] || 0) + 1; });
+    return t.sections.map(function (s) {
+      return { parte: s.part && nr[s.part] > 1 ? s.part : null, titlu: s.part && nr[s.part] === 1 ? s.part : s.title,
+               questions: s.questions };
+    });
+  }
+
   /* Ca pe prod: fiecare secțiune e un card cu antet (bulină + titlu), întrebările au
      eticheta, „*” la obligatorii și „?” cu sugestia. Fără panou de scor. */
   function randor(c, t, R, rr) {
     var form = el('div.fbr__form');
-    /* Un formular poate avea părți (section.part): o parte cu o singură secțiune
-       îi dă titlul; una cu mai multe le grupează sub titlul ei. */
-    var nrParte = {};
-    t.sections.forEach(function (s) { if (s.part) nrParte[s.part] = (nrParte[s.part] || 0) + 1; });
     var parteaCurenta = null;
-    t.sections.forEach(function (s) {
-      var titlu = s.part && nrParte[s.part] === 1 ? s.part : s.title;
-      if (s.part && nrParte[s.part] > 1 && s.part !== parteaCurenta) form.appendChild(el('h3.fbr__part', s.part));
-      parteaCurenta = s.part || null;
+    parti(t).forEach(function (s) {
+      if (s.parte && s.parte !== parteaCurenta) form.appendChild(el('h3.fbr__part', s.parte));
+      parteaCurenta = s.parte;
       form.appendChild(el('div.fbr__section', [
-        el('div.fbr__sectionhead', [ el('span.fbr__dot'), el('h3', titlu) ]),
+        el('div.fbr__sectionhead', [ el('span.fbr__dot'), el('h3', s.titlu) ]),
         el('div.fbr__sectionbody', s.questions.map(function (q) {
           if (!vizibila(q, R) || subOptiune(t, q)) return null;
           return intrebare(c, t, q, R, rr);
@@ -302,6 +308,26 @@ var FormularePas = (function () {
     return { name: t.name, randuri: randuri };
   }
 
-  return { subRisc: subRisc, faraRisc: faraRisc, cheie: cheie, aplicabile: aplicabile, riscNou: riscNou,
+  /* Formularele unui risc (den) sau cele fără risc (den = null), pentru raportul tipărit:
+     toate întrebările vizibile, cu răspunsul lor; sub = sub-alegerile unei opțiuni bifate. */
+  function raport(c, pas, den) {
+    return aplicabile(c, pas).filter(function (t) { return riscFormular(c, t, pas) === den; }).map(function (t) {
+      var R = ((c.formulare || {})[cheieRasp(t)] || {}).raspunsuri || {};
+      return { name: t.name, sectiuni: parti(t).map(function (s) {
+        return { parte: s.parte, titlu: s.titlu, intrebari: s.questions.filter(function (q) {
+          return vizibila(q, R) && !subOptiune(t, q);
+        }).map(function (q) {
+          var v = R[q.id];
+          var lista = Array.isArray(v) ? v : v === undefined || v === '' ? [] : [ q.type === 'Data' ? UI.dataRo(v) : String(v) ];
+          return { text: q.text, val: lista.map(function (x) {
+            var sub = q.type === 'Alegere multipla' ? subIntrebari(t, q, x) : [];
+            return { text: x, sub: sub.length ? sub.reduce(function (a, y) { return a.concat(R[y.id] || []); }, []) : null };
+          }) };
+        }) };
+      }) };
+    });
+  }
+
+  return { subRisc: subRisc, faraRisc: faraRisc, raport: raport, cheie: cheie, aplicabile: aplicabile, riscNou: riscNou,
            instantaneu: instantaneu, raspunsuriCitire: raspunsuriCitire };
 })();

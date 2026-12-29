@@ -24,7 +24,6 @@ var ScreenCaseProd = (function () {
     var etapaCurenta = DB.etapaKey(c);
     if (!st.tab) st.tab = etapaCurenta;
 
-    root.appendChild(titluRaport('Raport de caz', DB.etapeCaz, st.printTot ? null : st.tab));
     root.appendChild(antet(c, rr));
 
     var corp = el('div.caselayout' + (st.activitate ? '.caselayout--cu-activitate' : ''));
@@ -36,16 +35,7 @@ var ScreenCaseProd = (function () {
 
     /* Pe un caz suspendat etapele se pot doar consulta. */
     var continut = el('fieldset.formlock', { disabled: c.status === 'Suspendat' });
-    /* Raportul complet: toate etapele parcurse, una după alta, doar la tipărire. */
-    if (st.printTot) {
-      var idxEtapa = DB.etapeCaz.map(function (f) { return f.key; }).indexOf(etapaCurenta);
-      DB.etapeCaz.slice(0, idxEtapa + 1).forEach(function (f) {
-        continut.appendChild(el('div.printetapa', f.den));
-        continut.appendChild(faza(f.key, c, rr));
-      });
-    } else {
-      continut.appendChild(faza(st.tab, c, rr));
-    }
+    continut.appendChild(faza(st.tab, c, rr));
     stanga.appendChild(continut);
 
     corp.appendChild(stanga);
@@ -61,15 +51,6 @@ var ScreenCaseProd = (function () {
     if (key === 'PiaPreparation')    return fazaPia(c, rr);
     if (key === 'PiaExecution')      return fazaMonitorizare(c, rr);
     return fazaInchidere(c, rr);
-  }
-
-  /* Antetul raportului tipărit: apare doar pe hârtie, cu etapa deschisă în tab. */
-  function titluRaport(den, etape, key) {
-    var etapa = etape.filter(function (e) { return e.key === key; })[0];
-    return el('div.cmp-doar-print.printtitlu', [
-      el('div.printtitlu__den', den),
-      etapa ? el('div.printtitlu__etapa', etapa.den) : null
-    ]);
   }
 
   function antet(c, rr) {
@@ -1239,6 +1220,7 @@ var ScreenCaseProd = (function () {
        Monitorizare și Revizuire) se editează ca la evaluarea inițială. Pornește de la componența lăsată de monitorizarea precedentă
        și nu e obligatoriu de completat. */
     var box = el('div', [ detaliiBeneficiar(c, true) ]);
+    var evMon = st.monitorizareNoua ? mon.nou || (mon.nou = {}) : null;
 
     box.appendChild(el('div.card', [
       el('div.card__head', el('h2', 'Detalii Monitorizare și Revizuire')),
@@ -1246,9 +1228,10 @@ var ScreenCaseProd = (function () {
         ? el('div', [
             el('p.t-sm.t-mute.mt-0', 'Versiunea: ' + ((mon.versiuni || []).length)),
             el('div.formgrid', [
-              UI.field({ label: 'Data completării', obligatoriu: true, tip: 'date' }),
-              UI.field({ label: 'Canal de monitorizare', obligatoriu: true, tip: 'select',
-                optiuni: NOM.canalMonitorizare })
+              UI.field({ label: 'Data completării', obligatoriu: true, tip: 'date', value: evMon.data || '',
+                onchange: function (e) { evMon.data = e.target.value; } }),
+              UI.field({ label: 'Canal de monitorizare', obligatoriu: true, tip: 'select', value: evMon.canal || '',
+                optiuni: NOM.canalMonitorizare, onchange: function (e) { evMon.canal = e.target.value; } })
             ])
           ])
         : ((mon.versiuni || []).length
@@ -1304,7 +1287,6 @@ var ScreenCaseProd = (function () {
       /* Semnăturile monitorizării noi: beneficiarul (obligatoriu) și membrii EMD ai
          monitorizării (opțional). Managerul confirmă electronic prin „Adaugă";
          „Anulare" renunță și la EMD, și la semnături. */
-      var evMon = mon.nou || (mon.nou = {});
       box.appendChild(componentaEmd(evMon, 'Componența EMD monitorizare și revizuire', rr));
       var semnMon = Semnatura.semnatari(c, evMon, { emdOptional: true, managerConfirma: true });
       box.appendChild(Semnatura.sectiune({ caz: c, ev: evMon, formular: 'Monitorizare și revizuire PIA', rr: rr,
@@ -1922,11 +1904,12 @@ var ScreenCaseProd = (function () {
     if (key === 'solicita' || key === 'transfera') {
       UI.toast('Transfer', 'Fluxul de transfer nu e copiat în machetă.', 'warn'); rr(); return;
     }
-    /* Tipărire = raportul complet (antet + toate etapele parcurse);
-       Tipărire etapă = antet + doar etapa deschisă în tab. */
+    /* Tipărire = raportul complet (toate etapele parcurse); Tipărire etapă = doar etapa deschisă în tab. */
     if (key === 'tiparire' || key === 'tiparireEtapa') {
-      st.printTot = key === 'tiparire'; rr();
-      requestAnimationFrame(function () { window.print(); st.printTot = false; rr(); });
+      rr();
+      RaportCaz.caz(c, { etapa: key === 'tiparireEtapa' ? st.tab : null,
+        gospodarie: gospodariaCazului(c), rude: rudeDinApel(c), monitorizareNoua: st.monitorizareNoua,
+        istoricSemnaturi: st.istoricSemnaturi, istoricSuspendari: st.istoricSusp });
       return;
     }
     rr();
