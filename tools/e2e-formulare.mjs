@@ -157,11 +157,11 @@ try {
     DB.caz('7HQ2M4XKPVDNL').pia.risks[0].interventionMeasures.push({type:'Referire la alte servicii',locationName:'ANOFM',statut:'Nou'});
     tab('Monitorizare și revizuire PIA'); await w(300); const mon=list();
     return {ec, pia, mon, ids:DB.formulareOrdin.map(t=>t.id)}; })()`);
-  check('Forms: Initial Evaluation forms (6 from DEV + refugee), 5 Complex Evaluation forms, Annex 15 and the 2 monitoring risk evaluations', r.ids.join() === 'risc-vf,risc-vm,risc-de,risc-cd,risc-cdef,risc-ref,risc-vi,ec-cd,ec-csd,ec-de,ec-vf,ec-vm,anexa-15,mon-risc-vf,mon-risc-vi', r);
+  check('Forms: Initial Evaluation forms (6 from DEV + refugee), 6 Complex Evaluation forms, Annex 15 and the 2 monitoring risk evaluations', r.ids.join() === 'risc-vf,risc-vm,risc-de,risc-cd,risc-cdef,risc-ref,risc-vi,ec-cd,ec-csd,ec-de,ec-vf,ec-vm,ec-ref,anexa-15,mon-risc-vf,mon-risc-vi', r);
   check('Complex Evaluation with low income shows only its form', r.ec.join() === 'ec-vm', r);
   check('PIA without a new risk and the Monitoring view show no forms', !r.pia.length && !r.mon.length, r);
 
-  // Complex Evaluation: one form per risk, sections from the MMPS documents, placeholder rows Test 1/Test 2
+  // Complex Evaluation: one form per risk, questions, needs and measures from the MMPS documents
   r = await evaluate(`(async()=>{${H}
     const c=DB.caz('SCENPOST00001'); const out={};
     location.hash='#/caz/SCENPOST00001'; await w(500);
@@ -174,17 +174,39 @@ try {
     const prima=[...f().querySelector('.fbr__section').querySelectorAll('.fbr__q')].map(q=>q.querySelector('.fbr__label').textContent+':'+[...q.querySelectorAll('option')].map(o=>o.textContent).filter(Boolean).join('/'));
     const checks0=f().querySelectorAll('.fbr__checks').length;
     const da=[...f().querySelectorAll('select')].find(s=>s.getAttribute('aria-label').startsWith('Au fost identificate')); da.value='Da'; da.dispatchEvent(new Event('change')); await w(250);
-    const alte=[...f().querySelectorAll('.fbr__checks')].pop().innerText.split('\\n').filter(Boolean);
+    const alte=[...f().querySelectorAll('.fbr__q')].find(x=>x.querySelector('.fbr__label').textContent.startsWith('Bifați vulnerabilitatea')).querySelector('.fbr__checks').innerText.split('\\n').filter(Boolean);
     return {out, titluri, prima, checks0, checks1:f().querySelectorAll('.fbr__checks').length, alte}; })()`);
-  check('EC: each risk shows its form (CSD for disadvantaged/at-risk child), none for refugee',
+  check('EC: each risk shows its form (CSD for disadvantaged/at-risk child), refugee included',
     r.out['Copil cu dizabilități']==='ec-cd' && r.out['Copil în situație defavorizată']==='ec-csd' && r.out['Copil în situație de risc']==='ec-csd'
-    && r.out['Dizabilitate și etate']==='ec-de' && r.out['Violență în familie']==='ec-vf' && r.out['Venituri Mici']==='ec-vm' && r.out['Refugiat']==='', r);
-  check('EC VM: 5 situation sections, each followed by needs, then PIA, other risks, conclusions',
-    r.titluri.length === 13 && r.titluri[0] === 'Situații de dificultate aferente veniturilor'
-    && r.titluri[1] === 'Necesitățile beneficiarului în raport cu situațiile de dificultate stabilite'
-    && r.titluri.slice(10).join('|') === 'Recomandări de măsuri de intervenție propuse pentru PIA|Alte riscuri de vulnerabilitate|Concluziile managerului de caz și ale membrilor EMD', r);
-  check('EC: rows are placeholders Test 1/Test 2 with S-a stabilit / Nu-i aplicabil', r.prima.join('|') === 'Test 1:S-a stabilit/Nu-i aplicabil|Test 2:S-a stabilit/Nu-i aplicabil', r);
-  check('EC: other vulnerabilities list appears only after Da', r.checks1 === r.checks0 + 1 && r.alte.length === 7 && r.alte[1] === 'Victimă a infracțiunii', r);
+    && r.out['Dizabilitate și etate']==='ec-de' && r.out['Violență în familie']==='ec-vf' && r.out['Venituri Mici']==='ec-vm' && r.out['Refugiat']==='ec-ref', r);
+  check('EC VM: declared income, 5 evaluation sections, measures, other risks, conclusions',
+    r.titluri.join('|') === 'Familia și veniturile declarate|1. Familia, veniturile și cheltuielile|2. Ocuparea și integrarea în muncă a beneficiarului|3. Sănătatea (se consemnează limitările observabile, fără diagnostic)|4. Locuința și gospodăria|5. Alimentația|Măsuri de asistență recomandate|Alte riscuri de vulnerabilitate|Concluziile managerului de caz și ale membrilor EMD', r);
+  check('EC: other vulnerabilities list appears only after Da', r.checks1 === r.checks0 + 1 && r.alte.join('|') === 'Dizabilitate și/sau etate|Copil cu dizabilități|Copil în situație defavorizată|Refugiat|Copil în situație de risc|Violență în familie|Victima infracțiunilor', r);
+
+  // Complex Evaluation: no placeholders, every risk of the lists exists in the nomenclature
+  r = await evaluate(`(()=>{ const ec=DB.formulareOrdin.filter(t=>t.document==='EC'); const q=t=>t.sections.flatMap(s=>s.questions);
+    return { test: ec.flatMap(t=>q(t).flatMap(x=>[x.text,...x.options.map(o=>o.text)])).filter(x=>/^Test \\d/.test(x)), gol: ec.filter(t=>q(t).some(x=>/^Alegere|^Da/.test(x.type)&&x.options.length<1)).length,
+      dna: ec.map(t=>t.id+':'+q(t).filter(x=>x.options.map(o=>o.text).join()==='Da,Nu,Nu este aplicabil').length).join(), masuri: ec.map(t=>q(t).find(x=>x.text==='Se propune').options.length).join(),
+      riscuri:[...new Set(ec.flatMap(t=>q(t).filter(x=>x.effect).flatMap(x=>x.options.map(o=>o.risc))))].filter(x=>!ScreenCasesProd.NOM.vulnerabilitate.includes(x)) }; })()`);
+  check('EC: no "Test 1/Test 2" left, question and measure counts of the documents', !r.test.length && !r.gol && r.dna === 'ec-cd:28,ec-csd:35,ec-de:24,ec-vf:51,ec-vm:32,ec-ref:33' && r.masuri === '23,22,25,15,16,13', r);
+  check('EC: every other vulnerability can be added as a risk', !r.riscuri.length, r);
+
+  // Complex Evaluation: fields that depend on an answer, two levels deep
+  r = await evaluate(`(async()=>{${H}
+    const f=()=>document.querySelector('[data-formular="ec-vm"]'); const q=t=>[...f().querySelectorAll('.fbr__q')].filter(x=>x.querySelector('.fbr__label span').textContent===t);
+    const set=async(t,v)=>{const s=q(t)[0].querySelector('select'); s.value=v; s.dispatchEvent(new Event('change')); await w(200);}; const o={};
+    const P='Familia primește prestații sociale la data evaluării?';
+    o.nimic=q('Se bifează').length+q('Alte prestații').length; await set(P,'Da'); o.da=q('Se bifează').length;
+    [...q('Se bifează')[0].querySelectorAll('label.check')].find(l=>l.textContent.trim()==='Alte prestații').querySelector('input').click(); await w(200); o.alte=q('Alte prestații').length;
+    await set(P,'Nu'); o.nu=q('Se bifează').length+q('Alte prestații').length;
+    o.nr0=q('Număr').length; await set('În familie sunt adulți apți de muncă care nu au niciun venit?','Da'); o.nr1=q('Număr').length; o.tip=q('Număr')[0].querySelector('input').type;
+    const c=DB.caz('SCENPOST00001'); c.evalComplexa={risks:[{den:'Dizabilitate și etate',confirmed:true,interventionMeasures:[]}],emd:[]}; tab('Inițiere caz'); await w(150); tab('Evaluare complexă'); await w(250);
+    document.querySelector('[data-formular="ec-de"] .card__head').click(); await w(250); const g=()=>[...document.querySelectorAll('[data-formular="ec-de"] .fbr__q')]; const gq=t=>g().find(x=>x.querySelector('.fbr__label span').textContent===t);
+    o.singura0=!!gq('Persoana locuiește singură?'); const s=gq('Persoana locuiește cu membrii familiei?').querySelector('select'); s.value='Nu'; s.dispatchEvent(new Event('change')); await w(200); o.singura1=!!gq('Persoana locuiește singură?');
+    const h=g().find(x=>x.querySelector('.fbr__label span').textContent.startsWith('Există riscul ca persoana')); o.sugestie=h.querySelector('.fbr__tip').textContent; return o; })()`);
+  check('EC: a list and its "other" field show on Da and both hide on Nu', r.nimic === 0 && r.da === 1 && r.alte === 1 && r.nu === 0, r);
+  check('EC: a count is asked only on Da', r.nr0 === 0 && r.nr1 === 1 && r.tip === 'number', r);
+  check('EC: "lives alone" only when not living with the family; the instruction is a tooltip', !r.singura0 && r.singura1 && r.sugestie.startsWith('Dacă DA, se evaluează riscul'), r);
 
   // Every form except VF (which has "X. Riscul evaluat") ends with the assessed risk level, single choice
   const rn = await evaluate(`(async()=>{${H}
