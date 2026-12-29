@@ -199,7 +199,7 @@ var ScreenPlatforma = (function () {
           UI.field({ label: 'Email', obligatoriu: true, value: d.email,
             placeholder: 'nume.prenume@social.gov.md',
             oninput: function (e) { d.email = e.target.value; } }),
-          UI.field({ label: 'Titlu de muncă', tip: 'select', value: d.titlu,
+          UI.field({ label: 'Funcția', tip: 'select', value: d.titlu,
             placeholder: 'Selectează ...',
             optiuni: ['Specialist protecția drepturilor copilului', 'Asistent social',
                       'Șef serviciu asistență socială', 'Manager serviciu',
@@ -302,7 +302,7 @@ var ScreenPlatforma = (function () {
         UI.dlItem('IDNP', u.idnp),
         UI.dlItem('Email', u.email),
         UI.dlItem('Telefon', u.telefon || '—'),
-        UI.dlItem('Titlu de muncă', u.titlu),
+        UI.dlItem('Funcția', u.titlu),
         UI.dlItem('Adresa', u.adresa)
       ]),
       el('div.mt-16', el('button.btn.btn--sm', {

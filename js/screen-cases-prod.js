@@ -546,7 +546,7 @@ var ScreenCasesProd = (function () {
   var stL = {
     q: '', deLa: '', panaLa: '',
     stari: ['Activ'], etape: [],
-    localitate: '', manager: '', risc: '',
+    localitate: '', manager: '', functii: [], risc: '',
     selectate: [],
     pagina: 1, marimePagina: 10,
     meniu: null            /* selectorul deschis: 'stari', 'etape', 'localitate'... */
@@ -578,6 +578,8 @@ var ScreenCasesProd = (function () {
     var rr = function () { deseneazaLista(root); };
     ES.leaga(stL, rr, '#/cazuri');
     ES.randeaza(root, function () {
+      var functii = functiileCuCazuri();
+      stL.functii = stL.functii.filter(function (f) { return functii.indexOf(f) !== -1; });
       var randuri = DB.cazuri.filter(filtreaza);
       var pag = ES.pagineaza(randuri);
       var azi = UI.acum().slice(0, 10);
@@ -628,6 +630,11 @@ var ScreenCasesProd = (function () {
           ales: stL.manager ? [ stL.manager ] : [],
           optiuni: DB.utilizatori.map(function (u) { return { value: u.id, text: u.nume }; }),
           schimba: function (v) { stL.manager = v[0] || ''; }
+        }),
+        ES.campSelector('Funcția', {
+          cheie: 'functii', cautare: true, ales: stL.functii,
+          optiuni: functii.map(function (x) { return { value: x, text: x }; }),
+          schimba: function (v) { stL.functii = v; }
         }),
         ES.campSelector('Riscuri de vulnerabilitate', {
           cheie: 'risc', unic: true,
@@ -720,6 +727,17 @@ var ScreenCasesProd = (function () {
     return out;
   }
 
+  /* Funcția managerului curent al cazului, din cartela lui de utilizator: la transfer, cazul trece
+     la funcția noului manager. */
+  function functiaCaz(c) { return DBPlatforma.functiaManagerului(c.manager); }
+
+  /* Filtrul „Funcția" oferă doar funcțiile managerilor de caz care au cazuri. */
+  function functiileCuCazuri() {
+    var out = [];
+    DB.cazuri.forEach(function (c) { var f = functiaCaz(c); if (f && out.indexOf(f) === -1) out.push(f); });
+    return out.sort(function (a, b) { return a.localeCompare(b, 'ro'); });
+  }
+
   function filtreaza(c) {
     if (stL.q) {
       var hay = [c.id, c.idnp, c.beneficiar].join(' ').toLowerCase();
@@ -731,6 +749,7 @@ var ScreenCasesProd = (function () {
     if (stL.etape.length && stL.etape.indexOf(DB.etapaDen(c)) === -1) return false;
     if (stL.localitate && c.localitateASC !== stL.localitate) return false;
     if (stL.manager && c.manager !== stL.manager) return false;
+    if (stL.functii.length && stL.functii.indexOf(functiaCaz(c)) === -1) return false;
     if (stL.risc) {
       var are = (c.vulnerabilitati || []).some(function (v) {
         var d = DB.vuln(v.id); return d && d.den === stL.risc;
