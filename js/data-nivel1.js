@@ -140,13 +140,11 @@
         revisionVersion: 2, revisionDate: '2026-07-02', hasEmergencyIntervention: false,
         risks: [
           { den: 'Persoană vârstnică fără sprijin', confirmed: true, hasAnyActiveMeasures: true, interventionMeasures: [
-            { name: 'Centru de zi', type: 'Referire la servicii sociale', managementType: 'Personal',
-              responsabilPIA: 'Manager de caz în serviciu', locationName: 'STAS Bălți', from: '2026-02-14', to: '2027-02-14',
-              status: 'Referit', revisionMeasureComment: 'Prezență constantă, stare generală ameliorată.',
-              istoricComentarii: [
-                { version: 1, author: 'Vadim Ciobanu', createdAt: '2026-05-14', body: 'Prima monitorizare — beneficiarul se adaptează bine.' },
-                { version: 'Elaborare PIA', author: 'Vadim Ciobanu', createdAt: '2026-02-10', body: 'Măsură inclusă în PIA.' }
-              ] }
+            /* cele două servicii la care e referit cazul, fiecare cu dosarul lui PIS */
+            { type: 'Referire la servicii sociale', locationName: 'Centru de zi pentru persoane vârstnice', pis: 'REF-2026-0088',
+              tipManagement: 'Personal', statut: 'Referit', deLa: '2026-07-10', panaLa: '2027-07-10', istoricComentarii: [] },
+            { type: 'Referire la servicii sociale', locationName: 'Serviciul de îngrijire socială la domiciliu', pis: 'REF-2026-0095',
+              tipManagement: 'Personal', statut: 'Referit', deLa: '2026-07-27', panaLa: '2027-07-27', istoricComentarii: [] }
           ]}
         ] },
       sesizari: [ { data: '2026-01-19', categorie: 'Persoană vârstnică fără îngrijire', autor: 'u4', faza: 'Inițiere caz' } ],

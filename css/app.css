@@ -715,6 +715,8 @@ details.masura > summary.masura__head::after { content: '⌄'; color: var(--ink-
 details.masura[open] > summary.masura__head::after { content: '⌃'; }
 details.masura:not([open]) > summary.masura__head { border-radius: var(--r); }
 .masura__k { font-size: 13px; margin-bottom: 5px; color: var(--ink-700); }
+.masura__evaluare { margin-top: 14px; }
+.masura__evaluare h3 { font-size: 14px; font-weight: 650; margin: 0 0 6px; }
 .masura--form .masura__head { background: var(--brand-50); }
 .masura__ist { margin-top: 10px; border: 1px solid var(--line-2); border-radius: var(--r-sm); }
 .masura__ist > summary { cursor: pointer; padding: 8px 12px; font-size: 13px; list-style: none; }
