@@ -1908,8 +1908,7 @@ var ScreenCaseProd = (function () {
     if (key === 'tiparire' || key === 'tiparireEtapa') {
       rr();
       RaportCaz.caz(c, { etapa: key === 'tiparireEtapa' ? st.tab : null,
-        gospodarie: gospodariaCazului(c), rude: rudeDinApel(c), monitorizareNoua: st.monitorizareNoua,
-        istoricSemnaturi: st.istoricSemnaturi, istoricSuspendari: st.istoricSusp });
+        gospodarie: gospodariaCazului(c), rude: rudeDinApel(c), monitorizareNoua: st.monitorizareNoua });
       return;
     }
     rr();

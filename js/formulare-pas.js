@@ -308,23 +308,22 @@ var FormularePas = (function () {
     return { name: t.name, randuri: randuri };
   }
 
-  /* Formularele unui risc (den) sau cele fără risc (den = null), pentru raportul tipărit:
-     toate întrebările vizibile, cu răspunsul lor; sub = sub-alegerile unei opțiuni bifate. */
-  function raport(c, pas, den) {
-    return aplicabile(c, pas).filter(function (t) { return riscFormular(c, t, pas) === den; }).map(function (t) {
+  /* Formularele pasului, pentru raportul tipărit: toate întrebările vizibile, ca perechi
+     [întrebare, răspuns]; sub-alegerile unei opțiuni bifate stau după ea. */
+  function raport(c, pas) {
+    return aplicabile(c, pas).map(function (t) {
       var R = ((c.formulare || {})[cheieRasp(t)] || {}).raspunsuri || {};
-      return { name: t.name, sectiuni: parti(t).map(function (s) {
-        return { parte: s.parte, titlu: s.titlu, intrebari: s.questions.filter(function (q) {
+      return { name: t.name, completat: areRaspunsuri(c, t), sectiuni: parti(t).map(function (s) {
+        return { titlu: s.titlu, intrebari: s.questions.filter(function (q) {
           return vizibila(q, R) && !subOptiune(t, q);
         }).map(function (q) {
           var v = R[q.id];
-          var lista = Array.isArray(v) ? v : v === undefined || v === '' ? [] : [ q.type === 'Data' ? UI.dataRo(v) : String(v) ];
-          return { text: q.text, val: lista.map(function (x) {
-            var sub = q.type === 'Alegere multipla' ? subIntrebari(t, q, x) : [];
-            return { text: x, sub: sub.length ? sub.reduce(function (a, y) { return a.concat(R[y.id] || []); }, []) : null };
-          }) };
+          return [ q.text, Array.isArray(v) ? v.map(function (x) {
+            var sub = subIntrebari(t, q, x).reduce(function (a, y) { return a.concat(R[y.id] || []); }, []);
+            return sub.length ? x + ': ' + sub.join(', ') : x;
+          }) : q.type === 'Data' && v ? UI.dataRo(v) : v ];
         }) };
-      }) };
+      }).filter(function (s) { return s.intrebari.length; }) };
     });
   }
 
