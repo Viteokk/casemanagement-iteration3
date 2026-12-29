@@ -397,7 +397,7 @@ var ScreenCasePis = (function () {
   function panouPasReferire(caz, pas, rerender) {
     var r = caz.referire;
     var corp = el('div.card__body');
-    var card = el('div.card', { 'data-pas-referire': pas.den }, [ el('div.card__head', el('h2', pas.den)), corp ]);
+    var card = el('div.card', [ el('div.card__head', el('h2', pas.den)), corp ]);
 
     function avanseaza(pasNou, textIstoric) {
       r.pas = pasNou;

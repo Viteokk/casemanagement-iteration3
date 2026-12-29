@@ -313,28 +313,6 @@ var Semnatura = (function () {
     return lista.every(function (r) { return r.optional || r.confirmare || !!semnaturaPentru(s, r.cheie); });
   }
 
-  function stareText(ev, randuri) {
-    var s = stareSemnare(ev);
-    return s.finalizat ? 'Finalizat' : complet(ev, randuri) ? 'Semnat, nefinalizat'
-      : s.semnaturi.length ? 'Semnat parțial' : 'Nesemnat';
-  }
-  function randuriAfisate(s, randuri) {
-    return s.finalizat || !randuri
-      ? s.semnaturi.map(function (x) { return { x: x, nume: x.nume, calitate: x.calitate }; })
-      : randuri.map(function (r) { return { r: r, x: semnaturaPentru(s, r.cheie), nume: r.nume, calitate: r.calitate }; });
-  }
-
-  /* Aceleași rânduri, pentru raportul tipărit: imaginea semnăturii sau textul confirmării electronice. */
-  function raport(ev, randuri) {
-    var s = stareSemnare(ev);
-    return { versiune: s.versiune, stare: randuri ? stareText(ev, randuri) : '', finalizatLa: s.finalizat ? s.finalizatLa : null, finalizatDe: s.finalizatDe,
-      randuri: randuriAfisate(s, randuri).map(function (a) {
-        var x = a.x || {};
-        return { nume: x.nume || a.nume, idnp: x.idnp, calitate: x.calitate || a.calitate, imagine: x.semnatura,
-                 confirmare: x.confirmare ? textConfirmare(x) : '' };
-      }) };
-  }
-
   /* ---------- secțiunea de semnare de la finalul etapei ---------- */
   function sectiune(opt) {
     // opt: { caz, ev, formular, rr, jurnal(tip, titlu, campuri), semnatari: [...],
@@ -413,8 +391,10 @@ var Semnatura = (function () {
       setA();
     }
 
-    var stare = stareText(ev, randuri);
-    var badge = el('span.badge.badge--' + { 'Finalizat': 'ok', 'Semnat, nefinalizat': 'info', 'Semnat parțial': 'warn', 'Nesemnat': 'mute' }[stare], stare);
+    var badge = s.finalizat ? el('span.badge.badge--ok', 'Finalizat')
+      : toate ? el('span.badge.badge--info', 'Semnat, nefinalizat')
+      : s.semnaturi.length ? el('span.badge.badge--warn', 'Semnat parțial')
+      : el('span.badge.badge--mute', 'Nesemnat');
 
     var body = el('div.card__body');
     if (s.finalizat) {
@@ -425,7 +405,9 @@ var Semnatura = (function () {
     }
 
     /* Un rând pentru fiecare semnatar; după finalizare, doar semnăturile aplicate. */
-    var afisate = randuriAfisate(s, randuri);
+    var afisate = s.finalizat
+      ? s.semnaturi.map(function (x) { return { x: x, nume: x.nume, calitate: x.calitate }; })
+      : randuri.map(function (r) { return { r: r, x: semnaturaPentru(s, r.cheie), nume: r.nume, calitate: r.calitate }; });
     body.appendChild(el('div.tablewrap', el('table.tbl', [
       el('thead', el('tr', [ el('th', 'Semnatar'), el('th', 'Calitatea'), el('th', '') ])),
       el('tbody', afisate.map(function (a) {
@@ -495,6 +477,6 @@ var Semnatura = (function () {
   }
 
   return { semneaza: semneaza, vezi: vezi, sectiune: sectiune, blocat: blocat, bandaBlocat: bandaBlocat,
-           semnatari: semnatari, complet: complet, raport: raport, confirma: confirma, campJurnal: campJurnal, notaConfirmare: notaConfirmare,
+           semnatari: semnatari, complet: complet, confirma: confirma, campJurnal: campJurnal, notaConfirmare: notaConfirmare,
            tabelSemnaturi: tabelSemnaturi };
 })();
