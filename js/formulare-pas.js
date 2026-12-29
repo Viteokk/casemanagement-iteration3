@@ -308,20 +308,20 @@ var FormularePas = (function () {
     return { name: t.name, randuri: randuri };
   }
 
-  /* Formularele pasului, pentru raportul tipărit: toate întrebările vizibile, ca perechi
-     [întrebare, răspuns]; sub-alegerile unei opțiuni bifate stau după ea. */
+  /* Formularele pasului, pentru raportul tipărit: toate întrebările vizibile, cu răspunsul
+     lor; sub-alegerile unei opțiuni bifate stau după ea ({ inceput } = încă nealese). */
   function raport(c, pas) {
     return aplicabile(c, pas).map(function (t) {
       var R = ((c.formulare || {})[cheieRasp(t)] || {}).raspunsuri || {};
-      return { name: t.name, completat: areRaspunsuri(c, t), sectiuni: parti(t).map(function (s) {
+      return { name: t.name, sectiuni: parti(t).map(function (s) {
         return { titlu: s.titlu, intrebari: s.questions.filter(function (q) {
           return vizibila(q, R) && !subOptiune(t, q);
         }).map(function (q) {
           var v = R[q.id];
-          return [ q.text, Array.isArray(v) ? v.map(function (x) {
-            var sub = subIntrebari(t, q, x).reduce(function (a, y) { return a.concat(R[y.id] || []); }, []);
-            return sub.length ? x + ': ' + sub.join(', ') : x;
-          }) : q.type === 'Data' && v ? UI.dataRo(v) : v ];
+          return { text: q.text, lung: q.type === 'Text deschis', valoare: Array.isArray(v) ? v.map(function (x) {
+            var subs = subIntrebari(t, q, x), alese = subs.reduce(function (a, y) { return a.concat(R[y.id] || []); }, []);
+            return alese.length ? x + ': ' + alese.join(', ') : subs.length ? { inceput: x + ': ' } : x;
+          }) : q.type === 'Data' && v ? UI.dataRo(v) : v };
         }) };
       }).filter(function (s) { return s.intrebari.length; }) };
     });

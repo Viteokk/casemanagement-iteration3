@@ -1,6 +1,7 @@
 // Headless e2e: the printed report of the case (Level 1) and of the PIS dossier.
 // Content and order as on the platform (case-management-print, case-pis-print).
-// Stage print: empty fields show "—". Full print: empty fields left out.
+// Empty fields have blank writing lines (3 for long text), empty table cells are blank, no "—".
+// The full print is the stages reached, one after another, each as on its own print.
 // Usage: node tools/e2e-raport-tiparit.mjs [baseUrl] [pdfDir]   (server must be running; pdfDir keeps the PDFs)
 import { spawn, execFileSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -45,10 +46,18 @@ const H = `const w=ms=>new Promise(r=>setTimeout(r,ms));
   const report=async t=>{window.__p=0; window.print=()=>{window.__p++;}; await act(t); for(let i=0;i<30&&!window.__p;i++) await w(100);
     const r=document.getElementById('raport-tiparit'); const all=s=>[...r.querySelectorAll(s)].map(x=>norm(x.textContent));
     return {prints:window.__p, modal:!document.getElementById('modal-root').hidden, h1:all('h1'), h2:all('h2'), h3:all('h3'), h4:all('h4'), h5:all('h5'), p:all('p'), th:[...r.querySelectorAll('thead')].map(x=>[...x.querySelectorAll('th')].map(y=>y.textContent).join('|')),
-      pairs:[...r.querySelectorAll('.raport__rand')].map(x=>[x.children[0].textContent,x.children[1].textContent]), rows:[...r.querySelectorAll('tbody tr')].map(x=>[...x.children].map(y=>y.textContent)), text:norm(r.textContent),
-      blank:[...r.querySelectorAll('.raport__v,td')].filter(x=>!x.textContent.trim()).length, extra:r.querySelectorAll('input,select,textarea,button,svg,img,.badge,details,header,footer').length};};`;
+      pairs:[...r.querySelectorAll('.raport__rand')].map(x=>[x.children[0].textContent,x.children[1].textContent,x.children[1].querySelectorAll('.raport__linie').length,!!x.closest('.raport__intrebari')]), rows:[...r.querySelectorAll('tbody tr')].map(x=>[...x.children].map(y=>y.textContent)), text:norm(r.textContent),
+      blank:[...r.querySelectorAll('.raport__v')].filter(x=>!x.textContent.trim()&&!x.querySelector('.raport__linie')).length+[...r.querySelectorAll('td')].filter(x=>/^$|:\\s*$/.test(x.textContent)&&!x.closest('.raport__rand--loc')).length,
+      dash:[...r.querySelectorAll('*')].filter(x=>!x.children.length&&/(^|\\s)—\\s*$/.test(x.textContent)).length, extra:r.querySelectorAll('input,select,textarea,button,svg,img,.badge,details,header,footer').length};};`;
 const val = (o, k) => (o.pairs.find(p => p[0] === k) || [])[1];
 const keys = o => o.pairs.map(p => p[0]).join('|');
+const plain = o => o.pairs.filter(p => !p[3]).map(p => p[0]).join('|');
+// fields that are text areas on screen; the open questions of the forms are added below
+const LONG = ['Comentarii', 'Opinia beneficiarului', 'Intervenție de criză', 'Concluzii', 'Detalii', 'Comentariu'];
+let OPEN = [];
+// empty = blank lines, filled = none (a started value has one line after it)
+const wrongLines = o => o.pairs.filter(([k, v, n, form]) => v.trim() ? n && !/(: | - )$/.test(v) : n !== ((form ? OPEN : LONG).includes(k) ? 3 : 1));
+const line = (o, k) => { const x = o.pairs.find(p => p[0] === k); return !!x && x[1] === '' && x[2] > 0; };
 
 const pdf = async name => {
   const r = await send('Page.printToPDF', { preferCSSPageSize: true, printBackground: true });
@@ -59,13 +68,14 @@ const pdf = async name => {
   return { pages, size: execFileSync('pdfinfo', [file]).toString().match(/Page size:\s+(.*)/)[1] };
 };
 // what the simplified report must not have
-const REMOVED = /Generat la|Pagina \d|eSocial|Cartela beneficiarului|Componența EMD|Acordul de prelucrare|Semnătura|Semnatar|Istoric semnături|Istoric suspendări|Caz suspendat|Istoric comentarii|Responsabil de activitatea PIA/;
+const REMOVED = /Generat la|Pagina \d|eSocial|Cartela beneficiarului|Componența EMD|Acordul de prelucrare|Semnătura|Semnatar|Istoric semnături|Istoric suspendări|Caz suspendat|Istoric comentarii|Responsabil de activitatea PIA|Formularul nu a fost completat|Nu a fost specificat/;
 const HEADINGS = ['Inițiere caz', 'Evaluare inițială', 'Evaluare complexă', 'Elaborare PIA', 'Monitorizare și revizuire PIA', 'Închiderea cazului', 'Referire', 'Evaluare în serviciu', 'Elaborare PIS',
   'Monitorizare și revizuire PIS', 'Antetul Cazului', 'Informație generală'];
 const common = (n, r, p, title, h2) => {
   check(n + ': browser dialog opens once, no modal', r.prints === 1 && !r.modal, [r.prints, r.modal]);
   check(n + ': title, header block and stage headings', r.h1.join() === title && r.h2.join() === h2.join(), [r.h1, r.h2]);
   check(n + ': nothing beyond the platform print', !REMOVED.test(r.text) && r.extra === 0 && r.blank === 0, [r.text.match(REMOVED), r.extra, r.blank]);
+  check(n + ': empty fields have writing lines, no "—"', r.dash === 0 && !wrongLines(r).length, [r.dash, wrongLines(r)]);
   if (p) check(n + ': A4, no footer, no page ends with a stage heading', /A4/.test(p.size) && p.pages.every(t => !/Pagina \d+/.test(t) && !HEADINGS.includes(t.trim().split('\n').pop().trim()) && !/^G-\d+ · /.test(t.trim().split('\n').pop().trim())), [p.size, p.pages.map(t => t.trim().split('\n').pop())]);
 };
 
@@ -80,6 +90,8 @@ try {
   await send('Page.enable');
   await send('Page.navigate', { url: BASE + '/' });
   await sleep(1500);
+
+  OPEN = await evaluate(`return DB.formulareOrdin.flatMap(t=>t.sections.flatMap(s=>s.questions)).filter(q=>q.type==='Text deschis').map(q=>q.text)`);
 
   // ------------------------------------------------------------ Level 1, empty data
   await evaluate(`await open('#/caz/7HQ2M4XKPVDNL'); const c=DB.caz('7HQ2M4XKPVDNL'); window.__orig=JSON.stringify(c);
@@ -98,24 +110,28 @@ try {
     'Monitorizare și revizuire PIA': ['Detalii Monitorizare și Revizuire,Sărăcie extremă,Membrii gospodăriei', 'Tip măsură|Prestator|Tip Management de caz|Perioada|Comentarii'],
     'Închiderea cazului': ['', 'Data închiderii|Motivul închiderii|Concluzii']
   };
-  let r, p;
+  let r, p, stages = '';
   for (const s of L1) {
     r = await evaluate(`await tab(${JSON.stringify(s)}); return await report('Tipărire etapă');`);
     p = await pdf('nivel1-gol-' + slug(s));
     const n = 'L1 stage empty, ' + s;
     common(n, r, p, 'Raport de caz', ['Antetul Cazului', s]);
-    check(n + ': sections and fields of the platform print, in its order', r.h3.join() === EMPTY[s][0] && keys(r) === HEAD1 + '|' + EMPTY[s][1], [r.h3, keys(r)]);
-    check(n + ': empty fields show "—"', r.pairs.slice(5).some(q => q[1] === '—'), r.pairs);
-    if (s === 'Evaluare inițială') check(n + ': unfilled form is one line, no questions', r.p.filter(x => x === 'Formularul nu a fost completat.').length === r.h4.length && r.h4.length > 0 && r.h5.length === 0, [r.p, r.h4, r.h5]);
+    check(n + ': sections and fields of the platform print, in its order', r.h3.join() === EMPTY[s][0] && plain(r) === HEAD1 + '|' + EMPTY[s][1], [r.h3, plain(r)]);
+    if (s !== 'Închiderea cazului') stages += '|' + r.pairs.slice(5).map(q => q[0]).join('|');
+    if (s === 'Evaluare inițială') {
+      const f = await evaluate(`return FormularePas.aplicabile(DB.caz('7HQ2M4XKPVDNL'),'InitialEvaluation').map(t=>[t.name,t.sections.flatMap(s=>s.questions).filter(q=>!q.conditional).map(q=>q.text)])`);
+      check(n + ': unfilled form prints all its visible questions, blank', f.length > 0 && r.h4.join() === f.map(x => x[0]).join() && r.pairs.filter(q => q[3]).map(q => q[0]).join('|') === f.flatMap(x => x[1]).join('|') && r.pairs.filter(q => q[3]).every(q => q[1] === ''), [f, r.h4]);
+    }
     if (s === 'Evaluare complexă') check(n + ': risk with its state', r.h4.join() === 'Violență în familieConfirmat', r.h4);
-    if (/^Monitorizare/.test(s)) check(n + ': no revision yet, missing provider', r.p.includes('Nu s-a efectuat nicio monitorizare și revizuire') && val(r, 'Prestator') === 'Nu a fost specificat', [r.p, r.pairs]);
+    if (/^Monitorizare/.test(s)) check(n + ': no revision yet, line for the missing provider', r.p.includes('Nu s-a efectuat nicio monitorizare și revizuire') && line(r, 'Prestator'), [r.p, r.pairs]);
   }
   r = await evaluate(`DB.caz('7HQ2M4XKPVDNL').interventieCriza=false; await tab('Elaborare PIA'); return await report('Tipărire etapă');`);
   check('L1 stage empty: a field hidden by its condition is not printed', val(r, 'Intervenție de criză') === undefined, r.pairs);
-  r = await evaluate(`return await report('Tipărire');`);
+  r = await evaluate(`DB.caz('7HQ2M4XKPVDNL').interventieCriza=true; return await report('Tipărire');`);
   p = await pdf('nivel1-gol-complet');
   common('L1 full empty', r, p, 'Raport de caz', ['Antetul Cazului', ...L1.slice(0, 5)]);
-  check('L1 full empty: empty fields left out', !/—/.test(r.text) && ['Ora completării', 'Data completării', 'Perioada'].every(k => val(r, k) === undefined) && !r.h3.some(x => /^(Persoana de contact|Detaliile evaluării|Detalii planului)/.test(x)), [r.text, r.h3]);
+  check('L1 full empty: the stages reached, each with the fields of its own print, header once', keys(r) === HEAD1 + stages, [keys(r), stages]);
+  stages = '';
 
   // ------------------------------------------------------------ Level 1, filled data
   await evaluate(`const c=DB.caz('7HQ2M4XKPVDNL'); const o=JSON.parse(window.__orig); Object.keys(c).forEach(k=>delete c[k]); Object.assign(c,o);
@@ -143,6 +159,7 @@ try {
     p = await pdf('nivel1-completat-' + slug(s));
     const n = 'L1 stage filled, ' + s;
     common(n, r, p, 'Raport de caz', ['Antetul Cazului', s]);
+    if (s !== 'Închiderea cazului') stages += '|' + r.pairs.slice(5).map(q => q[0]).join('|');
     check(n + ': entered values are printed', expected[s].every(v => r.text.includes(v)), [expected[s].filter(v => !r.text.includes(v)), r.text]);
     if (s === 'Evaluare inițială') check(n + ': household is one table, no crisis row', r.th.includes('Nume, prenume|IDNP/BP/EC|Data nașterii|Sex|Statut ocupațional|În gospodărie din') && val(r, 'Intervenție de criză') === undefined, r.th);
     if (s === 'Evaluare complexă') check(n + ': measures only for the confirmed risk, no form', r.pairs.length === 5 + 2 + 2 && !/Formular/.test(r.text), r.pairs);
@@ -151,19 +168,32 @@ try {
   r = await evaluate(`return await report('Tipărire');`);
   p = await pdf('nivel1-completat-complet');
   common('L1 full filled', r, p, 'Raport de caz', ['Antetul Cazului', ...L1.slice(0, 5)]);
-  check('L1 full filled: values of every stage, no empty field', L1.slice(0, 5).every(s => expected[s].every(v => r.text.includes(v))) && !r.pairs.some(q => q[1] === '—'), r.pairs.filter(q => q[1] === '—'));
+  check('L1 full filled: values of every stage, same fields as the stage prints', L1.slice(0, 5).every(s => expected[s].every(v => r.text.includes(v))) && keys(r) === HEAD1 + stages, [keys(r), stages]);
 
   // ------------------------------------------------------------ Level 1, partly filled form
   r = await evaluate(`const c=DB.caz('7HQ2M4XKPVDNL'); const t=FormularePas.aplicabile(c,'InitialEvaluation')[0]; const q=t.sections[0].questions.find(x=>!x.conditional&&x.options&&x.options.length)||t.sections[0].questions[0];
     const v=q.options&&q.options.length?q.options[0].text:'Răspuns'; c.formulare={[t.cheieRasp||t.id]:{raspunsuri:{[q.id]:q.type==='Alegere multipla'?[v]:v}}}; await tab('Evaluare inițială'); const o=await report('Tipărire etapă'); o.q=q.text; o.v=v;
     o.hidden=t.sections.flatMap(s=>s.questions).filter(x=>x.conditional&&x.dependsOn!==q.id).map(x=>x.text).filter(x=>!t.sections.some(s=>s.questions.some(y=>!y.conditional&&y.text===x))); return o;`);
   await pdf('nivel1-formular-partial');
-  check('Partly filled form: the answer, "—" for the rest, hidden questions left out', val(r, r.q) === r.v && r.pairs.filter(q => q[1] === '—').length > 5 && !r.pairs.some(q => r.hidden.includes(q[0])), [r.q, r.v, r.pairs.slice(9)]);
+  common('Partly filled form', r, null, 'Raport de caz', ['Antetul Cazului', 'Evaluare inițială']);
+  check('Partly filled form: the answer, lines for the rest, hidden questions left out', val(r, r.q) === r.v && r.pairs.filter(q => q[3] && q[1] === '').length > 5 && !r.pairs.some(q => r.hidden.includes(q[0])), [r.q, r.v, r.pairs.slice(9)]);
+  r = await evaluate(`const c=DB.caz('7HQ2M4XKPVDNL'); c.evalInit.risks=['Victima infracțiunilor']; const t=FormularePas.aplicabile(c,'InitialEvaluation')[0]; const all=t.sections.flatMap(s=>s.questions);
+    const q=all.find(x=>x.type==='Alegere multipla'&&all.some(y=>y.conditional&&y.dependsOn===x.id)); const sub=all.find(y=>y.conditional&&y.dependsOn===q.id); const opt=q.options.find(o=>o.text===sub.dependsValue||o.id===sub.dependsValue)||{text:sub.dependsValue};
+    c.formulare={[t.cheieRasp||t.id]:{raspunsuri:{[q.id]:[opt.text]}}}; await tab('Evaluare inițială'); const o=await report('Tipărire etapă'); o.q=q.text; o.v=opt.text; return o;`);
+  await pdf('nivel1-sub-alegere-goala');
+  check('Partly filled form: a ticked option with no sub-choice has a line after it', r.pairs.some(q => q[0] === r.q && q[1] === r.v + ': ' && q[2] === 1), [r.q, r.v, r.pairs.filter(q => q[0] === r.q)]);
+  r = await evaluate(`const m=DB.caz('7HQ2M4XKPVDNL').pia.risks[0].interventionMeasures[0]; m.panaLa=''; await tab('Elaborare PIA'); return await report('Tipărire etapă');`);
+  check('Period without an end: a line after the start date', r.pairs.some(q => q[0] === 'Perioada' && q[1] === '01.07.2026 - ' && q[2] === 1), r.pairs);
+  await send('Emulation.setEmulatedMedia', { media: 'print' });
+  r = await evaluate(`await tab('Evaluare inițială'); await report('Tipărire etapă'); const css=(s,k)=>[...new Set([...document.querySelectorAll('#raport-tiparit '+s)].map(x=>getComputedStyle(x)[k]))].join();
+    return {h:Math.min(...[...document.querySelectorAll('#raport-tiparit .raport__linie')].map(x=>x.getBoundingClientRect().height)), border:css('.raport__linie','borderBottomStyle'), bg:css('.raport__linie','backgroundImage'), br:css('.raport__rand','breakInside')};`);
+  await send('Emulation.setEmulatedMedia', { media: '' });
+  check('Writing lines: 8 mm, solid border, no background, a field stays on one page', r.h >= 30 && r.h < 33 && r.border === 'solid' && r.bg === 'none' && r.br === 'avoid', r);
 
   // ------------------------------------------------------------ Level 1, a new monitoring being filled in
   await evaluate(`await tab('Monitorizare și revizuire PIA'); await act('Monitorizare și Revizuire'); await w(300);`);
   r = await evaluate(`return await report('Tipărire etapă');`);
-  check('L1 new monitoring, empty: "—" for date and channel', val(r, 'Versiunea') === '2' && val(r, 'Data completării') === '—' && val(r, 'Canal de monitorizare') === '—', r.pairs);
+  check('L1 new monitoring, empty: lines for date and channel', val(r, 'Versiunea') === '2' && line(r, 'Data completării') && line(r, 'Canal de monitorizare'), r.pairs);
   r = await evaluate(`const set=async(l,v)=>{const f=[...document.querySelectorAll('main .field')].find(x=>norm(x.querySelector('label').textContent).replace(/\\s*\\*$/,'')===l); const i=f.querySelector('input,select'); i.value=v; i.dispatchEvent(new Event('input',{bubbles:true})); i.dispatchEvent(new Event('change',{bubbles:true})); await w(100);};
     await set('Data completării','2026-10-20'); await set('Canal de monitorizare','La domiciliu'); return await report('Tipărire etapă');`);
   p = await pdf('nivel1-monitorizare-noua-completata');
@@ -177,7 +207,7 @@ try {
     location.hash='#/caz/'+c.id; await w(500); await tab('Evaluare inițială'); const o=await report('Tipărire etapă'); o.n=rude.length; o.g=c.gospodarie; return o;`);
   p = await pdf('nivel1-rude');
   check('L1 household: the one of the printed case', !!r.g && r.p.some(x => x.startsWith(r.g + ' · ')) && r.g !== 'G-000412', [r.g, r.p]);
-  check('L1 relatives: one table, narrative comment under each, "—" when empty', r.th[0] === 'Nume, prenume|IDNP|Rudenie față de beneficiar|Data nașterii|Sex|Etnia|Gradul de dizabilitate|Statut ocupațional|Reședința' && r.rows.filter(x => /^Comentariu narativ: /.test(x[0])).length === r.n && /Comentariu narativ: Sprijin zilnic\./.test(r.text) && /Comentariu narativ: —/.test(r.text), [r.n, r.th, r.rows]);
+  check('L1 relatives: one table, narrative comment under each, blank when empty', r.th[0] === 'Nume, prenume|IDNP|Rudenie față de beneficiar|Data nașterii|Sex|Etnia|Gradul de dizabilitate|Statut ocupațional|Reședința' && r.rows.filter(x => /^Comentariu narativ: /.test(x[0])).length === r.n && /Comentariu narativ: Sprijin zilnic\./.test(r.text) && r.rows.some(x => x[0] === 'Comentariu narativ: ') && r.blank === 0 && r.dash === 0, [r.n, r.th, r.rows]);
   r = await evaluate(`const c=DB.caz('7HQ2M4XKPVDNL'); const g=DB.gospodarii.find(x=>x.id==='G-000412'); const mb=g.membri; g.membri=Array.from({length:70},(_,i)=>({nume:'Nume'+i,prenume:'Prenume'+i,dataIntrare:'2026-01-01'}));
     await open('#/caz/7HQ2M4XKPVDNL'); await tab('Evaluare inițială'); const o=await report('Tipărire etapă'); window.__mb=()=>{g.membri=mb;}; return o;`);
   p = await pdf('nivel1-tabel-lung');
@@ -186,9 +216,9 @@ try {
     await open('#/caz/7HQ2M4XKPVDNL'); await tab('Închiderea cazului'); return await report('Tipărire etapă');`);
   check('L1 suspended case: the suspension is not printed', !/Suspenda|Imposibilitate/.test(r.text), r.text);
 
-  r = await evaluate(`const c=DB.caz('Z9KPLW6QYBFDC'); c.etapa='InitialEvaluation'; await open('#/caz/Z9KPLW6QYBFDC'); await tab('Evaluare inițială'); const o=await report('Tipărire etapă'); const f=await report('Tipărire'); o.f=f.h3; o.ft=f.text; return o;`);
+  r = await evaluate(`const c=DB.caz('Z9KPLW6QYBFDC'); c.etapa='InitialEvaluation'; await open('#/caz/Z9KPLW6QYBFDC'); await tab('Evaluare inițială'); const o=await report('Tipărire etapă'); o.lines=[...document.querySelectorAll('#raport-tiparit section')].find(x=>x.firstChild.textContent==='Membrii gospodăriei').querySelectorAll('.raport__linie').length; const f=await report('Tipărire'); o.f=f.h3; return o;`);
   await pdf('nivel1-fara-idnp');
-  check('L1 person without IDNP and household: messages on the stage print, no household on the full one', r.p.join('|') === 'Registrul nu a fost interogat: beneficiarul nu are IDNP.|—|Formularul nu a fost completat.' && r.h3.includes('Membrii gospodăriei') && !r.f.includes('Membrii gospodăriei') && /TMP-000031/.test(r.text) && !/—/.test(r.ft), [r.p, r.h3, r.f, r.ft]);
+  check('L1 person without IDNP and household: register message, a line for the household, also on the full print', r.p.join('|') === 'Registrul nu a fost interogat: beneficiarul nu are IDNP.' && r.h3.includes('Membrii gospodăriei') && r.f.includes('Membrii gospodăriei') && r.lines === 1 && /TMP-000031/.test(r.text) && r.dash === 0, [r.p, r.h3, r.f, r.lines]);
 
   // ------------------------------------------------------------ PIS
   const PIS = ['Referire', 'Evaluare în serviciu', 'Elaborare PIS', 'Monitorizare și revizuire PIS', 'Închiderea cazului'];
@@ -202,23 +232,25 @@ try {
     'Închiderea cazului': ['', /^Data execuției\|Motivul execuției\|Detalii$/]
   };
   await evaluate(`const p=DB.cazPis('REF-2026-0064'); p.etapa='Execution'; await open('#/casepis/REF-2026-0064');`);
+  stages = '';
   for (const s of PIS) {
     r = await evaluate(`await tab(${JSON.stringify(s)}); return await report('Imprimare etapă');`);
     p = await pdf('pis-completat-' + slug(s));
     const n = 'PIS stage, ' + s;
     common(n, r, p, 'Raport dosar PIS', ['Informație generală', s]);
     check(n + ': sections and fields of the platform print, in its order', r.h3.join() === ['Detalii despre beneficiar', PIS_FIELDS[s][0]].filter(Boolean).join() && keys(r).startsWith(HEAD2 + '|') && PIS_FIELDS[s][1].test(keys(r).slice(HEAD2.length + 1)), [r.h3, keys(r)]);
-    check(n + ': empty fields show "—"', /^Monitorizare/.test(s) ? val(r, 'Comentarii') === '—' && r.p.includes('Fără revizuire') : val(r, 'Detalii') === '—' || val(r, 'Comentariu') === '—', r.pairs);
+    if (s !== 'Referire') stages += '|' + r.pairs.slice(9).map(q => q[0]).join('|');
+    check(n + ': the fields not captured have lines', /^Monitorizare/.test(s) ? line(r, 'Comentarii') && r.p.includes('Fără revizuire') : line(r, 'Detalii') || line(r, 'Comentariu'), r.pairs);
     if (s === 'Elaborare PIS') check(n + ': values', val(r, 'Nume prenume executor') === 'Ana Popescu' && val(r, 'Data începerii') === '05.03.2026' && val(r, 'Frecvența') === '3', r.pairs);
   }
   r = await evaluate(`return await report('Imprimare');`);
   p = await pdf('pis-completat-complet');
   common('PIS full', r, p, 'Raport dosar PIS', ['Informație generală', ...PIS.slice(1)]);
-  check('PIS full: empty fields left out', !/—/.test(r.text.replace(/Informație.*?Evaluare în serviciu/, '')) && val(r, 'Comentariu') === undefined, r.pairs);
+  check('PIS full: the stages reached, each with the fields of its own print, header once', keys(r) === HEAD2 + stages, [keys(r), stages]);
   r = await evaluate(`await open('#/casepis/REF-2026-0088'); return await report('Imprimare etapă');`);
   p = await pdf('pis-referire-in-lucru');
   common('PIS referral in progress', r, p, 'Raport dosar PIS', ['Informație generală', 'Referire']);
-  check('PIS referral in progress: current step, "—" for the undecided ones', val(r, 'Pasul referirii') === 'Examinare dosar' && val(r, 'Statut verificare dosar') === '—' && val(r, 'Statut recomandat') === '—' && !r.h3.includes('Detalii despre beneficiar'), r.pairs);
+  check('PIS referral in progress: current step, lines for the undecided ones', val(r, 'Pasul referirii') === 'Examinare dosar' && line(r, 'Statut verificare dosar') && line(r, 'Statut recomandat') && !r.h3.includes('Detalii despre beneficiar'), r.pairs);
 
   // ------------------------------------------------------------ after printing
   r = await evaluate(`window.dispatchEvent(new Event('afterprint')); return [!!document.getElementById('raport-tiparit'), document.body.className];`);
