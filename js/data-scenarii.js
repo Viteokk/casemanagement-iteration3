@@ -503,16 +503,17 @@ var ScenariiSeed = (function () {
       var p = JSON.parse(JSON.stringify(DB.cazuriPis[0]));
       var cz = DB.caz(idCaz);
       p.id = idPis; p.caz = idCaz; p.idnp = cz.idnp; p.beneficiar = cz.beneficiar; p.statutGeneral = statut;
+      if (statut === 'Suspendat') { p.suspendare = { motiv: 'Spitalizare de lungă durată', comentariu: '', masura: p.masura }; p.masura = 'Suspendat'; }
       if (p.referire) p.referire.istoric = [];
       DB.cazuriPis.push(p);
     }
-    pisPentru('SUS01-ACTIV', 'REF-2026-0901', 'Admis');
+    pisPentru('SUS01-ACTIV', 'REF-2026-0901', 'Activ');
     pisPentru('SUS02-SUSPENDAT', 'REF-2026-0902', 'Suspendat');
     var sus2 = DB.caz('SUS02-SUSPENDAT');
     if (sus2 && sus2.status !== 'Suspendat') {
       sus2.status = 'Suspendat'; sus2.statusAnterior = 'Activ';
       sus2.suspendare = { motiv: 'Spitalizare de lungă durată', comentariu: 'Internat la IMSP Spitalul Clinic Republican.',
-        data: '2026-07-22 11:40', user: 'u1', pis: [ { id: 'REF-2026-0902', statut: 'Admis' } ] };
+        data: '2026-07-22 11:40', user: 'u1', pis: [ { id: 'REF-2026-0902', statut: 'Activ', masura: 'În lucru' } ] };
       sus2.istoricSuspendari = [ { motiv: 'Imposibilitate de contact', comentariu: '', suspendatLa: '2026-03-02 09:15',
         suspendatDe: 'u5', reactivatLa: '2026-04-10 14:30', reactivatDe: 'u1', comentariuReactivare: 'Contact restabilit.', pis: [] } ];
     }

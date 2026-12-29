@@ -1964,3 +1964,21 @@ body.is-auth .main { max-width: none; margin: 0; padding: 0; }
 [data-formular].panelmembru { overflow: visible; }
 [data-formular].panelmembru > .card__head { border-radius: var(--radius) var(--radius) 0 0; }
 [data-formular].panelmembru:not(.is-open) > .card__head { border-radius: var(--radius); }
+
+/* Caz PIS (Nivel 2): datele etapelor, atribuirile și notele din istoric */
+.pisdate { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0 0 16px; font-size: 14px; }
+.pisdate__item { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; }
+.pisdate__item b { font-weight: 600; }
+.pisdate__pop { position: absolute; left: 0; top: calc(100% + 4px); z-index: 40; width: 260px; padding: 12px;
+  background: var(--popover); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-xs); }
+.pisdate__pop .formactions { margin-top: 12px; justify-content: flex-end; }
+.pisatribuire { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+.pisatribuire > span { display: inline-flex; gap: 8px; }
+.pisistoric { cursor: pointer; user-select: none; }
+.pisistoric .ico, .pisistoric svg { width: 16px; height: 16px; color: var(--muted-foreground); }
+.pisnota { display: grid; grid-template-columns: 130px 1fr; gap: 12px; font-size: 14px; }
+.pisnota + .pisnota { margin-top: 10px; }
+.pispanou__extra { margin-left: auto; }
+.pisadauga { max-width: 340px; }
+.pistabel { overflow-x: auto; }
+@media (max-width: 640px) { .pisnota { grid-template-columns: 1fr; gap: 2px; } }

@@ -21,7 +21,9 @@ var DB = (function () {
     { id: 'u7', nume: 'Mariana Lungu',     rol: 'Șef Serviciu',              org: 'STAS-CHI' },
     { id: 'u8', nume: 'Dumitru Andrieș',   rol: 'Manager de caz în serviciu', org: 'STAS-CHI' },
     { id: 'u9', nume: 'Cristina Melnic',   rol: 'Manager de caz în serviciu', org: 'STAS-BAL' },
-    { id: 'u10', nume: 'Radu Sîrbu',       rol: 'Administrator',             org: 'ATAS-CHI' }
+    { id: 'u10', nume: 'Radu Sîrbu',       rol: 'Administrator',             org: 'ATAS-CHI' },
+    { id: 'u11', nume: 'Tatiana Botnaru',  rol: 'Șef direcție de profil',        org: 'STAS-CHI' },
+    { id: 'u12', nume: 'Andrei Moraru',    rol: 'Specialist direcție de profil', org: 'STAS-CHI' }
   ];
 
   /* Roluri selectabile în bara de sus. `module` decide ce câmpuri adiționale
@@ -30,6 +32,8 @@ var DB = (function () {
     { id: 'mc_asc',  den: 'Manager de caz ASC',         module: ['MC'],                   utilizator: 'u1' },
     { id: 'sef_asc', den: 'Șef ASC',                    module: ['MC'],                   utilizator: 'u5' },
     { id: 'sef_stas',den: 'Șef STAS',                   module: ['MC', 'PIS', 'SERV'],    utilizator: 'u6' },
+    { id: 'sef_dir', den: 'Șef direcție de profil',     module: ['PIS'],                  utilizator: 'u11' },
+    { id: 'spec_dir', den: 'Specialist direcție de profil', module: ['PIS'],              utilizator: 'u12' },
     { id: 'sef_srv', den: 'Șef Serviciu',               module: ['PIS', 'SERV'],          utilizator: 'u7' },
     { id: 'mc_srv',  den: 'Manager de caz în serviciu', module: ['MC', 'PIS'],            utilizator: 'u8' },
     { id: 'admin',   den: 'Administrator',              module: ['MC', 'PIS', 'SERV', 'ADM'], utilizator: 'u10' },
