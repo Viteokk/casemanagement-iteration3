@@ -83,6 +83,8 @@ Lista completă e în [ANALIZA-CERINTE.md](ANALIZA-CERINTE.md).
    cu „Tipul de plată”, apoi numirea șefului de serviciu) → Șef Serviciu → Manager de caz în serviciu.
    După acceptare, managerul completează evaluarea, elaborarea, o revizuire și închiderea.
    Fluxul vechi de referire: `#/casepis/REF-2026-0088`.
+   După „Incomplet” la verificarea dosarului, managerul cazului general apasă „Confirmă completare” pe
+   măsura din Monitorizare (`#/caz/B3RTY8WZCLFKQ`, rolul Manager de caz ASC), iar dosarul revine la verificare.
 2. **Rol greșit = pas blocat** — pe orice pas al fluxului de Referire, comută pe un rol care nu
    deține pasul curent: formularul nu apare, rămâne doar istoricul.
 3. **Form Builder aplicat unui caz** — `#/caz/Z9KPLW6QYBFDC` → butonul „Formulare” din antet.

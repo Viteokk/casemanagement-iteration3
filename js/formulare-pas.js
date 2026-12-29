@@ -99,10 +99,11 @@ var FormularePas = (function () {
   }
 
   /* Afișare condiționată a constructorului: răspunsul la întrebarea dependsOn = dependsValue
-     (la alegerea multiplă: opțiunea dependsValue e bifată). */
-  function vizibila(q, R) {
+     (la alegerea multiplă: opțiunea dependsValue e bifată), iar acea întrebare se vede și ea. */
+  function vizibila(t, q, R) {
     if (!q.conditional || !q.dependsOn) return true;
-    var r = R[q.dependsOn];
+    var r = R[q.dependsOn], p = intrebari(t).filter(function (x) { return x.id === q.dependsOn; })[0];
+    if (p && !vizibila(t, p, R)) return false;
     return Array.isArray(r) ? r.indexOf(q.dependsValue) !== -1 : r === q.dependsValue;
   }
 
@@ -202,7 +203,7 @@ var FormularePas = (function () {
       form.appendChild(el('div.fbr__section', [
         el('div.fbr__sectionhead', [ el('span.fbr__dot'), el('h3', s.titlu) ]),
         el('div.fbr__sectionbody', s.questions.map(function (q) {
-          if (!vizibila(q, R) || subOptiune(t, q)) return null;
+          if (!vizibila(t, q, R) || subOptiune(t, q)) return null;
           return intrebare(c, t, q, R, rr);
         }))
       ]));
@@ -299,7 +300,7 @@ var FormularePas = (function () {
     var R = f.raspunsuri || {};
     var randuri = intrebari(t).filter(function (q) {
       var v = R[q.id];
-      return vizibila(q, R) && (Array.isArray(v) ? v.length > 0 : v !== undefined && v !== '');
+      return vizibila(t, q, R) && (Array.isArray(v) ? v.length > 0 : v !== undefined && v !== '');
     }).map(function (q) {
       var v = R[q.id];
       if (q.type === 'Data' && v) v = UI.dataRo(v);
@@ -315,7 +316,7 @@ var FormularePas = (function () {
       var R = ((c.formulare || {})[cheieRasp(t)] || {}).raspunsuri || {};
       return { name: t.name, sectiuni: parti(t).map(function (s) {
         return { titlu: s.titlu, intrebari: s.questions.filter(function (q) {
-          return vizibila(q, R) && !subOptiune(t, q);
+          return vizibila(t, q, R) && !subOptiune(t, q);
         }).map(function (q) {
           var v = R[q.id];
           return { text: q.text, lung: q.type === 'Text deschis', valoare: Array.isArray(v) ? v.map(function (x) {
