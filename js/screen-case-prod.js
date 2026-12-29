@@ -1267,7 +1267,7 @@ var ScreenCaseProd = (function () {
         el('div.card__body', [
           st.monitorizareNoua ? FormularePas.subRisc(c, 'PiaExecution', r.den, rr) : null,
           el('div', (r.interventionMeasures || []).map(function (m) {
-            return st.monitorizareNoua ? formularMasura(m, 'monitorizare', rr) : cardMasura(m);
+            return st.monitorizareNoua ? formularMasura(m, 'monitorizare', rr) : cardMasura(m, c, rr);
           })),
           st.monitorizareNoua
             ? el('button.btn.mt-12', { onclick: function () { adaugaMasura(r, rr); } },
@@ -1447,13 +1447,39 @@ var ScreenCaseProd = (function () {
   }
 
   /* Măsura, în mod de consultare — ca în „Monitorizare și revizuire PIA". */
-  function cardMasura(m) {
+  /* Dosarul PIS al măsurii, cât timp verificarea lui e „Incomplet". */
+  function dosarIncomplet(m) {
+    var p = m.pis ? DB.cazPis(m.pis) : null;
+    return p && p.etapa === 'Referral' && p.referire.examinare === 'Incomplet' ? p : null;
+  }
+
+  /* Ca pe DEV: managerul cazului general confirmă completarea, iar dosarul revine
+     la cel care îl verifică (Specialist direcție de profil sau Manager de caz în serviciu). */
+  function confirmaCompletarea(c, p, rr) {
+    var r = p.referire, pas = DB.pasReferire(r.pas);
+    r.examinare = null;
+    r.istoric.push({ data: UI.acum(), text: 'Manager de caz, ' + numeUser(c.manager) + ' a confirmat completarea.' });
+    jurnal(p, 'modificare', 'Confirmă completare',
+      [ { den: 'Statut verificare dosar', vechi: 'Incomplet', nou: 'Completare confirmată' } ]);
+    DB.notificari.unshift({ id: 'n' + (DB.notificari.length + 1), catre: r[pas.detinator],
+      tip: 'Completare confirmată', data: UI.acum(), citita: false, link: '#/casepis/' + p.id,
+      text: numeUser(c.manager) + ' a confirmat completarea dosarului <b>' + p.id + '</b> (' + (p.beneficiar || '') + ').' });
+    UI.toast('Completarea a fost confirmată cu succes', null, 'ok');
+    rr();
+  }
+
+  function cardMasura(m, c, rr) {
+    var incomplet = c ? dosarIncomplet(m) : null;
     return el('div.masura', [
       el('div.masura__head', [
         el('b', m.locationName || m.serviciu || '—'),
         m.statut ? el('span.badge.badge--info', m.statut) : null
       ]),
       el('div.masura__body', [
+        incomplet && c.status !== 'Suspendat' && App.rol().id === 'mc_asc'
+          ? el('button.btn.btn--primary.mb-16', { type: 'button',
+              onclick: function () { confirmaCompletarea(c, incomplet, rr); } }, 'Confirmă completare')
+          : null,
         el('div.masura__k', [ el('b', 'Tip măsură: '), m.type || '—' ]),
         el('div.masura__k', [ el('b', 'Tip Management de caz: '), m.tipManagement || 'Familial' ]),
         el('div.masura__k', [ el('b', 'Perioada: '),
@@ -1462,6 +1488,10 @@ var ScreenCaseProd = (function () {
         el('div.masura__k', [ el('b', 'Comentarii: '), m.comentarii || '—' ]),
         el('div.masura__k', [ el('b', 'Responsabil de activitatea PIA: '),
           m.responsabilManager === false ? (m.responsabil || '—') : 'Manager de caz' ]),
+        incomplet && incomplet.referire.comentariu ? el('div.masura__evaluare', [
+          el('h3', 'Evaluare dosar'),
+          el('div.masura__k', [ el('b', 'Comentariu: '), incomplet.referire.comentariu ])
+        ]) : null,
         el('details.masura__ist', [
           el('summary', 'Istoric comentarii'),
           el('div.masura__istbody', (m.istoricComentarii || []).length
