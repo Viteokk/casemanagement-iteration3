@@ -228,10 +228,10 @@ try {
     'Referire': ['Istoric referire', /^Pasul referirii\|Data completării\|Statut verificare dosar\|Statut recomandat\|Tipul de plată\|Detalii(\|\d\d\.\d\d\.\d{4}){5}$/],
     'Evaluare în serviciu': ['', /^Data completării\|Detalii\|Necesități$/],
     'Elaborare PIS': [REQ, /^Data completării\|Data începerii\|Data finalizării\|Frecvența\|Periodicitatea\|Nume prenume executor\|Funcția\|Comentariu$/],
-    'Monitorizare și revizuire PIS': ['Detalii Monitorizare și Revizuire,' + REQ, /^Status\|Perioada de la\|Perioada până la\|Frecvența\|Periodicitatea\|Persoana responsabilă\|Comentarii$/],
+    'Monitorizare și revizuire PIS': ['Detalii Monitorizare și Revizuire,' + REQ, /^Versiune\|Data completării\|Canal de comunicare\|Status\|Perioada de la\|Perioada până la\|Frecvența\|Periodicitatea\|Persoana responsabilă\|Comentarii$/],
     'Închiderea cazului': ['', /^Data execuției\|Motivul execuției\|Detalii$/]
   };
-  await evaluate(`const p=DB.cazPis('REF-2026-0064'); p.etapa='Execution'; await open('#/casepis/REF-2026-0064');`);
+  await evaluate(`const p=DB.cazPis('REF-2026-0064'); p.etapa='Execution'; p.statutGeneral='Închis planificat'; await open('#/casepis/REF-2026-0064');`);
   stages = '';
   for (const s of PIS) {
     r = await evaluate(`await tab(${JSON.stringify(s)}); return await report('Imprimare etapă');`);
@@ -240,7 +240,9 @@ try {
     common(n, r, p, 'Raport dosar PIS', ['Informație generală', s]);
     check(n + ': sections and fields of the platform print, in its order', r.h3.join() === ['Detalii despre beneficiar', PIS_FIELDS[s][0]].filter(Boolean).join() && keys(r).startsWith(HEAD2 + '|') && PIS_FIELDS[s][1].test(keys(r).slice(HEAD2.length + 1)), [r.h3, keys(r)]);
     if (s !== 'Referire') stages += '|' + r.pairs.slice(9).map(q => q[0]).join('|');
-    check(n + ': the fields not captured have lines', /^Monitorizare/.test(s) ? line(r, 'Comentarii') && r.p.includes('Fără revizuire') : line(r, 'Detalii') || line(r, 'Comentariu'), r.pairs);
+    if (s === 'Evaluare în serviciu') check(n + ': values', val(r, 'Data completării') === '03.03.2026' && val(r, 'Necesități') === REQ && /igiena personală/.test(val(r, 'Detalii')), r.pairs);
+    if (/^Monitorizare/.test(s)) check(n + ': the last revision', val(r, 'Versiune') === '1' && val(r, 'Canal de comunicare') === 'La domiciliu' && val(r, 'Comentarii') === 'Vizitele se fac conform planului.', r.pairs);
+    if (/^Închiderea/.test(s)) check(n + ': the fields not completed have lines', line(r, 'Data execuției') && line(r, 'Motivul execuției') && line(r, 'Detalii'), r.pairs);
     if (s === 'Elaborare PIS') check(n + ': values', val(r, 'Nume prenume executor') === 'Ana Popescu' && val(r, 'Data începerii') === '05.03.2026' && val(r, 'Frecvența') === '3', r.pairs);
   }
   r = await evaluate(`return await report('Imprimare');`);

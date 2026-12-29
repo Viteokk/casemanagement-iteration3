@@ -17,6 +17,9 @@ Descoperiri din citirea directă a codului (modele TypeScript, componente Angula
 
 ### 1. Fluxul de admitere în serviciu (UC-CASE3-23) e complet diferit de ToR
 
+> Actualizare 29.12.2026: pe DEV există acum și fluxul prin direcția de profil (8 pași), folosit de
+> referirile noi. Fluxul de 5 pași de mai jos a rămas doar pentru cele începute înainte.
+
 ToR-ul RO descrie 7 etape: ASC inițiază → Șef STAS transmite către **direcția de profil** →
 **Șeful direcției** asignează un **specialist** → specialistul verifică → recomandă → Șeful de
 serviciu asignează manager de caz în serviciu → Șef STAS emite decizia.

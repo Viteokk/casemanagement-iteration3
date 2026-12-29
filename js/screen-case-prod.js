@@ -148,7 +148,7 @@ var ScreenCaseProd = (function () {
   function detaliiBeneficiar(c, deschisImplicit, opt) {
     opt = opt || {};
     var b = DB.beneficiar(c.idnp) || {};
-    var g = gospodariaCazului(c);
+    var g = opt.faraGospodarie ? null : gospodariaCazului(c);
     var d = el('details.beneficiarbox');
     d.open = !!deschisImplicit;
     d.appendChild(el('summary', 'Detalii despre beneficiar'));
@@ -1582,7 +1582,8 @@ var ScreenCaseProd = (function () {
   /* Componența EMD a pasului, ca în platformă: fiecare membru e un panel „EMD”
      cu Categoria, Funcția, Prenume, Nume, Telefon, Email și coșul de ștergere.
      Cu prenumele și numele completate, membrul primește rândul lui în „Semnătura formularului”. */
-  function componentaEmd(ev, titlu, rr) {
+  /* erori (opțional) = { index: { camp: mesaj } }; cu ele, Categoria și Funcția sunt obligatorii */
+  function componentaEmd(ev, titlu, rr, erori) {
     ev.emd = (ev.emd || []).filter(function (m) { return m && typeof m === 'object'; });
     ev.emd.forEach(function (m) { if (!m.id) m.id = 'emd' + Math.random().toString(36).slice(2, 9); });
     return el('div.card', { 'data-emd': titlu }, [
@@ -1590,6 +1591,7 @@ var ScreenCaseProd = (function () {
       el('div.card__body', [
         el('div', ev.emd.map(function (m, i) {
           var functii = NOM.functiiEmd[m.categoria] || [];
+          var er = (erori || {})[i] || {}, rrNume = erori ? function () {} : rr;
           return el('div.card.mb-12.panelmembru.emdpanel', [
             el('div.card__head', [
               el('h4.panelmembru__t', 'EMD'),
@@ -1597,12 +1599,12 @@ var ScreenCaseProd = (function () {
                 onclick: function () { ev.emd.splice(i, 1); rr(); } }, Icons.el('trash2'))
             ]),
             el('div.card__body', el('div.formgrid', [
-              UI.field({ label: 'Categoria', tip: 'select', value: m.categoria, optiuneGoala: 'Selectează categoria',
+              UI.field({ label: 'Categoria', tip: 'select', obligatoriu: !!erori, eroare: er.categoria, value: m.categoria, optiuneGoala: 'Selectează categoria',
                 optiuni: NOM.categoriiEmd, onchange: function (e) { m.categoria = e.target.value; m.functia = ''; rr(); } }),
-              UI.field({ label: 'Funcția', tip: 'select', value: m.functia, optiuneGoala: 'Selectează funcția',
+              UI.field({ label: 'Funcția', tip: 'select', obligatoriu: !!erori, eroare: er.functia, value: m.functia, optiuneGoala: 'Selectează funcția',
                 optiuni: functii, onchange: function (e) { m.functia = e.target.value; } }),
-              UI.field({ label: 'Prenume', value: m.prenume, onchange: function (e) { m.prenume = e.target.value; rr(); } }),
-              UI.field({ label: 'Nume', value: m.nume, onchange: function (e) { m.nume = e.target.value; rr(); } }),
+              UI.field({ label: 'Prenume', value: m.prenume, eroare: er.prenume, onchange: function (e) { m.prenume = e.target.value; rrNume(); } }),
+              UI.field({ label: 'Nume', value: m.nume, eroare: er.nume, onchange: function (e) { m.nume = e.target.value; rrNume(); } }),
               el('div.field', [
                 el('label', 'Telefon'),
                 el('div.phone', [
@@ -1610,7 +1612,7 @@ var ScreenCaseProd = (function () {
                   el('input.phone__in', { value: m.telefon || '', oninput: function (e) { m.telefon = e.target.value; } })
                 ])
               ]),
-              UI.field({ label: 'Email', tip: 'email', value: m.email, oninput: function (e) { m.email = e.target.value; } })
+              UI.field({ label: 'Email', tip: 'email', value: m.email, eroare: er.contact, oninput: function (e) { m.email = e.target.value; } })
             ]))
           ]);
         })),
@@ -1756,8 +1758,9 @@ var ScreenCaseProd = (function () {
           c.status = 'Suspendat';
           c.suspendare = { motiv: d.motiv, comentariu: d.comentariu.trim(), data: UI.acum(), user: eu, pis: [] };
           pis.forEach(function (p) {
-            c.suspendare.pis.push({ id: p.id, statut: p.statutGeneral });
-            p.statutGeneral = 'Suspendat';
+            c.suspendare.pis.push({ id: p.id, statut: p.statutGeneral, masura: p.masura, suspendare: p.suspendare });
+            p.statutGeneral = 'Suspendat'; p.masura = 'Suspendat';
+            p.suspendare = { motiv: d.motiv, comentariu: d.comentariu.trim() };
             if (p.referire && p.referire.istoric) p.referire.istoric.push({ data: UI.acum(),
               text: 'Serviciul a fost suspendat odată cu cazul ' + c.id + ' — ' + d.motiv });
           });
@@ -1792,7 +1795,7 @@ var ScreenCaseProd = (function () {
           (s.pis || []).forEach(function (x) {
             var p = DB.cazPis(x.id);
             if (p && p.statutGeneral === 'Suspendat') {
-              p.statutGeneral = x.statut;
+              p.statutGeneral = x.statut; p.masura = x.masura; p.suspendare = x.suspendare;
               if (p.referire && p.referire.istoric) p.referire.istoric.push({ data: UI.acum(),
                 text: 'Serviciul a fost reactivat odată cu cazul ' + c.id });
             }
@@ -2042,5 +2045,7 @@ var ScreenCaseProd = (function () {
     ]);
   }
 
-  return { render: render, renderDocumente: renderDocumente, renderSesizari: renderSesizari };
+  return { render: render, renderDocumente: renderDocumente, renderSesizari: renderSesizari,
+    /* folosite și de Caz PIS */
+    detaliiBeneficiar: detaliiBeneficiar, componentaEmd: componentaEmd, panouActivitate: panouActivitate };
 })();

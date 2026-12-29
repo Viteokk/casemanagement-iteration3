@@ -255,46 +255,56 @@ var RaportCaz = (function () {
   }
 
   /* ------------------------------------------------------------ dosarul PIS */
+  function criza(e) { return e.criza ? [ 'Intervenție de urgență', e.masuri, LUNG ] : null; }
+  function confirmat(x) { return x.confirmed !== false; }
   var ETAPE_PIS = {
     Referral: function (p) {
       var r = p.referire;
       return [
         perechi([
-          [ 'Pasul referirii', (DB.pasiReferire[DB.pasReferireIndex(r.pas)] || {}).den ],
-          [ 'Data completării', '' ],
+          [ 'Pasul referirii', (DB.pasReferire(r.pas) || {}).den ],
+          [ 'Data completării', data(r.data) ],
           [ 'Statut verificare dosar', r.examinare ],
           [ 'Statut recomandat', r.recomandare ],
           (DB.serviciu(p.serviciu) || {}).contraPlata ? [ 'Tipul de plată', r.tipPlata ] : null,
-          [ 'Detalii', r.decizieComentariu, LUNG ]
+          [ 'Detalii', r.comentariu, LUNG ]
         ]),
         sectiune('Istoric referire', r.istoric.length ? perechi(r.istoric.map(function (h) { return [ data(h.data), h.text ]; })) : linii())
       ];
     },
     ServiceEvaluation: function (p) {
+      var e = p.evaluare;
       return [ perechi([
-        [ 'Data completării', data(p.dataCreare) ],
-        [ 'Detalii', '', LUNG ],
-        [ 'Necesități', p.requirements.map(function (r) { return r.den; }).join(', ') ]
+        [ 'Data completării', data(e.data) ],
+        [ 'Detalii', e.comentariu, LUNG ],
+        [ 'Necesități', (e.necesitati || []).join(', ') ],
+        criza(e)
       ]) ];
     },
     PiasPreparation: function (p) {
-      return [ perechi([ [ 'Data completării', '' ] ]) ].concat(p.requirements.map(function (r) {
+      return [ perechi([ [ 'Data completării', data(p.elaborare.data) ], criza(p.elaborare) ]) ].concat(p.requirements.map(function (r) {
         return sectiune(r.den, r.confirmed === false ? el('p', 'Infirmat') : (r.activitati || []).map(function (a) {
-          return element(a.name, null, perechi([
+          return a.confirmed === false ? element(a.name, 'Infirmat') : element(a.name, null, perechi([
             [ 'Data începerii', data(a.startDate) ],
             [ 'Data finalizării', data(a.endDate) ],
             [ 'Frecvența', a.frequencyCount ],
             [ 'Periodicitatea', a.frequencyPeriod ],
             [ 'Nume prenume executor', a.responsiblePerson ],
             [ 'Funcția', a.job ],
-            [ 'Comentariu', '', LUNG ]
+            [ 'Comentariu', a.comentariu, LUNG ]
           ]));
         }));
       }));
     },
     PiasExecution: function (p) {
-      return [ sectiune('Detalii Monitorizare și Revizuire', el('p', 'Fără revizuire')) ].concat(p.requirements.map(function (r) {
-        return sectiune(r.den, (r.activitati || []).map(function (a) {
+      var v = p.revizuiri[p.revizuiri.length - 1];
+      return [
+        sectiune('Detalii Monitorizare și Revizuire', v
+          ? perechi([ [ 'Versiune', v.versiune ], [ 'Data completării', data(v.data) ], [ 'Canal de comunicare', v.canal ] ])
+          : el('p', 'Fără revizuire')),
+        p.monitorizare.criza ? perechi([ criza(p.monitorizare) ]) : null
+      ].concat(p.requirements.filter(confirmat).map(function (r) {
+        return sectiune(r.den, (r.activitati || []).filter(confirmat).map(function (a) {
           return element(a.name, null, perechi([
             [ 'Status', a.status ],
             [ 'Perioada de la', data(a.startDate) ],
@@ -302,13 +312,14 @@ var RaportCaz = (function () {
             [ 'Frecvența', a.frequencyCount ],
             [ 'Periodicitatea', a.frequencyPeriod ],
             [ 'Persoana responsabilă', a.responsiblePerson ],
-            [ 'Comentarii', '', LUNG ]
+            [ 'Comentarii', a.comentariuRevizie, LUNG ]
           ]));
         }));
       }));
     },
-    Execution: function () {
-      return [ perechi([ [ 'Data execuției', '' ], [ 'Motivul execuției', 'Obiective realizate' ], [ 'Detalii', '', LUNG ] ]) ];
+    Execution: function (p) {
+      var i = p.inchidere || {};
+      return [ perechi([ [ 'Data execuției', data(i.data) ], [ 'Motivul execuției', i.motiv ], [ 'Detalii', i.concluzii, LUNG ] ]) ];
     }
   };
 

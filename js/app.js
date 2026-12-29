@@ -179,7 +179,7 @@ var App = (function () {
   function route() {
     var r = parseHash();
     var root = document.getElementById('main');
-    var params = { id: r.id, ret: r.q.ret, tip: r.q.tip };
+    var params = { id: r.id, ret: r.q.ret, tip: r.q.tip, mod: r.q.mod };
     window.scrollTo(0, 0);
     document.body.classList.toggle('is-auth', r.ruta === 'autentificare');
 

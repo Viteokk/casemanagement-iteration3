@@ -29,7 +29,7 @@ Când modifici un fișier, crește N-ul pe toate liniile din `index.html` (căut
 | Household (Gospodăria) | Registru, membri, istoric, eligibilitate recalculată, decizii Nivel 2, deces AGE, gating pe rol | **aliniat + propuneri marcate** |
 | Documente și Sesizări pe caz | Sub-ecrane reale, accesibile din antetul cazului | **aliniat cu codul real** |
 | Transfer de caz + aprobare Șef STAS | Solicitare, coadă de aprobare, transfer direct | **aliniat cu codul real** |
-| Caz PIS — flux de Referire (Nivel 2) | 5 pași reali, 3 roluri, suspendare/reactivare serviciu | **aliniat cu codul real** |
+| Caz PIS (Nivel 2) | Cele 5 etape, de la Referire la Închidere: referirea prin direcția de profil și cea veche, evaluare, elaborare, revizuiri, suspendare, închidere planificată și neplanificată | **aliniat cu codul de pe DEV** (29.12.2026); nomenclatoarele PIS sunt valori de test |
 | Compensații la energie | Lista cererilor (căutare, filtre Stări/Sezoane, căutare pe locatari, paginare) și formularul cererii, secțiune cu secțiune | **aliniat cu formularul real** (după capturi din platformă) |
 | Anchete sociale pe cerere | Anexele 2, 3 și 5 la ordinul MMPS nr. 204/22.10.2024, deschise din cererea invalidată | **aliniat cu formularele aprobate** (după PDF-ul SIAAS și structura de câmpuri) |
 | Form Builder ↔ Case Management | Bibliotecă de șabloane aplicabile oricărui caz | **propunere** (rezolvă un TODO confirmat în cod) |
@@ -43,20 +43,20 @@ Vezi și [ANALIZA-CERINTE.md](ANALIZA-CERINTE.md) — compararea ToR RO / ToR EN
 
 ## Cele trei comenzi din bara de sus
 
-- **Rol** — Manager de caz ASC / Șef ASC / Șef STAS / Șef Serviciu / Manager de caz în serviciu /
-  Administrator. Sunt rolurile reale din platformă; Șef STAS, Șef Serviciu și Manager de caz în
-  serviciu sunt exact cele 3 roluri care acționează în fluxul de Referire PIS.
+- **Rol** — Manager de caz ASC / Șef ASC / Șef STAS / Șef direcție de profil / Specialist direcție
+  de profil / Șef Serviciu / Manager de caz în serviciu / Administrator. Referirea PIS trece prin
+  Șef STAS, direcția de profil, Șef Serviciu și Manager de caz în serviciu.
 - **Context validare cartelă** — comută setul de câmpuri obligatorii între Management de caz
   general și PIS (UC-CASE3-14).
 - **MConnect** — comută serviciul pe indisponibil ca să vezi tratarea erorilor la sincronizare.
 
 ## Descoperiri majore din compararea cu codul sursă real
 
-1. **Fluxul de admitere PIS (UC-CASE3-23) e diferit de ToR.** ToR-ul RO descrie 7 etape cu
-   rolurile „Șef direcție de profil” și „Specialist” — care nu există în cod. Platforma reală are
-   **5 pași, 3 roluri** (`ReferralUserRoles`: Boss, ServiceBoss, ServiceManager): Atribuire șef
-   serviciu → Atribuire manager de caz în serviciu → Examinare dosar (Complet/Incomplet) →
-   Recomandare șef de serviciu → Decizie finală (Admis / Listă de așteptare / Neadmis).
+1. **Fluxul de admitere PIS (UC-CASE3-23) are pe DEV două variante.** Referirile noi trec prin
+   direcția de profil, în **8 pași**: Asignare direcție de profil → Asignare specialist → Verificare
+   dosar → Recomandare de decizie → Luare deciziei → Numire șef serviciu → Numire manager de caz în
+   serviciu → Acceptare caz. Referirile începute înainte termină fluxul vechi, în **5 pași**, prin
+   Șeful de serviciu și managerul lui.
 2. **Nivel 1 nu are „Suspendare caz” (UC-CASE3-18).** Suspendarea există doar la Nivel 2 (PIS) —
    `case-pis-suspend`. La Nivel 1 nu există niciun folder sau acțiune echivalentă în cod.
 3. **EMD în etapa de Monitorizare (UC-CASE3-19) nu există.** Modelul `PiaExecutionPhase` nu are
@@ -78,13 +78,13 @@ Lista completă e în [ANALIZA-CERINTE.md](ANALIZA-CERINTE.md).
 
 ## Trasee de demonstrat
 
-1. **Fluxul de Referire PIS, integral** — `#/casepis/REF-2026-0088`. Cu rolul „Manager de caz în
-   serviciu”, completează „Examinare dosar” → Confirmă. Comută pe „Șef Serviciu”, alege
-   „Admis” la Recomandare. Comută pe „Șef STAS”, alege „Admis” la Decizie — apare obligatoriu
-   „Tipul de plată” (serviciul e contra plată, UC-CASE3-16). Confirmă: referirea se finalizează,
-   pilula de etapă din antet trece la „Evaluare în serviciu”.
+1. **Fluxul PIS, integral** — `#/casepis/REF-2026-0095`, comutând rolul la fiecare pas: Șef STAS →
+   Șef direcție de profil → Specialist direcție de profil → Șef direcție de profil → Șef STAS (decizia,
+   cu „Tipul de plată”, apoi numirea șefului de serviciu) → Șef Serviciu → Manager de caz în serviciu.
+   După acceptare, managerul completează evaluarea, elaborarea, o revizuire și închiderea.
+   Fluxul vechi de referire: `#/casepis/REF-2026-0088`.
 2. **Rol greșit = pas blocat** — pe orice pas al fluxului de Referire, comută pe un rol care nu
-   deține pasul curent: apare un mesaj cu lacăt, nu formularul.
+   deține pasul curent: formularul nu apare, rămâne doar istoricul.
 3. **Form Builder aplicat unui caz** — `#/caz/Z9KPLW6QYBFDC` → butonul „Formulare” din antet.
    Apare sugestia (cazul are o vulnerabilitate de violență) și biblioteca completă de șabloane
    publicate — nu doar cel sugerat. Aplică „Evaluarea riscului pentru violență”, completează
@@ -152,7 +152,7 @@ prototype/
     ├── app.js                   router, navigație, harta machetelor
     ├── screen-cases.js          Gestionarea cazurilor — listă Nivel 1
     ├── screen-case.js           detaliul cazului Nivel 1 — 6 etape reale
-    ├── screen-casepis.js        Caz PIS — listă + flux de Referire (Nivel 2)
+    ├── screen-casepis.js        Caz PIS — listă + cele 5 etape (Nivel 2)
     ├── screen-formbuilder.js    integrarea Form Builder ↔ Case Management (propunere)
     ├── screen-signature.js      semnătură olografă — portată din modulul Zilieri (UC-30)
     ├── screen-card.js           cartela beneficiarului
