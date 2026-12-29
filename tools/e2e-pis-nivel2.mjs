@@ -61,7 +61,10 @@ const H = `const w=ms=>new Promise(r=>setTimeout(r,ms)); const $$=(s,r)=>[...(r|
   const add=async(l,v)=>{const s=$$('select[aria-label="'+l+'"]')[0]; s.value=v; s.dispatchEvent(new Event('change',{bubbles:true})); await w(80);};
   const badges=()=>$$('.caseheader__top .es-sbadge').map(t);
   const P=id=>DB.cazPis(id); const opts=k=>$$('[data-camp="'+k+'"] option').map(t);
-  const toasts=()=>$$('.toasts').map(t).join('|');`;
+  const toasts=()=>$$('.toasts').map(t).join('|');
+  const general=async(id,rol)=>{App.state.rolId=rol; location.hash='#/x'; await w(60); location.hash='#/caz/'+id; await w(200);};
+  const masura=n=>$$('.masura').find(x=>t(x.querySelector('.masura__head b'))===n);
+  const areBtn=m=>$$('button',m).some(x=>t(x)==='Confirmă completare');`;
 const ID = 'REF-2026-0095';
 
 try {
@@ -93,8 +96,22 @@ try {
   check('Cancellation by the assigner: one step back, note in the history', r.c2.join() === 'Istoric referire,Asignare direcție de profil' && r.i2 === 'Șef stas Sergiu Popescu a anulat referirea lui Șeful direcției de profil Tatiana Botnaru, cu comentariul: Greșit' && r.pas2 === 'AssignHeadProfileDirectorate', r);
 
   r = await run(`await open('${ID}','sef_dir'); await set('user','u12'); await btn('Confirmă'); await open('${ID}','spec_dir'); const o={c:heads()}; await btn('Confirmă'); o.e=errs(); await set('status','Incomplet'); await btn('Confirmă'); o.e2=errs(); await set('comentariu','Lipsește certificatul'); await btn('Confirmă');
-    await open('${ID}','spec_dir'); o.t=t(document.getElementById('main')); o.forms=$$('[data-pas]').length; o.pas=P('${ID}').referire.pas; P('${ID}').referire.examinare=null;
+    await open('${ID}','spec_dir'); o.t=t(document.getElementById('main')); o.forms=$$('[data-pas]').length; o.pas=P('${ID}').referire.pas;
+    const M='Serviciul de îngrijire socială la domiciliu', G='B3RTY8WZCLFKQ';
+    await general(G,'mc_asc'); o.b=$$('.masura').map(areBtn); o.m=t(masura(M)); return o;`);
+  await shot('nivel1-confirma-completare');
+  check('Level 1: the button and the examiner\'s comment only on the measure with the incomplete PIS', r.b.filter(Boolean).length === 1 && r.m.includes('Confirmă completare') && r.m.includes('Evaluare dosar') && r.m.includes('Comentariu: Lipsește certificatul'), r);
+  const inc = r;
+  r = await run(`const M='Serviciul de îngrijire socială la domiciliu', G='B3RTY8WZCLFKQ', o={};
+    await general(G,'sef_asc'); o.alt=areBtn(masura(M));
+    DB.caz(G).status='Suspendat'; await general(G,'mc_asc'); o.susp=areBtn(masura(M)); DB.caz(G).status='Activ';
+    await general(G,'mc_asc'); await act('Monitorizare și Revizuire'); o.rev=$$('.masura--form').length+':'+$$('.masura').some(areBtn); await btn('Anulare');
+    await btn('Confirmă completare',masura(M)); o.toast=toasts(); o.dupa=t(masura(M)); o.i=P('${ID}').referire.istoric.at(-1).text; o.a=P('${ID}').activitate.at(-1).titlu; o.n=[DB.notificari[0].catre,DB.notificari[0].link]; return o;`);
+  check('No confirmation for another role, on a suspended case or in a new monitoring', r.alt === false && r.susp === false && r.rev === '2:false', r);
+  check('Confirmed: message, button and comment gone, history, activity, the specialist is notified', r.toast.includes('Completarea a fost confirmată cu succes') && !/Confirmă completare|Evaluare dosar/.test(r.dupa) && r.i === 'Manager de caz, Vadim Ciobanu a confirmat completarea.' && r.a === 'Confirmă completare' && r.n.join() === 'u12,#/casepis/' + ID, r);
+  r = await run(`const o={};
     await open('${ID}','spec_dir'); await set('status','Complet'); await btn('Confirmă'); o.pas2=P('${ID}').referire.pas; return o;`);
+  r = { ...inc, pas2: r.pas2 };
   check('Examination: status required, comment required for Incomplet', r.c.includes('Verificare dosar') && r.e.join() === 'Statusul este obligatoriu' && r.e2.join() === 'Comentariul este obligatoriu', r);
   check('Incomplete examination: notice instead of the form, the step stays', r.forms === 0 && r.t.includes('PIS este în curs de revizuire') && r.pas === 'SpecialistProfileDirectorateDecision' && r.pas2 === 'HeadProfileDirectorateRecommendation', r);
 
@@ -160,6 +177,9 @@ try {
   check('A service cannot be reactivated while the general case is suspended', r.s === 'Suspendat' && r.t, r);
 
   // ------------------------------------------------------------ legacy referral flow
+  r = await run(`const L='REF-2026-0088',o={}; await open(L,'mc_srv'); await set('status','Incomplet'); await set('comentariu','Lipsește ancheta'); await btn('Confirmă'); await open(L,'mc_srv'); o.f=$$('[data-pas]').length;
+    await general('B3RTY8WZCLFKQ','mc_asc'); await btn('Confirmă completare',masura('Centru de zi pentru persoane vârstnice')); o.n=DB.notificari[0].catre; await open(L,'mc_srv'); o.c=heads(); return o;`);
+  check('Legacy flow: the confirmation gives the file back to the service case manager', r.f === 0 && r.n === 'u8' && r.c.includes('Istoric referire') && r.c.length > 1, r);
   r = await run(`const L='REF-2026-0088',o={}; await open(L,'mc_srv'); o.c=heads(); await set('status','Complet'); await btn('Confirmă'); await open(L,'sef_srv'); o.c2=heads(); await set('status','Admis'); await btn('Confirmă'); await open(L,'sef_stas'); await set('status','Admis'); await set('plata','Gratis'); await btn('Confirmă'); const c=P(L); o.s=[c.etapa,c.masura,c.statutGeneral]; return o;`);
   check('Legacy flow: examination, service head recommendation, decision opens the evaluation directly', r.c.join() === 'Istoric referire,Atribuire curentă,Examinare dosar' && r.c2.includes('Recomandare șef de serviciu') && r.s.join() === 'ServiceEvaluation,Admis,Activ', r);
   r = await run(`await open('REF-2026-0071','sef_stas'); const o={f:$$('[data-pas="BossDecision"]').length}; await set('status','Neadmis'); await set('motiv',DB.motiveNeadmitere[0]); await set('comentariu','x'); await btn('Confirmă'); const c=P('REF-2026-0071'); o.s=[c.statutGeneral,c.masura,c.etapa]; await open('REF-2026-0071','sef_stas'); o.f2=$$('[data-pas]').length; return o;`);
