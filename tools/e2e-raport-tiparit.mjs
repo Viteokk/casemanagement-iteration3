@@ -101,6 +101,61 @@ const piaCommon = (n, r, p, id, risks) => {
   if (p) check(n + ': A4 portrait, case id and page number on every page', /^59[45][.\d]* x 84[12]/.test(p.size) && p.pages.every((t, i) => t.includes('Caz ID ' + id) && t.includes(`Pagina ${i + 1} din ${p.pages.length}`)), [p.size, p.pages.map(t => t.trim().split('\n').pop())]);
 };
 
+// the Complex Evaluation stage print is the form of each vulnerability (forms 6–10 and 12): common parts once, one block per form
+const EC = { 'ec-de': [6, 'Dizabilitate și etate', 'DIZABILITATE ȘI/SAU ETATE', '14.'], 'ec-cd': [7, 'Copil cu dizabilități', 'COPIL CU DIZABILITĂȚI', '14. Capacitățile se evaluează în raport cu vârsta și dezvoltarea copilului.'],
+  'ec-csd': [8, 'Copil în situație defavorizată', 'COPILULUI ÎN SITUAȚIE DEFAVORIZATĂ', '14.'], 'ec-vm': [9, 'Venituri Mici', 'VENITURI MICI', '14.'],
+  'ec-vf': [10, 'Violență în familie', 'VIOLENȚĂ ÎN FAMILIE', '14, 86.1 și 87.1.'], 'ec-ref': [12, 'Refugiat', 'REFUGIAT', '14 și 86.3.'] };
+const ec = async () => { const o = await evaluate(`await tab('Evaluare complexă'); const o=await report('Tipărire etapă'); const r=document.getElementById('raport-tiparit'); const T=x=>norm(x.textContent);
+  const F=x=>[...x.querySelectorAll('.pia__camp')].map(y=>[T(y.children[0]),T(y.children[1])]); const B=x=>[...x.querySelectorAll('.pia__bifa')].map(y=>[T(y.children[1]),y.classList.contains('is-da')&&T(y.children[0])==='×']);
+  const S=x=>[...x.querySelectorAll('.pia__caseta')].map(s=>({t:T(s.querySelector('h2')),b:B(s),f:F(s),q:[...s.querySelectorAll('.ec__q')].map(y=>T(y)),rows:[...s.querySelectorAll('tbody tr')].map(y=>[...y.children].map(T))}));
+  o.head=T(r.querySelector('.pia__antet')); o.fields=F(r); o.boxes=S(r); o.titles=[...r.children].filter(x=>x.matches('.ec__titlu')).map(T); o.imgs=r.querySelectorAll('img').length;
+  o.blocks=[...r.querySelectorAll('.ec__bloc')].map(x=>({title:x.querySelector('.ec__titlu')?T(x.querySelector('.ec__titlu')):'',part:T(x.querySelector('.ec__parte')),boxes:S(x)}));
+  return o;`);
+  // the page rules exist only in the print styles
+  await send('Emulation.setEmulatedMedia', { media: 'print' });
+  o.split = await evaluate(`const r=document.getElementById('raport-tiparit'); const keep=x=>{for(;x&&x!==r;x=x.parentElement) if(getComputedStyle(x).breakInside==='avoid') return true; return false;};
+    return [...r.querySelectorAll('.ec__q,.pia__camp,.pia__bifa,tbody tr,.ec__parte,.ec__titlu,.ec__nota')].filter(x=>!keep(x)).map(x=>x.className+': '+norm(x.textContent).slice(0,40))
+      .concat([...r.querySelectorAll('h2,h3,.ec__parte,.ec__titlu')].filter(x=>getComputedStyle(x).breakAfter!=='avoid'&&!x.closest('.ec__parte,.ec__titlu')).map(x=>'after '+norm(x.textContent)));`);
+  await send('Emulation.setEmulatedMedia', { media: '' });
+  return o;
+};
+const LISTS = ['Necesități', 'Se bifează', 'Se propune'];
+const ecCommon = async (n, p, r, id, ids) => {
+  check(n + ': browser dialog opens once, no modal, no controls, no "—"', r.prints === 1 && !r.modal && r.extra === r.imgs && !/—/.test(r.text), [r.prints, r.modal, r.extra, r.imgs]);
+  check(n + ': case id, stage, number and title of the forms', r.head === `Caz ID ${id}Evaluare complexă` && r.titles.join('|').toUpperCase() === ids.map(x => `FORMULAR NR. ${EC[x][0]}EVALUARE COMPLEXĂ A VULNERABILITĂȚII ${EC[x][2]}`).join('|') && r.blocks.map(b => b.title).join('|') === (ids.length > 1 ? r.titles.join('|') : ''), [r.head, r.titles, r.blocks.map(b => b.title)]);
+  // sections, questions and options come from the template of each form, in its order
+  const want = await evaluate(`return ${JSON.stringify(ids)}.map(id=>{const t=DB.formulareOrdin.find(x=>x.id===id); return t.sections.slice(0,-2).filter(s=>s.title!=='Detalii evaluare complexă').map(s=>({t:s.title,q:s.questions.map(q=>({x:q.text,o:q.options.map(o=>o.text)}))}))})`);
+  const letters = s => s.replace(/[^\p{L}\d]/gu, '').toLowerCase();
+  const miss = [];
+  want.forEach((secs, i) => {
+    const B = r.blocks[i].boxes;
+    if (B.length !== secs.length + 1 || B[B.length - 1].t !== 'Alte vulnerabilități identificate (pct. 69 și 92)') miss.push(B.map(b => b.t));
+    secs.forEach((s, k) => {
+      const b = B[k] || { t: '', b: [], f: [], q: [] }, all = letters(b.t + b.q.join(' ') + b.f.flat().join(' ') + b.b.map(x => x[0]).join(' '));
+      if (!b.t.startsWith(s.t)) miss.push([s.t, b.t]);
+      s.q.forEach(q => {
+        if (!LISTS.includes(q.x) && q.o.length && !all.includes(letters(q.x))) miss.push(q.x);
+        q.o.forEach(o => { if (!all.includes(letters(o))) miss.push(o); });
+      });
+    });
+  });
+  check(n + ': every section, question and option of the form, in its order', !miss.length, miss);
+  check(n + ': rule note of each form', r.blocks.every((b, i) => b.part === 'Evaluarea situațieiSe completează potrivit regulilor de la pct. ' + EC[ids[i]][3]), r.blocks.map(b => b.part));
+  const t = r.boxes.map(b => b.t), once = ['Detalii despre beneficiar', 'Detalii evaluare complexă', ids.includes('ec-vf') ? 'Echipa multidisciplinară teritorială (după caz)' : 'Echipa multidisciplinară (după caz)', 'Concluziile evaluării complexe', 'Semnături'];
+  check(n + ': beneficiary, details, team, conclusions and signatures once, around the forms', once.every(x => t.filter(y => y === x).length === 1) && t.slice(0, 2).join() === once.slice(0, 2).join() && t.slice(-3).join() === once.slice(2).join(), t);
+  check(n + ': rows, boxes and headings do not split', !r.split.length, r.split);
+  if (p) {
+    check(n + ': A4 portrait, case id and page number on every page', /^59[45][.\d]* x 84[12]/.test(p.size) && p.pages.every((x, i) => x.includes('Caz ID ' + id) && x.includes(`Pagina ${i + 1} din ${p.pages.length}`)), [p.size, p.pages.map(x => x.trim().split('\n').pop())]);
+    const last = p.pages.map(x => norm(x.trim().split('\n').slice(0, -1).join('\n').trim().split('\n').pop())), heads = [...t, 'Necesități:', 'Concluzia managerului de caz'];
+    check(n + ': no heading alone at the bottom of a page', !last.some(x => heads.includes(x) || /^Evaluarea situației|^FORMULAR NR/.test(x)), last);
+    const end = p.pages.filter(x => /Concluziile evaluării complexe|Refuzul sau imposibilitatea semnării/.test(x)).length;
+    check(n + ': conclusions and signatures on one page', end === 1, end);
+  }
+};
+const norm = s => s.replace(/\s+/g, ' ').trim();
+const box = (o, t) => o.boxes.find(b => b.t.startsWith(t));
+const EC_CASE = (risks, more = '') => `const c=DB.caz('7HQ2M4XKPVDNL'); c.formulare={}; c.evalComplexa={risks:${JSON.stringify(risks)}.map(d=>({den:d,confirmed:true,interventionMeasures:[]}))}; ${more} await open('#/caz/7HQ2M4XKPVDNL');`;
+
 const L1 = ['Inițiere caz', 'Evaluare inițială', 'Evaluare complexă', 'Elaborare PIA', 'Monitorizare și revizuire PIA', 'Închiderea cazului'];
 const HEAD1 = 'Caz ID|Creat|Manager de Caz|Persoană|IDNP/BP/EC';
 const slug = s => s.normalize('NFD').replace(/[^\w ]/g, '').toLowerCase().replace(/ /g, '-');
@@ -134,7 +189,7 @@ try {
   };
   let r, p, stages = '';
   for (const s of L1) {
-    if (s === 'Elaborare PIA') { stages += '|' + EMPTY[s][1]; continue; }
+    if (s === 'Elaborare PIA' || s === 'Evaluare complexă') { stages += '|' + EMPTY[s][1]; continue; }
     r = await evaluate(`await tab(${JSON.stringify(s)}); return await report('Tipărire etapă');`);
     p = await pdf('nivel1-gol-' + slug(s));
     const n = 'L1 stage empty, ' + s;
@@ -145,7 +200,6 @@ try {
       const f = await evaluate(`return FormularePas.aplicabile(DB.caz('7HQ2M4XKPVDNL'),'InitialEvaluation').map(t=>[t.name,t.sections.flatMap(s=>s.questions).filter(q=>!q.conditional).map(q=>q.text)])`);
       check(n + ': unfilled form prints all its visible questions, blank', f.length > 0 && r.h4.join() === f.map(x => x[0]).join() && r.pairs.filter(q => q[3]).map(q => q[0]).join('|') === f.flatMap(x => x[1]).join('|') && r.pairs.filter(q => q[3]).every(q => q[1] === ''), [f, r.h4]);
     }
-    if (s === 'Evaluare complexă') check(n + ': risk with its state', r.h4.join() === 'Violență în familieConfirmat', r.h4);
     if (/^Monitorizare/.test(s)) check(n + ': no revision yet, line for the missing provider', r.p.includes('Nu s-a efectuat nicio monitorizare și revizuire') && line(r, 'Prestator'), [r.p, r.pairs]);
   }
   r = await pia();
@@ -163,6 +217,7 @@ try {
   r = await evaluate(`DB.caz('7HQ2M4XKPVDNL').interventieCriza=true; return await report('Tipărire');`);
   p = await pdf('nivel1-gol-complet');
   common('L1 full empty', r, p, 'Raport de caz', ['Antetul Cazului', ...L1.slice(0, 5)]);
+  check('L1 full empty: the Complex Evaluation part is unchanged', r.h3.includes('Detaliile evaluării complexe') && r.h3.includes('Vulnerabilități') && r.h4.includes('Violență în familieConfirmat') && !/FORMULAR NR/i.test(r.text), [r.h3, r.h4]);
   check('L1 full empty: the stages reached, each with the fields of its own print, header once', keys(r) === HEAD1 + stages, [keys(r), stages]);
   stages = '';
 
@@ -203,6 +258,18 @@ try {
       check('PIA form filled: the case manager is named', !!field(r, 'Managerul de caz'), r.fields);
       continue;
     }
+    if (s === 'Evaluare complexă') {
+      stages += '|Data completării|Comentarii|Referire la servicii sociale|Prestatii sociale';
+      r = await ec();
+      p = await pdf('nivel1-completat-evaluare-complexa');
+      const n = 'EC form, measures and a risk with no form';
+      await ecCommon(n, p, r, '7HQ2M4XKPVDNL', ['ec-vf']);
+      check(n + ': stage values', field(r, 'Data evaluării complexe') === '22.07.2026' && field(r, 'Sinteza evaluării (necesitățile identificate și prioritare, factorii de risc și de protecție, resursele disponibile)').startsWith('Complexă.'), r.fields);
+      check(n + ': the measures of the stage are on the line of the form', ticked(box(r, 'Măsuri de asistență').b).includes('Alte măsuri: Prestatii sociale – ASC Botanica; Referire la servicii sociale – STAS Chișinău'), box(r, 'Măsuri de asistență').b);
+      check(n + ': the risk with no form keeps its block and state', r.h3.includes('Vulnerabilități') && r.h4.join() === 'Sărăcie extremăInfirmat', [r.h3, r.h4]);
+      check(n + ': team member in the table, three rows', box(r, 'Echipa').rows.length === 3 && box(r, 'Echipa').rows[0].join('|') === '1.|Rusu Elena|Asistent social||068000111, elena.rusu@example.com|', box(r, 'Echipa').rows);
+      continue;
+    }
     r = await evaluate(`await tab(${JSON.stringify(s)}); return await report('Tipărire etapă');`);
     p = await pdf('nivel1-completat-' + slug(s));
     const n = 'L1 stage filled, ' + s;
@@ -210,13 +277,58 @@ try {
     if (s !== 'Închiderea cazului') stages += '|' + r.pairs.slice(5).map(q => q[0]).join('|');
     check(n + ': entered values are printed', expected[s].every(v => r.text.includes(v)), [expected[s].filter(v => !r.text.includes(v)), r.text]);
     if (s === 'Evaluare inițială') check(n + ': household is one table, no crisis row', r.th.includes('Nume, prenume|IDNP/BP/EC|Data nașterii|Sex|Statut ocupațional|În gospodărie din') && val(r, 'Intervenție de criză') === undefined, r.th);
-    if (s === 'Evaluare complexă') check(n + ': measures only for the confirmed risk, no form', r.pairs.length === 5 + 2 + 2 && !/Formular/.test(r.text), r.pairs);
     if (/^Monitorizare/.test(s)) check(n + ': only the last revision', !/20\.08\.2026|Prin telefon/.test(r.text), r.text);
   }
   r = await evaluate(`return await report('Tipărire');`);
   p = await pdf('nivel1-completat-complet');
   common('L1 full filled', r, p, 'Raport de caz', ['Antetul Cazului', ...L1.slice(0, 5)]);
   check('L1 full filled: values of every stage, same fields as the stage prints', L1.slice(0, 5).every(s => expected[s].every(v => r.text.includes(v))) && keys(r) === HEAD1 + stages, [keys(r), stages]);
+
+  // ------------------------------------------------------------ Level 1, Complex Evaluation: the six forms, empty and filled
+  await evaluate(`const c=DB.caz('7HQ2M4XKPVDNL'); window.__ec=JSON.stringify([c.evalComplexa,c.formulare]);`);
+  const ALL = `FormularePas.aplicabile(c,'ComplexEvaluation').forEach(t=>{const R={}; t.sections.forEach(s=>s.questions.forEach(q=>{const o=q.options.map(x=>x.text);
+      R[q.id]=q.type==='Alegere multipla'?[...new Set([o[0],o[o.length-1]])]:o.length?o[0]:q.type==='Numeric'?'7':'Text de test';})); c.formulare[t.id]={raspunsuri:R};});`;
+  for (const [f, [nr, risk]] of Object.entries(EC)) {
+    await evaluate(EC_CASE([risk]));
+    r = await ec(); p = await pdf(`formular-${nr}-gol`);
+    let n = `EC form ${nr} empty`;
+    await ecCommon(n, p, r, '7HQ2M4XKPVDNL', [f]);
+    check(n + ': nothing ticked outside the beneficiary card, fields blank for the pen', r.boxes.slice(1).every(b => !ticked(b.b)) && r.boxes.slice(1).every(b => b.f.every(x => x[1] === '' || x[0] === 'Managerul de caz')) && box(r, 'Echipa').rows.every(x => x.slice(1).join('') === ''), r.boxes.slice(1).map(b => [b.t, ticked(b.b), b.f.filter(x => x[1])]));
+    const child = nr === 7 || nr === 8;
+    check(n + ': beneficiary from the register, child label on the child forms', field(r, (child ? 'Copilul' : 'Beneficiarul') + ': nume, prenume') === 'Ceban Maria' && field(r, child ? 'Părintele/reprezentantul legal' : 'Beneficiarul/reprezentantul legal') === '', r.fields);
+    check(n + ': notes of its own only', /Adresa locului sigur nu se consemnează/.test(r.text) === (nr === 10) && /Notă: Indicatorii bifați/.test(r.text) === (nr === 8) && /Progresul de la evaluarea inițială/.test(r.text) === (nr === 10) && r.boxes.some(b => b.t === 'Riscul') === (nr === 10), r.boxes.map(b => b.t));
+    await evaluate(EC_CASE([risk], `c.evalComplexa.data='2026-07-22'; ${ALL}`));
+    r = await ec(); p = await pdf(`formular-${nr}-completat`);
+    n = `EC form ${nr} filled`;
+    await ecCommon(n, p, r, '7HQ2M4XKPVDNL', [f]);
+    // each answer seen on screen is ticked, and nothing else
+    const a = await evaluate(`const c=DB.caz('7HQ2M4XKPVDNL'); const t=DB.formulareOrdin.find(x=>x.id==='${f}'); const R=c.formulare[t.id].raspunsuri; return t.sections.slice(0,-1).filter(s=>s.title!=='Detalii evaluare complexă').map(s=>s.questions.filter(q=>q.options.length&&FormularePas.vizibila(t,q,R)).reduce((n,q)=>n+[].concat(R[q.id]).length,0))`);
+    const got = r.blocks[0].boxes.map(b => b.b.filter(x => x[1]).length);
+    check(n + ': every answer is ticked in its section, nothing else', a.join() === got.join(), [a, got]);
+    check(n + ': confirmed, text and numbers in place', ticked(box(r, 'Concluziile').b).startsWith('Se confirmă') && /Text de test/.test(box(r, 'Concluziile').f.flat().join()), box(r, 'Concluziile'));
+    if ([9, 10, 12].includes(nr)) check(n + ': the number asked inside a question is on its line', r.blocks[0].boxes.some(b => b.q.some(x => /\(număr: 7\)\?/.test(x))), r.blocks[0].boxes.map(b => b.q));
+  }
+
+  // two vulnerabilities, one of them rejected
+  await evaluate(EC_CASE(['Violență în familie', 'Venituri Mici'], `c.evalComplexa.data='2026-07-22'; ${ALL} c.evalComplexa.risks[1].confirmed=false;`));
+  r = await ec(); p = await pdf('formular-10-si-9-completat');
+  await ecCommon('EC two vulnerabilities', p, r, '7HQ2M4XKPVDNL', ['ec-vf', 'ec-vm']);
+  const states = box(r, 'Concluziile').b.filter(x => /^(Se|Nu se) confirmă$/.test(x[0])).map(x => x[1] ? 1 : 0).join('');
+  check('EC two vulnerabilities: one state row each, the rejected one keeps its form and answers', states === '101001' && ticked(r.blocks[1].boxes[1].b) !== '', [states, r.blocks[1].boxes[1]]);
+  if (p) check('EC two vulnerabilities: the second form starts on a new page', p.pages.some((x, i) => i > 0 && /^FORMULAR NR\. 9/i.test(x.trim())), p.pages.map(x => x.trim().split('\n')[0]));
+
+  // signatures given on screen
+  await evaluate(EC_CASE(['Violență în familie'], `const px='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+    c.evalComplexa.semnare={versiune:1,finalizat:true,istoric:[],semnaturi:[{cheie:'beneficiar',calitate:'Beneficiar',nume:'Ceban Maria',semnatura:px,data:'2026-07-29 10:00'},{cheie:'manager',confirmare:true,calitate:'Manager de caz ASC',nume:'Ana Cebotari',data:'2026-07-29 10:00'}]};`));
+  r = await ec(); const sg = box(r, 'Semnături').f;
+  check('EC signatures: the drawn one as an image, the manager as electronic confirmation with its date', r.imgs === 1 && sg.some(x => x[0] === 'Semnătura' && x[1] === 'Confirmat electronic') && sg.some(x => x[0] === 'Data' && x[1] === '29.07.2026') && sg.some(x => x[0] === 'Beneficiarul/reprezentantul legal' && x[1] === 'Ceban Maria'), [r.imgs, sg]);
+
+  // only risks with no model: the print of the stage stays as it was
+  await evaluate(EC_CASE(['Sărăcie extremă', 'Victima infracțiunilor']));
+  r = await evaluate(`await tab('Evaluare complexă'); return await report('Tipărire etapă');`);
+  common('EC risks with no form', r, null, 'Raport de caz', ['Antetul Cazului', 'Evaluare complexă']);
+  check('EC risks with no form: the block of today', r.h3.join() === EMPTY['Evaluare complexă'][0] && r.h4.join() === 'Sărăcie extremăConfirmat,Victima infracțiunilorConfirmat', [r.h3, r.h4]);
+  await evaluate(`const c=DB.caz('7HQ2M4XKPVDNL'); [c.evalComplexa,c.formulare]=JSON.parse(window.__ec); await open('#/caz/7HQ2M4XKPVDNL');`);
 
   // ------------------------------------------------------------ Level 1, partly filled form
   r = await evaluate(`const c=DB.caz('7HQ2M4XKPVDNL'); const t=FormularePas.aplicabile(c,'InitialEvaluation')[0]; const q=t.sections[0].questions.find(x=>!x.conditional&&x.options&&x.options.length)||t.sections[0].questions[0];

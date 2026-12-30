@@ -187,9 +187,10 @@ try {
   r = await evaluate(`(()=>{ const ec=DB.formulareOrdin.filter(t=>t.document==='EC'); const q=t=>t.sections.flatMap(s=>s.questions);
     return { test: ec.flatMap(t=>q(t).flatMap(x=>[x.text,...x.options.map(o=>o.text)])).filter(x=>/^Test \\d/.test(x)), gol: ec.filter(t=>q(t).some(x=>/^Alegere|^Da/.test(x.type)&&x.options.length<1)).length,
       dna: ec.map(t=>t.id+':'+q(t).filter(x=>x.options.map(o=>o.text).join()==='Da,Nu,Nu este aplicabil').length).join(), masuri: ec.map(t=>q(t).find(x=>x.text==='Se propune').options.length).join(),
-      riscuri:[...new Set(ec.flatMap(t=>q(t).filter(x=>x.effect).flatMap(x=>x.options.map(o=>o.risc))))].filter(x=>!ScreenCasesProd.NOM.vulnerabilitate.includes(x)) }; })()`);
+      riscuri:[...new Set(ec.flatMap(t=>q(t).filter(x=>x.effect).flatMap(x=>x.options.map(o=>o.risc||'fără risc: '+t.id+' '+o.text))))].filter(x=>!ScreenCasesProd.NOM.vulnerabilitate.includes(x)) }; })()`);
   check('EC: no "Test 1/Test 2" left, question and measure counts of the documents', !r.test.length && !r.gol && r.dna === 'ec-cd:28,ec-csd:35,ec-de:24,ec-vf:51,ec-vm:32,ec-ref:33' && r.masuri === '23,22,25,15,16,13', r);
-  check('EC: every other vulnerability can be added as a risk', !r.riscuri.length, r);
+  // form 12 names the victim of human trafficking, which is not a risk of the platform: the tick adds nothing
+  check('EC: every other vulnerability can be added as a risk, except the one the platform does not have', r.riscuri.join() === 'fără risc: ec-ref Victimă a traficului de ființe umane', r);
 
   // Complex Evaluation: fields that depend on an answer, two levels deep
   r = await evaluate(`(async()=>{${H}

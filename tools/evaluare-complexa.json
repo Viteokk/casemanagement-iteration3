@@ -10,7 +10,7 @@
   "opinion": "Opinia beneficiarului/ reprezentantului/ responsabilului legal",
   "sections": [
    {
-    "title": "Autoîngrijire (în raport cu vârsta copilului)",
+    "title": "1. Autoîngrijire (în raport cu vârsta copilului)",
     "questions": [
      {
       "type": "Alegere multipla",
@@ -74,7 +74,7 @@
     ]
    },
    {
-    "title": "Dezvoltare, sănătate și comportament (se consemnează manifestările observabile, fără diagnostic)",
+    "title": "2. Dezvoltare, sănătate și comportament (se consemnează manifestările observabile, fără diagnostic)",
     "questions": [
      {
       "type": "Alegere multipla",
@@ -144,7 +144,7 @@
     ]
    },
    {
-    "title": "Educația",
+    "title": "3. Educația",
     "questions": [
      {
       "type": "Alegere unica",
@@ -316,7 +316,7 @@
     ]
    },
    {
-    "title": "Familia și rețeaua de suport",
+    "title": "4. Familia și rețeaua de suport",
     "questions": [
      {
       "type": "Alegere unica",
@@ -403,7 +403,7 @@
     ]
    },
    {
-    "title": "Locuința",
+    "title": "5. Locuința",
     "questions": [
      {
       "type": "Alegere unica",
@@ -489,7 +489,7 @@
     ]
    },
    {
-    "title": "Comunicarea și accesul la servicii",
+    "title": "6. Comunicarea și accesul la servicii",
     "questions": [
      {
       "type": "Alegere unica",
@@ -1168,7 +1168,7 @@
   "opinion": "Opinia beneficiarului/ reprezentantului/ responsabilului legal",
   "sections": [
    {
-    "title": "Autoîngrijire",
+    "title": "1. Autoîngrijire",
     "questions": [
      {
       "type": "Alegere multipla",
@@ -1231,7 +1231,7 @@
     ]
    },
    {
-    "title": "Limitări de funcționalitate și sănătate (se consemnează manifestările observabile, fără diagnostic)",
+    "title": "2. Limitări de funcționalitate și sănătate (se consemnează manifestările observabile, fără diagnostic)",
     "questions": [
      {
       "type": "Alegere multipla",
@@ -1290,7 +1290,7 @@
     ]
    },
    {
-    "title": "Starea emoțională",
+    "title": "3. Starea emoțională",
     "questions": [
      {
       "type": "Alegere unica",
@@ -1340,7 +1340,7 @@
     ]
    },
    {
-    "title": "Venituri și rețeaua de suport",
+    "title": "4. Venituri și rețeaua de suport",
     "questions": [
      {
       "type": "Alegere unica",
@@ -1404,7 +1404,7 @@
     ]
    },
    {
-    "title": "Locuința",
+    "title": "5. Locuința",
     "questions": [
      {
       "type": "Alegere unica",
@@ -1502,7 +1502,7 @@
     ]
    },
    {
-    "title": "Familia, comunicarea și accesul la servicii",
+    "title": "6. Familia, comunicarea și accesul la servicii",
     "questions": [
      {
       "type": "Alegere unica",
@@ -1586,7 +1586,7 @@
     ]
    },
    {
-    "title": "Drepturi și securitate",
+    "title": "7. Drepturi și securitate",
     "questions": [
      {
       "type": "Alegere unica",
@@ -3653,7 +3653,8 @@
    "Copil în situație defavorizată",
    "Copil în situație de risc",
    "Violență în familie",
-   "Victima infracțiunilor"
+   "Victimă a traficului de ființe umane",
+   "Victimă a infracțiunii"
   ]
  }
 ]

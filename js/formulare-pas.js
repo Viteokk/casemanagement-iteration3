@@ -329,5 +329,5 @@ var FormularePas = (function () {
   }
 
   return { subRisc: subRisc, faraRisc: faraRisc, raport: raport, cheie: cheie, aplicabile: aplicabile, riscNou: riscNou,
-           instantaneu: instantaneu, raspunsuriCitire: raspunsuriCitire };
+           instantaneu: instantaneu, raspunsuriCitire: raspunsuriCitire, vizibila: vizibila };
 })();

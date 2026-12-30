@@ -1458,6 +1458,32 @@ table.tbl tbody tr:last-child > td { border-bottom: 0; }
   .pia__nume { flex: 1; min-height: 5mm; border-bottom: 0.75pt solid #555; }
   .pia__semnaturi { margin-top: 5pt; break-inside: avoid; }
   .pia__semnaturi .pia__v { min-height: 9mm; }
+  .raport img { display: block; max-width: 100%; height: 9mm; object-fit: contain; }
+
+  /* Formularele de evaluare complexă: casetele se pot întinde pe două pagini, rândurile și titlurile nu se rup. */
+  .pia__nota { margin-left: 8pt; font-weight: 700; }
+  .ec__antet { margin: 1pt 0 3pt; }
+  .ec__titlu { display: flex; align-items: baseline; gap: 6pt; margin-top: 2pt; break-inside: avoid; break-after: avoid; }
+  .ec__titlu span { flex: none; font-size: 9pt; text-transform: uppercase; color: #444; }
+  .raport .ec__titlu h1, .raport .ec__titlu h2 { margin: 0; padding: 0; border: 0; font-size: 11pt; text-transform: uppercase; }
+  .ec__final { break-inside: avoid; }
+  .ec__bloc .ec__titlu { margin-top: 10pt; }
+  .ec__bloc + .ec__bloc { break-before: page; }
+  .ec__bloc + .ec__bloc .ec__titlu { margin-top: 0; }
+  .ec__bloc .pia__caseta { break-inside: auto; }
+  .ec__parte { display: flex; align-items: baseline; gap: 8pt; margin-top: 8pt; break-inside: avoid; break-after: avoid; font-size: 8.5pt; color: #444; }
+  .raport .ec__parte h2 { flex: none; margin: 0; padding: 0; border: 0; font-size: 12pt; }
+  .ec__nota { margin-top: 6pt; font-size: 8pt; break-inside: avoid; }
+  .raport p.ec__nota { margin-top: 6pt; break-after: auto; }
+  .ec__q { margin-top: 3pt; break-inside: avoid; }
+  .ec__da { display: grid; grid-template-columns: 1fr 62mm; gap: 5mm; align-items: center; }
+  .ec__raspuns { display: grid; grid-template-columns: 13mm 13mm 1fr; }
+  .ec__q .pia__rand { margin-top: 2pt; }
+  .ec__doua { display: grid; grid-template-columns: 1fr 1fr; gap: 3pt 6mm; margin-top: 3pt; }
+  .ec__doua > * { break-inside: avoid; }
+  .ec__loc { display: inline-block; min-width: 14mm; min-height: 1.2em; padding: 0 2pt; border-bottom: 0.75pt solid #555; vertical-align: bottom; overflow-wrap: anywhere; }
+  .ec__loc--lung { min-width: 45mm; }
+  .ec__stare { display: inline-flex; gap: 10pt; }
 }
 
 /* text de document care se compune singur: apare doar pe hârtie */

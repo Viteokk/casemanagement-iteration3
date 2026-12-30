@@ -3947,7 +3947,7 @@ DB.formulareOrdin = [
   "sections": [
    {
     "id": "s1",
-    "title": "Autoîngrijire (în raport cu vârsta copilului)",
+    "title": "1. Autoîngrijire (în raport cu vârsta copilului)",
     "questions": [
      {
       "id": "q1",
@@ -4130,7 +4130,7 @@ DB.formulareOrdin = [
    },
    {
     "id": "s2",
-    "title": "Dezvoltare, sănătate și comportament (se consemnează manifestările observabile, fără diagnostic)",
+    "title": "2. Dezvoltare, sănătate și comportament (se consemnează manifestările observabile, fără diagnostic)",
     "questions": [
      {
       "id": "q7",
@@ -4314,7 +4314,7 @@ DB.formulareOrdin = [
    },
    {
     "id": "s3",
-    "title": "Educația",
+    "title": "3. Educația",
     "questions": [
      {
       "id": "q13",
@@ -4757,7 +4757,7 @@ DB.formulareOrdin = [
    },
    {
     "id": "s4",
-    "title": "Familia și rețeaua de suport",
+    "title": "4. Familia și rețeaua de suport",
     "questions": [
      {
       "id": "q30",
@@ -5007,7 +5007,7 @@ DB.formulareOrdin = [
    },
    {
     "id": "s5",
-    "title": "Locuința",
+    "title": "5. Locuința",
     "questions": [
      {
       "id": "q39",
@@ -5255,7 +5255,7 @@ DB.formulareOrdin = [
    },
    {
     "id": "s6",
-    "title": "Comunicarea și accesul la servicii",
+    "title": "6. Comunicarea și accesul la servicii",
     "questions": [
      {
       "id": "q47",
@@ -7401,7 +7401,7 @@ DB.formulareOrdin = [
   "sections": [
    {
     "id": "s1",
-    "title": "Autoîngrijire",
+    "title": "1. Autoîngrijire",
     "questions": [
      {
       "id": "q1",
@@ -7579,7 +7579,7 @@ DB.formulareOrdin = [
    },
    {
     "id": "s2",
-    "title": "Limitări de funcționalitate și sănătate (se consemnează manifestările observabile, fără diagnostic)",
+    "title": "2. Limitări de funcționalitate și sănătate (se consemnează manifestările observabile, fără diagnostic)",
     "questions": [
      {
       "id": "q7",
@@ -7726,7 +7726,7 @@ DB.formulareOrdin = [
    },
    {
     "id": "s3",
-    "title": "Starea emoțională",
+    "title": "3. Starea emoțională",
     "questions": [
      {
       "id": "q12",
@@ -7868,7 +7868,7 @@ DB.formulareOrdin = [
    },
    {
     "id": "s4",
-    "title": "Venituri și rețeaua de suport",
+    "title": "4. Venituri și rețeaua de suport",
     "questions": [
      {
       "id": "q17",
@@ -8029,7 +8029,7 @@ DB.formulareOrdin = [
    },
    {
     "id": "s5",
-    "title": "Locuința",
+    "title": "5. Locuința",
     "questions": [
      {
       "id": "q22",
@@ -8299,7 +8299,7 @@ DB.formulareOrdin = [
    },
    {
     "id": "s6",
-    "title": "Familia, comunicarea și accesul la servicii",
+    "title": "6. Familia, comunicarea și accesul la servicii",
     "questions": [
      {
       "id": "q31",
@@ -8495,7 +8495,7 @@ DB.formulareOrdin = [
    },
    {
     "id": "s7",
-    "title": "Drepturi și securitate",
+    "title": "7. Drepturi și securitate",
     "questions": [
      {
       "id": "q38",
@@ -14534,7 +14534,13 @@ DB.formulareOrdin = [
        },
        {
         "id": "q58_o7",
-        "text": "Victima infracțiunilor",
+        "text": "Victimă a traficului de ființe umane",
+        "score": 0,
+        "risc": null
+       },
+       {
+        "id": "q58_o8",
+        "text": "Victimă a infracțiunii",
         "score": 0,
         "risc": "Victima infracțiunilor"
        }
