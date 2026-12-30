@@ -61,7 +61,8 @@ var RaportCaz = (function () {
     window.addEventListener('afterprint', curata, { once: true });
     /* Dialogul se deschide după ce fontul e gata, altfel ar lipsi de pe hârtie. */
     Promise.race([
-      Promise.all([400, 600, 700].map(function (g) { return document.fonts.load(g + ' 12px Onest', 'aăș'); })).catch(function () {}),
+      Promise.all([400, 600, 700].map(function (g) { return document.fonts.load(g + ' 12px Onest', 'aăș'); })
+        .concat([].map.call(document.querySelectorAll('#raport-tiparit img'), function (i) { return i.decode(); }))).catch(function () {}),
       new Promise(function (r) { setTimeout(r, 1500); })
     ]).then(function () { window.print(); });
   }
@@ -276,13 +277,19 @@ var RaportCaz = (function () {
   function caseta(titlu, continut) { return el('section.pia__caseta', [ el('h2', titlu) ].concat(continut)); }
   function goale(lista, n) { return lista.concat(Array.from({ length: Math.max(0, n - lista.length) }, function () { return {}; })); }
 
-  function piaBeneficiar(c, g) {
+  /* subsolul fiecărei pagini a formularului */
+  function subsol(titlu, c) {
+    return el('style', '@page { margin-bottom: 18mm; @bottom-left { content: ' + JSON.stringify(titlu + '   Caz ID ' + c.id) +
+      '; font: 7.5pt Onest, sans-serif; color: #555; } @bottom-right { content: "Pagina " counter(page) " din " counter(pages); font: 7.5pt Onest, sans-serif; color: #555; } }');
+  }
+
+  function piaBeneficiar(c, g, nota, copil) {
     var b = DB.beneficiar(c.idnp) || {}, pc = c.persoanaContact || {};
     var membri = ((g || {}).membri || []).map(function (m) { return nume(Household.persoana(m) || {}); });
     return caseta('Detalii despre beneficiar', [
-      el('h3', 'Cartela beneficiarului'),
+      el('h3', [ 'Cartela beneficiarului', nota ? el('span.pia__nota', nota) : null ]),
       grila([
-        camp(6, 'Beneficiarul: nume, prenume', c.beneficiar), camp(3, 'Data nașterii', data(b.dataNasterii)), camp(3, 'Sex', sex(b.sex)),
+        camp(6, (copil ? 'Copilul' : 'Beneficiarul') + ': nume, prenume', c.beneficiar), camp(3, 'Data nașterii', data(b.dataNasterii)), camp(3, 'Sex', sex(b.sex)),
         camp(6, 'IDNP sau alt identificator', act(b)), camp(3, 'Cetățenie', b.cetatenie), camp(3, 'Starea civilă', b.stareCivila)
       ]),
       rand('', [ bifa('Nu are IDNP', b.faraIdnp), bifa('Persoană readmisă', b.persoanaReadmisa) ]),
@@ -330,9 +337,7 @@ var RaportCaz = (function () {
   function piaFormular(c, ctx) {
     var pia = c.pia || {};
     return [
-      /* subsolul fiecărei pagini; Caz ID e al cazului tipărit */
-      el('style', '@page { margin-bottom: 18mm; @bottom-left { content: ' + JSON.stringify('Plan individualizat de asistență (PIA)   Caz ID ' + c.id) +
-        '; font: 7.5pt Onest, sans-serif; color: #555; } @bottom-right { content: "Pagina " counter(page) " din " counter(pages); font: 7.5pt Onest, sans-serif; color: #555; } }'),
+      subsol('Plan individualizat de asistență (PIA)', c),
       el('div.pia__antet', [ el('div', [ 'Caz ID ', el('b', c.id), el('span.pia__etapa', 'Elaborare PIA') ]), el('h1', 'Plan individualizat de asistență (PIA)') ]),
       piaBeneficiar(c, ctx.gospodarie),
       caseta('Detalii planului individualizat de asistență', grila([
@@ -384,7 +389,251 @@ var RaportCaz = (function () {
     ]);
   }
 
+  /* ------------------------------------------------------------ formularele nr. 6–10 și 12, Evaluare complexă
+     Întrebările și opțiunile vin din șablonul formularului (DB.formulareOrdin); aici stă doar ce e numai pe hârtie. */
+  var EC = {
+    'ec-de': { nr: 6, den: 'Dizabilitate și/sau etate', reguli: '14.' },
+    'ec-cd': { nr: 7, den: 'Copil cu dizabilități', copil: true, reguli: '14. Capacitățile se evaluează în raport cu vârsta și dezvoltarea copilului.' },
+    'ec-csd': { nr: 8, den: 'Copil în situație defavorizată', titlu: 'copilului în situație defavorizată', copil: true, reguli: '14.',
+      nota: 'Notă: Indicatorii bifați în domeniile de bunăstare au scopul de a constata dificultățile potențiale cu care se confruntă copilul și de a fundamenta măsurile din PIA și referirea către servicii. Aceștia nu substituie evaluarea aprofundată a situației copilului și a familiei, care se realizează în cadrul serviciului social către care este referit cazul, conform instrumentelor de lucru ale acestuia, inclusiv celor aprobate prin Ordinul ministrului muncii și protecției sociale nr. 34/2026 pentru Serviciul social de sprijin pentru familiile cu copii. Formularele nr. 3 și 8 se transmit serviciului odată cu referirea, în condițiile pct. 182.3 și 187.' },
+    'ec-vm': { nr: 9, den: 'Venituri mici', reguli: '14.', etichete: { 'Numărul membrilor familiei': 'Numărul membrilor familiei (componența – conform Formularului nr. 3)' } },
+    'ec-vf': { nr: 10, den: 'Violență în familie', reguli: '14, 86.1 și 87.1.', cartela: 'Adresa locului sigur nu se consemnează', emd: 'Echipa multidisciplinară teritorială (după caz)' },
+    'ec-ref': { nr: 12, den: 'Refugiat', reguli: '14 și 86.3.' }
+  };
+  function mic(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
+  /* loc de scris în rând; mai lung pentru un text decât pentru un număr */
+  function loc(v, lung) { return el('span.ec__loc' + (lung ? '.ec__loc--lung' : ''), text(v)); }
+  function esteDa(q) { return q.options.map(function (o) { return o.text; }).join('|') === 'Da|Nu|Nu este aplicabil'; }
+  function esteAlegere(q) { return q.options.length > 0; }
+
+  /* Formularele riscurilor din etapă, în ordinea lor; un formular comun la două riscuri apare o dată. */
+  function ecFormulare(c) {
+    var lista = [];
+    ((c.evalComplexa || {}).risks || []).forEach(function (r) {
+      var t = (DB.formulareOrdin || []).filter(function (x) {
+        return EC[x.id] && x.display.rule.any.indexOf(r.den) !== -1;
+      })[0];
+      if (!t) return;
+      var F = lista.filter(function (x) { return x.t === t; })[0];
+      if (F) { F.riscuri.push(r); return; }
+      var R = ((c.formulare || {})[t.id] || {}).raspunsuri || {};
+      lista.push({ t: t, m: EC[t.id], riscuri: [ r ],
+        /* răspunsul unei întrebări care nu se mai vede pe ecran nu se tipărește */
+        val: function (q) { return q && FormularePas.vizibila(t, q, R) ? R[q.id] : undefined; } });
+    });
+    return lista;
+  }
+  function ecTitlu(F) { return 'Evaluare complexă a vulnerabilității ' + (F.m.titlu || F.m.den); }
+
+  /* Întrebările care depind de un răspuns (sau de orice răspuns) al întrebării q. */
+  function ecSub(F, q, raspuns) {
+    return F.t.sections.reduce(function (a, s) { return a.concat(s.questions); }, []).filter(function (x) {
+      return x.dependsOn === q.id && (!raspuns || x.dependsValue === raspuns);
+    });
+  }
+
+  /* Măsurile alese în etapă pentru riscurile formularului. Modelul are pentru ele rândul „Alte măsuri”. */
+  function ecMasuri(F) {
+    return F.riscuri.filter(function (r) { return r.confirmed !== false; }).reduce(function (a, r) {
+      return a.concat((r.interventionMeasures || []).map(function (m) { return [ m.type, text(numeMasura(m)) ].filter(Boolean).join(' – '); }));
+    }, []);
+  }
+
+  /* Textul unei opțiuni, cu locurile de completat din ea. */
+  function ecOptiune(F, q, o) {
+    if (o.text === 'Alte măsuri') return [ 'Alte măsuri: ', loc([ text(F.val(ecSub(F, q, o.text)[0])) ].concat(ecMasuri(F)).filter(Boolean).join('; '), true) ];
+    var sub = ecSub(F, q, o.text).filter(function (x) { return !esteAlegere(x); });
+    if (!sub.length) return o.text;
+    var ultima = sub[sub.length - 1], v = loc(F.val(ultima), ultima.type === 'Text deschis');
+    if (/altele\)$/.test(o.text)) return [ o.text.slice(0, -1) + ': ', v, ')' ];
+    if (sub[0].text === 'Numărul copiilor minori') return [ o.text + ' (număr: ', v, ')' ];
+    return [ o.text ].concat(sub.length > 1 ? [ ' (denumirea: ', loc(F.val(sub[0]), true), ')' ] : [], ': ', v);
+  }
+  function ecBife(F, q, clasa) {
+    var v = [].concat(F.val(q) || []);
+    return el('div.' + clasa, q.options.map(function (o) {
+      return bifa(esteDa(q) ? o.text : ecOptiune(F, q, o), v.indexOf(o.text) !== -1 || (o.text === 'Alte măsuri' && ecMasuri(F).length > 0));
+    }));
+  }
+
+  /* O întrebare cu ce ține de ea: numărul cerut în text și opțiunile de sub „Da” / „Nu”. */
+  function ecIntrebare(F, q) {
+    if (!esteDa(q)) {
+      return el('div.ec__q', [ el('div', q.text), ecBife(F, q, 'pia__rand') ]);
+    }
+    var sub = ecSub(F, q).filter(function (x) { return !esteAlegere(x) || !esteDa(x); });
+    var numar = sub.filter(function (x) { return !esteAlegere(x); })[0], liste = sub.filter(esteAlegere);
+    var titlu = numar ? [ q.text.replace(/\?$/, '') + ' (' + mic(numar.text) + ': ', loc(F.val(numar), numar.type === 'Text deschis'), ')?' ] : [ q.text ];
+    if (q.conditional) titlu.push(' (se completează dacă răspunsul la întrebarea anterioară este „' + q.dependsValue.toUpperCase() + '”)');
+    if (q.tooltip) titlu.push(' (' + mic(q.tooltip) + ')');
+    if (liste.length && !/^Există /.test(q.text)) titlu.push(' Dacă ' + liste[0].dependsValue.toUpperCase() + ', ' + mic(liste[0].text) + ':');
+    return el('div.ec__q', [
+      el('div.ec__da', [ el('div', titlu), ecBife(F, q, 'ec__raspuns') ])
+    ].concat(liste.map(function (x) { return ecBife(F, x, 'pia__rand'); })));
+  }
+
+  var EC_BIFE = { 'Necesități': 1, 'Se bifează': 1, 'Se propune': 1 };
+  var EC_TITLURI = {
+    'Necesități identificate': 'Necesități identificate (se bifează necesitățile identificate)',
+    'Măsuri de asistență recomandate': 'Măsuri de asistență recomandate (se bifează măsurile recomandate)',
+    'Măsuri recomandate': 'Măsuri recomandate (se bifează măsurile recomandate)'
+  };
+  function ecIntrebari(F, lista) {
+    var randuri = [], campuri = [];
+    function inchide() {
+      if (campuri.length) randuri.push(grila(campuri.map(function (q) {
+        return camp(12 / campuri.length, (F.m.etichete || {})[q.text] || q.text, F.val(q));
+      })));
+      campuri = [];
+    }
+    lista.forEach(function (q) {
+      /* ce depinde de o altă întrebare se tipărește la ea; „Da / Nu” condiționat are rândul lui */
+      if (q.conditional && !esteDa(q)) return;
+      if (!esteAlegere(q)) { campuri.push(q); return; }
+      inchide();
+      randuri.push(EC_BIFE[q.text] ? ecBife(F, q, 'ec__doua') : ecIntrebare(F, q));
+    });
+    inchide();
+    return randuri;
+  }
+
+  function ecSectiune(F, s) {
+    var cont = ecIntrebari(F, s.questions);
+    if (s.part) {
+      var i = s.questions.map(function (q) { return q.text; }).indexOf('Necesități');
+      if (i !== -1) cont = ecIntrebari(F, s.questions.slice(0, i)).concat(el('h3', 'Necesități:'), ecIntrebari(F, s.questions.slice(i)));
+    }
+    return caseta(EC_TITLURI[s.title] || s.title, cont);
+  }
+
+  function ecAlteVulnerabilitati(F, s) {
+    var v = F.val(s.questions[0]), alese = F.val(s.questions[1]) || [];
+    return caseta('Alte vulnerabilități identificate (pct. 69 și 92)', rand('', [ bifa('Nu', v === 'Nu'), bifa('Da:', v === 'Da') ].concat(
+      s.questions[1].options.map(function (o) {
+        return bifa(o.text + (o.text === 'Copil în situație de risc' ? ' (se sesizează autoritatea tutelară locală)' : ''), alese.indexOf(o.text) !== -1);
+      }))));
+  }
+
+  /* Blocul unui formular: de la prima secțiune proprie până la „Alte vulnerabilități identificate”. */
+  function ecBloc(F, titlu) {
+    var sectiuni = F.t.sections.slice(0, -2).filter(function (s) { return s.title !== 'Detalii evaluare complexă'; });
+    var bloc = [ titlu ? el('div.ec__titlu', [ el('span', 'Formular nr. ' + F.m.nr), el('h2', ecTitlu(F)) ]) : null ];
+    sectiuni.forEach(function (s, i) {
+      if (s.part && !(sectiuni[i - 1] || {}).part) {
+        bloc.push(el('div.ec__parte', [ el('h2', s.part), el('span', 'Se completează potrivit regulilor de la pct. ' + F.m.reguli) ]));
+      }
+      if (F.m.nota && /^Măsuri/.test(s.title)) bloc.push(el('p.ec__nota', F.m.nota));
+      bloc.push(ecSectiune(F, s));
+    });
+    bloc.push(ecAlteVulnerabilitati(F, F.t.sections[F.t.sections.length - 2]));
+    return el('div.ec__bloc', bloc);
+  }
+
+  /* „Infirmat” pe risc = nu se confirmă. „Confirmat” e valoarea implicită a platformei, deci se bifează
+     doar dacă etapa e completată (are dată) sau dacă formularul o spune. */
+  function ecConfirmat(F, r, ev, conf) {
+    var v = F.val(conf);
+    if (r.confirmed === false || v === 'Infirmat') return false;
+    return v === 'Confirmat' || !!ev.data ? true : null;
+  }
+  function ecStare(v) { return el('span.ec__stare', [ bifa('Se confirmă', v === true), bifa('Nu se confirmă', v === false) ]); }
+
+  function ecConcluzii(forme, ev) {
+    var randuri = [], sinteza = [ text(ev.comentarii) ], opinii = {}, dupaOpinie = [];
+    forme.forEach(function (F) {
+      var q = F.t.sections[F.t.sections.length - 1].questions, n = q.length;
+      F.riscuri.forEach(function (r) {
+        var den = F.riscuri.length > 1 || r.den === 'Copil în situație de risc' ? r.den : F.m.den;
+        randuri.push(rand('Vulnerabilitatea „' + den + '”:', ecStare(ecConfirmat(F, r, ev, q[0]))));
+      });
+      q.slice(1, n - 2).filter(function (x) { return !x.conditional || x.dependsOn === q[0].id; }).forEach(function (x) {
+        if (F.t.id === 'ec-vf') {
+          var v = F.val(x);
+          randuri.push(rand(x.text + ':', ecStare(v ? v === 'Confirmat' : null)));
+        } else if (F.t.id === 'ec-csd') {
+          randuri.push(el('div.ec__q', [ el('div', 'Dacă se confirmă, se bifează circumstanțele constatate (pct. 86.2)'), ecBife(F, x, 'pia__rand') ]));
+        } else {
+          dupaOpinie.push(rand('', bifa(x.options[0].text + '. Refuzul nu este, prin sine, temei pentru încetarea managementului de caz și nu limitează accesul la alte măsuri de asistență socială (pct. 119.2).',
+            (F.val(x) || []).length > 0)));
+        }
+      });
+      sinteza.push(text(F.val(q[n - 2])));
+      var eticheta = F.m.copil
+        ? 'Opinia copilului și a părintelui/reprezentantului legal privind constatările evaluării și măsurile propuse (opinia copilului se solicită și se ia în considerare în funcție de vârstă și maturitate – Legea nr. 370/2023)'
+        : 'Opinia beneficiarului și, după caz, a reprezentantului legal/persoanei împuternicite/îngrijitorului privind constatările evaluării și măsurile propuse';
+      (opinii[eticheta] = opinii[eticheta] || []).push(text(F.val(q[n - 1])));
+    });
+    function lung(eticheta, valori) { return grila([ camp(12, eticheta, valori.filter(Boolean).join('\n'), true) ]); }
+    return caseta('Concluziile evaluării complexe', randuri.concat(
+      lung('Sinteza evaluării (necesitățile identificate și prioritare, factorii de risc și de protecție, resursele disponibile)', sinteza),
+      lung('Recomandările membrilor EMD (după caz)', []),
+      Object.keys(opinii).map(function (k) { return lung(k, opinii[k]); }), dupaOpinie,
+      el('h3', 'Concluzia managerului de caz'),
+      el('div.ec__doua', [ 'Elaborarea Planului individualizat de asistență (PIA);', 'Revizuirea PIA existent;', 'Continuarea măsurilor urgente de protecție și suport;',
+        'Referirea către autoritățile, instituțiile sau serviciile competente;',
+        'Începerea procedurii de închidere a cazului, dacă vulnerabilitatea nu se confirmă și nu există alta (pct. 103).' ].map(function (x) { return bifa(x); })),
+      lung('Argumentarea (inclusiv modul în care s-a ținut cont de opinia exprimată)', [])
+    ));
+  }
+
+  /* Semnătura dată pe ecran; confirmarea electronică a managerului ține loc de semnătură. */
+  function ecSemnatura(ev, cheie) {
+    return ((ev.semnare || {}).semnaturi || []).filter(function (x) { return x.cheie === cheie; })[0] || {};
+  }
+  function ecImagine(x) { return x.semnatura ? el('img', { src: x.semnatura, alt: '' }) : x.confirmare ? 'Confirmat electronic' : ''; }
+  function campSemnatura(lat, x) {
+    return el('div.pia__camp', { style: 'grid-column: span ' + lat }, [ el('div.pia__k', 'Semnătura'), el('div.pia__v', ecImagine(x)) ]);
+  }
+
+  function ecFormular(c, ctx, forme) {
+    var ev = c.evalComplexa, unul = forme.length === 1;
+    var emd = (ev.emd || []).filter(function (m) { return m && typeof m === 'object'; });
+    var fara = (ev.risks || []).filter(function (r) { return !forme.some(function (F) { return F.riscuri.indexOf(r) !== -1; }); });
+    var din = function (k) { return forme.map(function (F) { return F.m[k]; }).filter(Boolean)[0]; };
+    var copii = [];
+    forme.forEach(function (F) {
+      F.t.sections.filter(function (s) { return s.title === 'Detalii evaluare complexă'; }).forEach(function (s) {
+        s.questions.forEach(function (q) { copii.push(camp(4, q.text, F.val(q))); });
+      });
+    });
+    var manager = ecSemnatura(ev, 'manager'), beneficiar = ecSemnatura(ev, 'beneficiar');
+    var semneaza = [ 'Beneficiarul/reprezentantul legal', 'Părintele/reprezentantul legal' ].filter(function (x, i) {
+      return forme.some(function (F) { return !!F.m.copil === !!i; });
+    });
+    return [
+      subsol(unul ? 'Formular nr. ' + forme[0].m.nr + ' · Evaluare complexă – ' + forme[0].m.den + ' ·'
+        : 'Formularele nr. ' + forme.map(function (F) { return F.m.nr; }).join(', ') + ' · Evaluare complexă ·', c),
+      el('div.pia__antet.ec__antet', el('div', [ 'Caz ID ', el('b', c.id), el('span.pia__etapa', 'Evaluare complexă') ]))
+    ].concat(forme.map(function (F) {
+      return el('div.ec__titlu', [ el('span', 'Formular nr. ' + F.m.nr), el('h1', ecTitlu(F)) ]);
+    }), [
+      piaBeneficiar(c, ctx.gospodarie, din('cartela'), forme.every(function (F) { return F.m.copil; })),
+      caseta('Detalii evaluare complexă', grila([
+        camp(copii.length ? 4 : 6, 'Data evaluării complexe', data(ev.data)), camp(copii.length ? 4 : 6, 'Nr. documentului (generat de eSocial)')
+      ].concat(copii)))
+    ], forme.map(function (F) { return ecBloc(F, !unul); }), [
+      fara.length ? sectiune('Vulnerabilități', fara.map(function (r) {
+        return element(r.den, r.confirmed === false ? 'Infirmat' : 'Confirmat', masuriPeTip(r));
+      })) : null,
+      caseta(din('emd') || 'Echipa multidisciplinară (după caz)', el('table.raport__tabel', [
+        el('thead', el('tr', [ 'Nr.', 'Nume, prenume', 'Funcția', 'Instituția', 'Date de contact (după caz)', 'Semnătura' ].map(function (x) { return el('th', x); }))),
+        el('tbody', goale(emd, 3).map(function (m, i) {
+          return el('tr.raport__rand--loc', [ (i + 1) + '.', nume(m), text(m.functia), '', [ m.telefon, m.email ].filter(Boolean).join(', '),
+            ecImagine(m.id ? ecSemnatura(ev, 'emd:' + m.id) : {}) ].map(function (x) { return el('td', x); }));
+        }))
+      ])),
+      /* semnăturile stau pe aceeași pagină cu concluziile */
+      el('div.ec__final', [ ecConcluzii(forme, ev), caseta('Semnături', el('div.pia__semnaturi', [
+        grila([ camp(5, 'Managerul de caz', manager.nume || (DB.user(c.manager) || {}).nume), campSemnatura(4, manager), camp(3, 'Data', data(text(manager.data).slice(0, 10))) ])
+      ].concat(semneaza.map(function (x) {
+        return grila([ camp(5, x, beneficiar.nume), campSemnatura(7, beneficiar) ]);
+      }), grila([ camp(12, 'Refuzul sau imposibilitatea semnării, motivul') ])))) ])
+    ]);
+  }
+
   function caz(c, ctx) {
+    var forme = ctx.etapa === 'ComplexEvaluation' ? ecFormulare(c) : [];
+    if (forme.length) return foaie(ecFormular(c, ctx, forme));
     if (ctx.etapa === 'PiaPreparation') return foaie(piaFormular(c, ctx));
     var b = DB.beneficiar(c.idnp) || { idnp: c.idnp };
     var curenta = DB.etapeCaz.map(function (e) { return e.key; }).indexOf(DB.etapaKey(c));
